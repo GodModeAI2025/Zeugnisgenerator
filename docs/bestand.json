@@ -1,0 +1,82 @@
+{
+  "purnama": {
+    "de": {
+      "entries": 95,
+      "distinct": 92,
+      "duplicates": [
+        [
+          "knowledgeVariants.befriedigend.2",
+          "willingnessVariants.befriedigend.2"
+        ],
+        [
+          "knowledgeVariants.ausreichend.1",
+          "willingnessVariants.ausreichend.1",
+          "willingnessVariants.ausreichend.2"
+        ]
+      ]
+    },
+    "en": {
+      "entries": 95,
+      "distinct": 92,
+      "duplicates": [
+        [
+          "knowledgeVariants.befriedigend.2",
+          "willingnessVariants.befriedigend.2"
+        ],
+        [
+          "knowledgeVariants.ausreichend.1",
+          "willingnessVariants.ausreichend.1",
+          "willingnessVariants.ausreichend.2"
+        ]
+      ]
+    },
+    "sectionCounts": {
+      "knowledgeVariants": 10,
+      "willingnessVariants": 10,
+      "workstyleVariants": 10,
+      "qualityVariants": 10,
+      "resilienceVariants": 10,
+      "leadershipVariants": 12,
+      "overallVariants": 16,
+      "socialVariants": 9,
+      "farewellVariants": 8
+    },
+    "matchingKeys": 95
+  },
+  "verfriemelt": {
+    "criteria": 13,
+    "entries": 52,
+    "distinct": 50,
+    "duplicates": [
+      [
+        "Arbeitsweise.2",
+        "Arbeitsweise.3"
+      ],
+      [
+        "Schlussformulierungen.1",
+        "Schlussformulierungen.2"
+      ]
+    ],
+    "matchingGermanKeysAfterNormalization": 16
+  },
+  "akleemans": {
+    "categories": 36,
+    "entries": 144,
+    "distinct": 143,
+    "duplicates": [
+      [
+        "Engagement & Initiative.4",
+        "Engagement & Initiative.3"
+      ]
+    ]
+  },
+  "dach": {
+    "entries": 34,
+    "categories": 6,
+    "phrases": 34,
+    "warnings": 15
+  },
+  "klotzkette": {
+    "cases": 25
+  }
+}

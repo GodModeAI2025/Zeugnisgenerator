@@ -1,0 +1,38 @@
+{
+  "purnama/recommendation-letter": {
+    "ref": "fc37af4ec46be5a9a760903c25af9619b30cc4e0",
+    "files": {
+      "LICENSE": "456ca6f03c5f3c1085f4681b00f7549f4fb6fa42",
+      "i18n/de.json": "80785501e37ebeeb55f3ba3f5b3ee9cf72dff2fd",
+      "i18n/en.json": "919e9af4a61e5ebe5fffd7880cc89ce9493b69bc"
+    }
+  },
+  "verfriemelt-dot-org/arbeitszeugnisgenerator": {
+    "ref": "3b768272b349f8feaeda0b1ba75616e8bab86846",
+    "files": {
+      "LICENSE": "a9c470dc5b45f408cedb93b05f22c1a5f59c394b",
+      "config/texts.php": "f585d88f289f22d55f88d2ba873241b6e9f6e030"
+    }
+  },
+  "akleemans/zeugnisanalyse": {
+    "ref": "44cd533d00bb50e48626606e369a29c7781d833f",
+    "files": {
+      "LICENSE": "dd65d2efd605fd65ccba794620f46147e3648a3f",
+      "zeugnissprache.csv": "a0c362b35c9e51123e44cc89cc31cd69d2b74b6d"
+    }
+  },
+  "DACHDigitalwerk/arbeitszeugnis-geheimcode-decoder-dach": {
+    "ref": "56183ec2c257af06eea45cfaa2332adfba5c3336",
+    "files": {
+      "LICENSE": "8d39affd8665c331acfe1b52752a4cafe0ac0a98",
+      "codes.json": "bf5f2d8ffc5954ebecdf105113c035af1430b29c"
+    }
+  },
+  "Klotzkette/arbeitszeugnispruefer-skill": {
+    "ref": "d2e63669a17b031eeb0738a99135dcb007e3a2e9",
+    "files": {
+      "LICENSE-MIT": "29902265803b1402473476a0ec7a14f00540dc86",
+      "testakten/TESTFALL-MATRIX.md": "a5917b52c13a4ae2b4a7cc7a6064df9f7c388bf3"
+    }
+  }
+}
