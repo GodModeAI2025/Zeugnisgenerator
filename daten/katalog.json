@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "status": "Entwurf ohne fachliche und rechtliche Freigabe",
+  "origin": "Eigene zweisprachige Muster für dieses Projekt. Keine Übernahme der recherchierten Fremdkataloge.",
+  "grades": [
+    {
+      "grade": 1,
+      "label": "Sehr gut"
+    },
+    {
+      "grade": 2,
+      "label": "Gut"
+    },
+    {
+      "grade": 3,
+      "label": "Befriedigend"
+    },
+    {
+      "grade": 4,
+      "label": "Ausreichend"
+    },
+    {
+      "grade": 5,
+      "label": "Mangelhaft"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "knowledge",
+      "label": "Fachwissen",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "[beherrscht/beherrschte] das Fachgebiet in außergewöhnlicher Tiefe und [findet/fand] auch für neuartige Fragen überzeugende Lösungen",
+          "en": "[demonstrates/demonstrated] exceptional expertise and [finds/found] effective solutions even to unfamiliar problems"
+        },
+        {
+          "grade": 2,
+          "de": "[nutzt/nutzte] fundierte Fachkenntnisse auch bei schwierigen Aufgaben sicher",
+          "en": "[applies/applied] sound professional knowledge confidently, even to complex tasks"
+        },
+        {
+          "grade": 3,
+          "de": "[bringt/brachte] die für die Aufgaben erforderlichen Fachkenntnisse mit",
+          "en": "[has/had] the professional knowledge required for the role"
+        },
+        {
+          "grade": 4,
+          "de": "[wendet/wandte] die fachlichen Grundlagen bei vertrauten Aufgaben an und [benötigt/benötigte] bei neuen Fragen Unterstützung",
+          "en": "[applies/applied] basic knowledge to familiar tasks and [needs/needed] support with new issues"
+        },
+        {
+          "grade": 5,
+          "de": "[benötigt/benötigte] auch bei wiederkehrenden Fachfragen regelmäßig Anleitung",
+          "en": "[requires/required] regular guidance even on recurring issues"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "label": "Arbeitsweise",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "[plant/plante] vorausschauend, [erkennt/erkannte] Risiken frühzeitig und [setzt/setzte] jederzeit die richtigen Prioritäten",
+          "en": "[plans/planned] ahead, [identifies/identified] risks early and consistently [sets/set] the right priorities"
+        },
+        {
+          "grade": 2,
+          "de": "[organisiert/organisierte] die Arbeit selbstständig und [hält/hielt] vereinbarte Termine zuverlässig ein",
+          "en": "[organises/organised] work independently and reliably [meets/met] agreed deadlines"
+        },
+        {
+          "grade": 3,
+          "de": "[strukturiert/strukturierte] die Arbeit zweckmäßig und [hält/hielt] die vereinbarten Abläufe ein",
+          "en": "[organises/organised] work effectively and [follows/followed] agreed procedures"
+        },
+        {
+          "grade": 4,
+          "de": "[benötigt/benötigte] bei der Priorisierung und Terminplanung gelegentlich Unterstützung",
+          "en": "[needs/needed] occasional help with priorities and deadlines"
+        },
+        {
+          "grade": 5,
+          "de": "[benötigt/benötigte] häufig Unterstützung bei der Planung und Einhaltung von Terminen",
+          "en": "[needs/needed] frequent support in scheduling work and meeting deadlines"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "Ergebnisse",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "Die Ergebnisse [übertreffen/übertrafen] unsere Anforderungen durchgehend in Qualität und Genauigkeit.",
+          "en": "The results consistently [exceed/exceeded] our requirements for quality and accuracy."
+        },
+        {
+          "grade": 2,
+          "de": "Die Ergebnisse [liegen/lagen] regelmäßig über unseren Qualitätsanforderungen.",
+          "en": "The results regularly [exceed/exceeded] our quality requirements."
+        },
+        {
+          "grade": 3,
+          "de": "Die Ergebnisse [entsprechen/entsprachen] den vereinbarten Anforderungen.",
+          "en": "The results [meet/met] the agreed requirements."
+        },
+        {
+          "grade": 4,
+          "de": "Die Ergebnisse [erfüllen/erfüllten] die wesentlichen Anforderungen, [erfordern/erforderten] aber teilweise Nacharbeit.",
+          "en": "The results [meet/met] the main requirements, although some work [needs/needed] revision."
+        },
+        {
+          "grade": 5,
+          "de": "Die Ergebnisse [erreichen/erreichten] die vereinbarte Qualität wiederholt nicht.",
+          "en": "The results repeatedly [fall/fell] short of the agreed quality standards."
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "label": "Führung",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "[gibt/gab] dem Team eine klare Richtung und [fördert/förderte] die Entwicklung jedes Teammitglieds in besonderem Maße",
+          "en": "[gives/gave] the team clear direction and exceptional support for individual development"
+        },
+        {
+          "grade": 2,
+          "de": "[vereinbart/vereinbarte] klare Ziele und [unterstützt/unterstützte] das Team wirksam bei der Umsetzung",
+          "en": "[sets/set] clear objectives and [supports/supported] the team effectively in achieving them"
+        },
+        {
+          "grade": 3,
+          "de": "[verteilt/verteilte] die Aufgaben im Team angemessen und [prüft/prüfte] die Zielerreichung",
+          "en": "[allocates/allocated] work appropriately and [reviews/reviewed] progress against objectives"
+        },
+        {
+          "grade": 4,
+          "de": "[braucht/brauchte] bei der Abstimmung der Teamziele gelegentlich Unterstützung",
+          "en": "[needs/needed] occasional help with coordinating team objectives"
+        },
+        {
+          "grade": 5,
+          "de": "[klärt/klärte] die Zuständigkeiten im Team wiederholt erst nach Rückfragen",
+          "en": "[clarifies/clarified] responsibilities within the team only after repeated requests"
+        }
+      ]
+    },
+    {
+      "id": "conduct",
+      "label": "Verhalten",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "jederzeit vorbildlich",
+          "en": "consistently exemplary"
+        },
+        {
+          "grade": 2,
+          "de": "stets einwandfrei",
+          "en": "consistently professional"
+        },
+        {
+          "grade": 3,
+          "de": "korrekt",
+          "en": "appropriate"
+        },
+        {
+          "grade": 4,
+          "de": "überwiegend angemessen",
+          "en": "generally appropriate"
+        },
+        {
+          "grade": 5,
+          "de": "wiederholt nicht angemessen",
+          "en": "repeatedly below expectations"
+        }
+      ]
+    },
+    {
+      "id": "total",
+      "label": "Gesamturteil",
+      "variants": [
+        {
+          "grade": 1,
+          "de": "stets zu unserer vollsten Zufriedenheit",
+          "en": "consistently to an exceptionally high standard"
+        },
+        {
+          "grade": 2,
+          "de": "stets zu unserer vollen Zufriedenheit",
+          "en": "consistently to a high standard"
+        },
+        {
+          "grade": 3,
+          "de": "zu unserer vollen Zufriedenheit",
+          "en": "to the expected standard"
+        },
+        {
+          "grade": 4,
+          "de": "zu unserer Zufriedenheit",
+          "en": "to a sufficient standard"
+        },
+        {
+          "grade": 5,
+          "de": "nur teilweise zu unserer Zufriedenheit",
+          "en": "only partly to the required standard"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "projects",
+      "de": "Projektmanagement",
+      "en": "Project management",
+      "tasks": [
+        {
+          "de": "Planung von Meilensteinen und Abstimmung von Arbeitspaketen",
+          "en": "Planning milestones and coordinating work packages"
+        },
+        {
+          "de": "Moderation von Projektbesprechungen und Dokumentation von Entscheidungen",
+          "en": "Facilitating project meetings and documenting decisions"
+        },
+        {
+          "de": "Überwachung von Terminen und Berichterstattung an die Projektleitung",
+          "en": "Monitoring deadlines and reporting to project leads"
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "de": "Softwareentwicklung",
+      "en": "Software development",
+      "tasks": [
+        {
+          "de": "Entwicklung und Pflege von Webanwendungen",
+          "en": "Developing and maintaining web applications"
+        },
+        {
+          "de": "Erstellung automatisierter Tests und Prüfung von Codeänderungen",
+          "en": "Writing automated tests and reviewing code changes"
+        },
+        {
+          "de": "Abstimmung technischer Schnittstellen mit den beteiligten Teams",
+          "en": "Defining technical interfaces with the teams involved"
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "de": "Personalbetreuung",
+      "en": "HR services",
+      "tasks": [
+        {
+          "de": "Beratung von Beschäftigten zu Personalprozessen",
+          "en": "Advising employees on HR processes"
+        },
+        {
+          "de": "Vorbereitung von Vertragsunterlagen und Bescheinigungen",
+          "en": "Preparing contracts and employment records"
+        },
+        {
+          "de": "Koordination der Einarbeitung neuer Teammitglieder",
+          "en": "Coordinating induction for new team members"
+        }
+      ]
+    },
+    {
+      "id": "procurement",
+      "de": "Einkauf",
+      "en": "Procurement",
+      "tasks": [
+        {
+          "de": "Einholung und Vergleich von Angeboten",
+          "en": "Obtaining and comparing quotations"
+        },
+        {
+          "de": "Abstimmung von Lieferterminen mit Lieferbetrieben",
+          "en": "Agreeing delivery dates with suppliers"
+        },
+        {
+          "de": "Bearbeitung von Bestellungen und Reklamationen",
+          "en": "Processing orders and complaints"
+        }
+      ]
+    },
+    {
+      "id": "accounting",
+      "de": "Finanzbuchhaltung",
+      "en": "Financial accounting",
+      "tasks": [
+        {
+          "de": "Prüfung und Verbuchung eingehender Rechnungen",
+          "en": "Checking and posting incoming invoices"
+        },
+        {
+          "de": "Abstimmung von Konten und Klärung offener Posten",
+          "en": "Reconciling accounts and resolving outstanding items"
+        },
+        {
+          "de": "Aufbereitung von Unterlagen für den Monatsabschluss",
+          "en": "Preparing documentation for monthly closing"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "de": "Kundenservice",
+      "en": "Customer service",
+      "tasks": [
+        {
+          "de": "Bearbeitung telefonischer und schriftlicher Anfragen",
+          "en": "Handling enquiries by telephone and in writing"
+        },
+        {
+          "de": "Koordination von Servicefällen mit den Fachabteilungen",
+          "en": "Coordinating service cases with specialist teams"
+        },
+        {
+          "de": "Pflege der Wissensdatenbank für wiederkehrende Fragen",
+          "en": "Maintaining the knowledge base for recurring enquiries"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "de": "Technischer Betrieb",
+      "en": "Technical operations",
+      "tasks": [
+        {
+          "de": "Überwachung von Betriebszuständen und Analyse von Störungen",
+          "en": "Monitoring operating conditions and investigating faults"
+        },
+        {
+          "de": "Planung und Begleitung von Wartungsarbeiten",
+          "en": "Planning and overseeing maintenance work"
+        },
+        {
+          "de": "Dokumentation von Prüfergebnissen und technischen Änderungen",
+          "en": "Documenting inspection results and technical changes"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "de": "Datenanalyse",
+      "en": "Data analysis",
+      "tasks": [
+        {
+          "de": "Zusammenführung und Prüfung von Daten aus unterschiedlichen Quellen",
+          "en": "Consolidating and checking data from multiple sources"
+        },
+        {
+          "de": "Entwicklung von Kennzahlen und Berichten für die Fachbereiche",
+          "en": "Developing metrics and reports for business units"
+        },
+        {
+          "de": "Präsentation der Ergebnisse in bereichsübergreifenden Arbeitsgruppen",
+          "en": "Presenting findings to cross-functional working groups"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "de": "Qualitätssicherung",
+      "en": "Quality assurance",
+      "tasks": [
+        {
+          "de": "Erarbeitung von Prüfkriterien für neue Produkte",
+          "en": "Defining test criteria for new products"
+        },
+        {
+          "de": "Durchführung von Stichproben und Auswertung der Ergebnisse",
+          "en": "Taking samples and evaluating the results"
+        },
+        {
+          "de": "Nachverfolgung vereinbarter Korrekturmaßnahmen",
+          "en": "Following up on agreed corrective actions"
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "de": "Teamleitung",
+      "en": "Team leadership",
+      "tasks": [
+        {
+          "de": "Verteilung von Aufgaben und Planung der Teamkapazitäten",
+          "en": "Allocating tasks and planning team capacity"
+        },
+        {
+          "de": "Führung regelmäßiger Entwicklungs- und Feedbackgespräche",
+          "en": "Holding regular development and feedback meetings"
+        },
+        {
+          "de": "Abstimmung der Teamziele mit der Bereichsleitung",
+          "en": "Agreeing team objectives with department management"
+        }
+      ]
+    }
+  ]
+}

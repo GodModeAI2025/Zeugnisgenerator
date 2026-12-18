@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Zeugnisgenerator · Entwurf</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23613bd6'/%3E%3Cpath d='M9 10h14L9 22h14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #221e32;
+        --sub: #696579;
+        --brand: #613bd6;
+        --deep: #4a29b7;
+        --pale: #f1edff;
+        --edge: #e5e3eb;
+        --bg: #f8f8fb;
+        --teal: #12624e;
+        --shadow: 0 6px 20px #29204406, 0 1px 3px #20134505;
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(23px, 2.1vw, 30px);
+        letter-spacing: -0.04em;
+        line-height: 1.18;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .wrap {
+        width: min(1360px, 94%);
+        margin: auto;
+      }
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid var(--edge);
+      }
+      .top,
+      .identity,
+      .actions,
+      .local,
+      button,
+      .row,
+      .foot,
+      nav,
+      .stepbar,
+      .previewbar,
+      .previewbottom,
+      .seg,
+      .hint,
+      .titlebar,
+      .choice,
+      .score,
+      .scorelegend,
+      .radio,
+      .modalhead {
+        display: flex;
+        align-items: center;
+      }
+      .top {
+        min-height: 78px;
+        gap: 20px;
+      }
+      .actions {
+        gap: 9px;
+        margin-left: auto;
+      }
+      .identity {
+        gap: 11px;
+        letter-spacing: -0.75px;
+        font-size: 21px;
+        font-weight: 760;
+      }
+      .brandmark {
+        display: grid;
+        place-items: center;
+        background: var(--brand);
+        border-radius: 11px;
+        width: 39px;
+        height: 39px;
+        color: white;
+      }
+      .brandmark svg {
+        height: 27px;
+        width: 27px;
+      }
+      i {
+        display: inline-flex;
+        font-style: normal;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .local {
+        gap: 5px;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .local svg {
+        width: 15px;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        border: 1px solid #dcd9e5;
+        background: white;
+        min-height: 41px;
+        border-radius: 10px;
+        padding: 8px 15px;
+        font-size: 14px;
+        font-weight: 620;
+        gap: 8px;
+        cursor: pointer;
+        justify-content: center;
+        line-height: 1.3;
+      }
+      button:hover {
+        background: #f7f5ff;
+        border-color: #cfc7ee;
+        color: var(--deep);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button.primary {
+        color: white;
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      button.primary:hover {
+        background: var(--deep);
+      }
+      button.link {
+        padding: 3px 0;
+        border: none;
+        background: none;
+        min-height: 30px;
+        font-size: 13px;
+        color: var(--brand);
+      }
+      button.danger,
+      .error {
+        color: #ae2c48 !important;
+      }
+      button.square {
+        padding: 0;
+        width: 36px;
+        min-height: 36px;
+        flex-shrink: 0;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible,
+      [tabindex="0"]:focus-visible {
+        outline: 3px solid #bdb1f2;
+        outline-offset: 2px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(20px, 3vw, 44px);
+        align-items: start;
+        padding-top: 30px;
+      }
+      .editor {
+        background: #fff;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--edge);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 0 14px;
+        border-bottom: 1px solid var(--edge);
+      }
+      nav button {
+        background: none;
+        border: none;
+        color: var(--sub);
+        padding: 20px 2px 17px;
+        gap: 7px;
+        border-radius: 0;
+        font-size: 13px;
+        border-bottom: 3px solid transparent;
+      }
+      nav button[aria-current] {
+        color: var(--brand);
+        border-bottom-color: var(--brand);
+      }
+      nav b {
+        border-radius: 50%;
+        background: #efedf5;
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        display: grid;
+        place-items: center;
+      }
+      nav [aria-current] b {
+        color: #fff;
+        background: var(--brand);
+      }
+      #fields {
+        padding: 28px clamp(20px, 2.3vw, 38px);
+      }
+      .titlebar,
+      .row,
+      .stepbar,
+      .previewbottom,
+      .foot,
+      .modalhead {
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .titlebar {
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        color: #5a3db6;
+        font-weight: 650;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: var(--pale);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      label,
+      .label {
+        font-size: 13px;
+        font-weight: 640;
+        display: block;
+        min-width: 0;
+      }
+      input,
+      textarea,
+      select {
+        background: white;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #d9d6e3;
+        border-radius: 9px;
+        margin-top: 6px;
+        padding: 11px 12px;
+        font-size: 15px;
+        font-weight: 450;
+        line-height: 1.4;
+        min-height: 44px;
+      }
+      input[type="date"] {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #898599;
+      }
+      select {
+        appearance: none;
+        padding-right: 28px;
+        text-overflow: ellipsis;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23686476' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+        background-position: calc(100% - 12px) center;
+        background-size: 16px;
+        background-repeat: no-repeat;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 76px;
+      }
+      input[type="checkbox"] {
+        margin: 0;
+        width: 17px;
+        min-height: 17px;
+        accent-color: var(--brand);
+      }
+      .choice {
+        gap: 9px;
+        min-height: 31px;
+        cursor: pointer;
+      }
+      hr {
+        margin: 23px 0;
+        border: 0;
+        border-top: 1px solid var(--edge);
+      }
+      .small,
+      .foot,
+      .muted,
+      .scorelegend {
+        color: var(--sub);
+        font-size: 13px;
+        font-weight: 450;
+      }
+      .hint {
+        font-size: 13px;
+        gap: 10px;
+        padding: 13px 15px;
+        margin-top: 20px;
+        border-radius: 10px;
+        background: #f5f3fd;
+        color: #504574;
+      }
+      .hint svg {
+        color: var(--brand);
+      }
+      .stepbar {
+        border-top: 1px solid var(--edge);
+        padding: 18px clamp(20px, 2.3vw, 38px);
+        flex-wrap: wrap;
+      }
+      .stepbar .primary {
+        margin-left: auto;
+      }
+      .foot {
+        padding: 18px 4px 24px;
+        flex-wrap: wrap;
+      }
+      .preview {
+        position: sticky;
+        top: 14px;
+        min-width: 0;
+      }
+      .previewbar {
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .previewbar h2 {
+        margin-right: auto;
+      }
+      .seg {
+        background: #eceaf2;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .seg button {
+        font-size: 13px;
+        color: var(--sub);
+        border: 0;
+        background: none;
+        border-radius: 7px;
+        padding: 7px 13px;
+        min-height: 30px;
+      }
+      .seg button[aria-pressed="true"] {
+        color: var(--deep);
+        background: white;
+        box-shadow: 0 1px 4px #21203817;
+      }
+      #papers {
+        max-height: calc(100vh - 232px);
+        min-height: 370px;
+        overflow: auto;
+        scrollbar-width: thin;
+        box-shadow:
+          0 4px 24px #30284f0b,
+          0 1px 4px #221e320a;
+        border-radius: 6px;
+        container-type: inline-size;
+      }
+      .sheet {
+        font-family: Georgia, "Times New Roman", serif;
+        color: #262738;
+        font-size: clamp(13px, 2.22cqw, 17px);
+        line-height: 1.51;
+        background: #fff;
+        border: 1px solid #e4e0ea;
+        padding: 7.8% 10%;
+        min-height: 130cqw;
+        display: flex;
+        flex-direction: column;
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+      }
+      .sheet + .sheet {
+        margin-top: 16px;
+      }
+      .sheet h3 {
+        margin: 1.32em 0 0.85em;
+        font-weight: 600;
+        font-size: 1.72em;
+        letter-spacing: -0.03em;
+        line-height: 1.24;
+      }
+      .sheet .letterhead {
+        color: #302956;
+        font:
+          750 1.17em/1.2 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        letter-spacing: -0.02em;
+        border-bottom: 1.4px solid currentColor;
+        padding-bottom: 1.1em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sheet .letterhead + p {
+        margin-top: 1.6em;
+      }
+      .sheet img {
+        max-width: 38%;
+        max-height: 3em;
+        object-fit: contain;
+      }
+      .sheet p {
+        margin-bottom: 0.82em;
+        orphans: 3;
+        widows: 3;
+      }
+      .sheet .role {
+        font-weight: bold;
+        break-after: avoid;
+        margin: 0.15em 0 0.22em;
+      }
+      .sheet ul {
+        margin: 0.12em 0 1em;
+        padding-left: 1.25em;
+      }
+      .sheet li {
+        padding-left: 0.15em;
+        margin-bottom: 0.13em;
+        break-inside: avoid;
+      }
+      .sheet .sign {
+        break-inside: avoid;
+        margin: 0.9em 0 0.8em;
+      }
+      .sheet .sign div {
+        margin-top: 2.55em;
+      }
+      .sheet .bottom {
+        margin-top: auto;
+        padding-top: 0.9em;
+        border-top: 1px solid #dddbe4;
+        color: #58546d;
+        font:
+          500 0.84em/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      .previewbottom {
+        padding-top: 12px;
+        color: var(--sub);
+        font-size: 13px;
+      }
+      #review {
+        color: var(--teal);
+        background: none;
+        border: 0;
+        min-height: 31px;
+        padding: 1px 0;
+        font-size: 13px;
+      }
+      #review.warn {
+        color: #8f540a;
+      }
+      fieldset {
+        min-width: 0;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      details {
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 620;
+        font-size: 14px;
+      }
+      details[open] summary {
+        margin-bottom: 15px;
+      }
+      .station {
+        padding: 18px 0;
+        border-top: 1px solid var(--edge);
+      }
+      .station .grid {
+        margin-top: 10px;
+        gap: 13px;
+      }
+      .score,
+      .scorelegend {
+        padding: 10px 0;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--edge);
+        gap: 8px;
+      }
+      .score > span {
+        font-size: 14px;
+        font-weight: 620;
+      }
+      .score .radio {
+        gap: 5px;
+      }
+      .radio button {
+        min-height: 36px;
+        width: 37px;
+        padding: 0;
+        border-radius: 8px;
+      }
+      .radio button[aria-pressed="true"] {
+        color: #fff;
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .score.total {
+        padding-top: 15px;
+        border-bottom: none;
+      }
+      .score.total > span {
+        font-weight: 770;
+      }
+      .scorelegend {
+        margin-top: 13px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        padding: 0;
+        width: min(510px, 94vw);
+        max-height: 90vh;
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 20px 90px #221e3233;
+        color: var(--ink);
+      }
+      dialog.large {
+        width: min(825px, 96vw);
+        background: var(--bg);
+      }
+      dialog::backdrop {
+        background: #1d193762;
+        backdrop-filter: blur(2px);
+      }
+      #dialogbody {
+        padding: 26px;
+      }
+      .modalhead {
+        margin-bottom: 16px;
+      }
+      .modalhead h2 {
+        font-size: 21px;
+      }
+      dialog p,
+      dialog ul {
+        font-size: 14px;
+        margin: 12px 0;
+      }
+      dialog ul {
+        padding-left: 22px;
+      }
+      dialog li + li {
+        margin-top: 6px;
+      }
+      dialog .option {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 13px;
+        margin-top: 10px;
+        padding: 14px;
+        text-align: left;
+      }
+      .option > svg {
+        color: var(--brand);
+        width: 21px;
+        height: 21px;
+      }
+      .option span {
+        display: block;
+      }
+      .option .small {
+        margin-top: 3px;
+      }
+      dialog .actions {
+        margin-top: 20px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      dialog label {
+        margin: 12px 0;
+      }
+      dialog .pages {
+        container-type: inline-size;
+      }
+      #toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+        padding: 12px 18px;
+        font-size: 14px;
+        color: #fff;
+        background: var(--ink);
+        z-index: 10;
+      }
+      #printArea {
+        display: none;
+      }
+      @media (max-width: 1110px) {
+        nav button {
+          gap: 4px;
+          flex-direction: column;
+          padding: 13px 1px 11px;
+          font-size: 12px;
+        }
+        .top {
+          gap: 12px;
+        }
+        .wrap {
+          width: 95%;
+        }
+        .workspace {
+          gap: 20px;
+        }
+        .radio button {
+          width: 33px;
+        }
+      }
+      @media (max-width: 860px) {
+        .workspace {
+          grid-template-columns: minmax(0, 1fr);
+          padding-top: 18px;
+        }
+        .wrap {
+          width: min(670px, 94%);
+        }
+        .preview {
+          position: static;
+        }
+        #papers {
+          max-height: none;
+          min-height: auto;
+        }
+        .top {
+          flex-wrap: wrap;
+          padding: 16px 0;
+        }
+        .identity {
+          font-size: 19px;
+        }
+        .local {
+          margin-left: auto;
+        }
+        .top .actions {
+          width: 100%;
+          margin: 0;
+        }
+        .top .actions button {
+          flex: 1;
+        }
+        nav button {
+          padding: 14px 0;
+          flex-direction: row;
+        }
+        .foot {
+          gap: 4px;
+        }
+        .previewbar {
+          margin-top: 5px;
+        }
+        #fields {
+          padding: 22px;
+        }
+        .stepbar {
+          padding: 16px 22px;
+        }
+      }
+      @media (max-width: 520px) {
+        .identity {
+          font-size: 18px;
+          gap: 8px;
+        }
+        .brandmark {
+          width: 33px;
+          height: 33px;
+        }
+        .top .actions {
+          gap: 6px;
+        }
+        .top button,
+        button {
+          padding: 8px 11px;
+          gap: 6px;
+          font-size: 13px;
+        }
+        nav button {
+          flex-direction: column;
+          font-size: 11.5px;
+        }
+        .grid {
+          gap: 12px;
+        }
+        .titlebar {
+          margin-bottom: 17px;
+        }
+        #fields,
+        .stepbar,
+        #dialogbody {
+          padding: 16px;
+        }
+        input,
+        textarea,
+        select {
+          font-size: 16px;
+          padding: 10px 8px;
+        }
+        select {
+          padding-right: 23px;
+          background-position: calc(100% - 6px) center;
+        }
+        label {
+          font-size: 12.5px;
+        }
+        .seg button {
+          padding: 7px 10px;
+        }
+        .previewbar h2 {
+          font-size: 16px;
+        }
+        .sheet {
+          font-size: 13px;
+          padding: 7%;
+        }
+        .score > span {
+          font-size: 13px;
+        }
+        .score .radio {
+          gap: 4px;
+        }
+        .radio button {
+          width: 31px;
+        }
+        .score {
+          flex-wrap: wrap;
+        }
+        .foot {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 360px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .local {
+          font-size: 11px;
+        }
+        .actions button svg {
+          display: none;
+        }
+        .seg button {
+          padding: 7px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 20mm 22mm;
+      }
+      @media print {
+        html,
+        body {
+          background: #fff;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        body > *:not(#printArea) {
+          display: none !important;
+        }
+        #printArea {
+          display: block;
+        }
+        #printArea .sheet {
+          min-height: 0;
+          border: 0;
+          padding: 0;
+          display: block;
+          font:
+            11.5pt/1.44 Georgia,
+            "Times New Roman",
+            serif;
+        }
+        .sheet + .sheet {
+          break-before: page;
+          margin: 0;
+        }
+        .sheet h3,
+        .sheet .letterhead {
+          break-after: avoid;
+        }
+        .sheet .bottom {
+          margin-top: 22pt;
+          break-before: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap top">
+        <div class="identity"><span class="brandmark" data-icon="brand"></span>Zeugnisgenerator</div>
+        <span class="local"><i data-icon="lock"></i>Nur lokal</span>
+        <div class="actions">
+          <button data-do="new" title="Leeren Entwurf beginnen"><i data-icon="plus"></i>Neu</button>
+          <button data-do="files"><i data-icon="folder"></i>Datei</button>
+          <button class="primary" data-do="export"><i data-icon="download"></i>Exportieren</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="workspace" aria-label="Zeugnis bearbeiten">
+        <div class="editor">
+          <nav id="steps" aria-label="Zeugnisabschnitte"></nav>
+          <div id="fields"></div>
+          <div class="stepbar" id="stepbar"></div>
+        </div>
+        <section class="preview" aria-label="Vorschau">
+          <div class="previewbar">
+            <h2>Vorschau</h2>
+            <div class="seg" id="lang" role="group" aria-label="Sprache der Dokumente"></div>
+            <button
+              data-do="expand"
+              class="square"
+              title="Vorschau vergrößern"
+              aria-label="Vorschau vergrößern"
+            >
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+          <div id="papers" tabindex="0" aria-label="Aktueller Wortlaut"></div>
+          <div class="previewbottom">
+            <button data-do="review" id="review"></button><span id="wordcount"></span>
+          </div>
+        </section>
+      </section>
+      <footer class="foot">
+        <span>Entwurf · Texte vor Verwendung fachlich prüfen</span
+        ><button class="link" data-do="about">Daten &amp; Hinweise</button>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalHeading"><div id="dialogbody"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Bitte aktiviere JavaScript in deinem Browser. Das Werkzeug arbeitet lokal.</noscript>
+    <script type="application/json" id="catalog">
+      {
+        "version": 1,
+        "status": "Entwurf ohne fachliche und rechtliche Freigabe",
+        "origin": "Eigene zweisprachige Muster für dieses Projekt. Keine Übernahme der recherchierten Fremdkataloge.",
+        "grades": [
+          {
+            "grade": 1,
+            "label": "Sehr gut"
+          },
+          {
+            "grade": 2,
+            "label": "Gut"
+          },
+          {
+            "grade": 3,
+            "label": "Befriedigend"
+          },
+          {
+            "grade": 4,
+            "label": "Ausreichend"
+          },
+          {
+            "grade": 5,
+            "label": "Mangelhaft"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "knowledge",
+            "label": "Fachwissen",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "[beherrscht/beherrschte] das Fachgebiet in außergewöhnlicher Tiefe und [findet/fand] auch für neuartige Fragen überzeugende Lösungen",
+                "en": "[demonstrates/demonstrated] exceptional expertise and [finds/found] effective solutions even to unfamiliar problems"
+              },
+              {
+                "grade": 2,
+                "de": "[nutzt/nutzte] fundierte Fachkenntnisse auch bei schwierigen Aufgaben sicher",
+                "en": "[applies/applied] sound professional knowledge confidently, even to complex tasks"
+              },
+              {
+                "grade": 3,
+                "de": "[bringt/brachte] die für die Aufgaben erforderlichen Fachkenntnisse mit",
+                "en": "[has/had] the professional knowledge required for the role"
+              },
+              {
+                "grade": 4,
+                "de": "[wendet/wandte] die fachlichen Grundlagen bei vertrauten Aufgaben an und [benötigt/benötigte] bei neuen Fragen Unterstützung",
+                "en": "[applies/applied] basic knowledge to familiar tasks and [needs/needed] support with new issues"
+              },
+              {
+                "grade": 5,
+                "de": "[benötigt/benötigte] auch bei wiederkehrenden Fachfragen regelmäßig Anleitung",
+                "en": "[requires/required] regular guidance even on recurring issues"
+              }
+            ]
+          },
+          {
+            "id": "method",
+            "label": "Arbeitsweise",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "[plant/plante] vorausschauend, [erkennt/erkannte] Risiken frühzeitig und [setzt/setzte] jederzeit die richtigen Prioritäten",
+                "en": "[plans/planned] ahead, [identifies/identified] risks early and consistently [sets/set] the right priorities"
+              },
+              {
+                "grade": 2,
+                "de": "[organisiert/organisierte] die Arbeit selbstständig und [hält/hielt] vereinbarte Termine zuverlässig ein",
+                "en": "[organises/organised] work independently and reliably [meets/met] agreed deadlines"
+              },
+              {
+                "grade": 3,
+                "de": "[strukturiert/strukturierte] die Arbeit zweckmäßig und [hält/hielt] die vereinbarten Abläufe ein",
+                "en": "[organises/organised] work effectively and [follows/followed] agreed procedures"
+              },
+              {
+                "grade": 4,
+                "de": "[benötigt/benötigte] bei der Priorisierung und Terminplanung gelegentlich Unterstützung",
+                "en": "[needs/needed] occasional help with priorities and deadlines"
+              },
+              {
+                "grade": 5,
+                "de": "[benötigt/benötigte] häufig Unterstützung bei der Planung und Einhaltung von Terminen",
+                "en": "[needs/needed] frequent support in scheduling work and meeting deadlines"
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "label": "Ergebnisse",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "Die Ergebnisse [übertreffen/übertrafen] unsere Anforderungen durchgehend in Qualität und Genauigkeit.",
+                "en": "The results consistently [exceed/exceeded] our requirements for quality and accuracy."
+              },
+              {
+                "grade": 2,
+                "de": "Die Ergebnisse [liegen/lagen] regelmäßig über unseren Qualitätsanforderungen.",
+                "en": "The results regularly [exceed/exceeded] our quality requirements."
+              },
+              {
+                "grade": 3,
+                "de": "Die Ergebnisse [entsprechen/entsprachen] den vereinbarten Anforderungen.",
+                "en": "The results [meet/met] the agreed requirements."
+              },
+              {
+                "grade": 4,
+                "de": "Die Ergebnisse [erfüllen/erfüllten] die wesentlichen Anforderungen, [erfordern/erforderten] aber teilweise Nacharbeit.",
+                "en": "The results [meet/met] the main requirements, although some work [needs/needed] revision."
+              },
+              {
+                "grade": 5,
+                "de": "Die Ergebnisse [erreichen/erreichten] die vereinbarte Qualität wiederholt nicht.",
+                "en": "The results repeatedly [fall/fell] short of the agreed quality standards."
+              }
+            ]
+          },
+          {
+            "id": "leadership",
+            "label": "Führung",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "[gibt/gab] dem Team eine klare Richtung und [fördert/förderte] die Entwicklung jedes Teammitglieds in besonderem Maße",
+                "en": "[gives/gave] the team clear direction and exceptional support for individual development"
+              },
+              {
+                "grade": 2,
+                "de": "[vereinbart/vereinbarte] klare Ziele und [unterstützt/unterstützte] das Team wirksam bei der Umsetzung",
+                "en": "[sets/set] clear objectives and [supports/supported] the team effectively in achieving them"
+              },
+              {
+                "grade": 3,
+                "de": "[verteilt/verteilte] die Aufgaben im Team angemessen und [prüft/prüfte] die Zielerreichung",
+                "en": "[allocates/allocated] work appropriately and [reviews/reviewed] progress against objectives"
+              },
+              {
+                "grade": 4,
+                "de": "[braucht/brauchte] bei der Abstimmung der Teamziele gelegentlich Unterstützung",
+                "en": "[needs/needed] occasional help with coordinating team objectives"
+              },
+              {
+                "grade": 5,
+                "de": "[klärt/klärte] die Zuständigkeiten im Team wiederholt erst nach Rückfragen",
+                "en": "[clarifies/clarified] responsibilities within the team only after repeated requests"
+              }
+            ]
+          },
+          {
+            "id": "conduct",
+            "label": "Verhalten",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "jederzeit vorbildlich",
+                "en": "consistently exemplary"
+              },
+              {
+                "grade": 2,
+                "de": "stets einwandfrei",
+                "en": "consistently professional"
+              },
+              {
+                "grade": 3,
+                "de": "korrekt",
+                "en": "appropriate"
+              },
+              {
+                "grade": 4,
+                "de": "überwiegend angemessen",
+                "en": "generally appropriate"
+              },
+              {
+                "grade": 5,
+                "de": "wiederholt nicht angemessen",
+                "en": "repeatedly below expectations"
+              }
+            ]
+          },
+          {
+            "id": "total",
+            "label": "Gesamturteil",
+            "variants": [
+              {
+                "grade": 1,
+                "de": "stets zu unserer vollsten Zufriedenheit",
+                "en": "consistently to an exceptionally high standard"
+              },
+              {
+                "grade": 2,
+                "de": "stets zu unserer vollen Zufriedenheit",
+                "en": "consistently to a high standard"
+              },
+              {
+                "grade": 3,
+                "de": "zu unserer vollen Zufriedenheit",
+                "en": "to the expected standard"
+              },
+              {
+                "grade": 4,
+                "de": "zu unserer Zufriedenheit",
+                "en": "to a sufficient standard"
+              },
+              {
+                "grade": 5,
+                "de": "nur teilweise zu unserer Zufriedenheit",
+                "en": "only partly to the required standard"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "id": "projects",
+            "de": "Projektmanagement",
+            "en": "Project management",
+            "tasks": [
+              {
+                "de": "Planung von Meilensteinen und Abstimmung von Arbeitspaketen",
+                "en": "Planning milestones and coordinating work packages"
+              },
+              {
+                "de": "Moderation von Projektbesprechungen und Dokumentation von Entscheidungen",
+                "en": "Facilitating project meetings and documenting decisions"
+              },
+              {
+                "de": "Überwachung von Terminen und Berichterstattung an die Projektleitung",
+                "en": "Monitoring deadlines and reporting to project leads"
+              }
+            ]
+          },
+          {
+            "id": "software",
+            "de": "Softwareentwicklung",
+            "en": "Software development",
+            "tasks": [
+              {
+                "de": "Entwicklung und Pflege von Webanwendungen",
+                "en": "Developing and maintaining web applications"
+              },
+              {
+                "de": "Erstellung automatisierter Tests und Prüfung von Codeänderungen",
+                "en": "Writing automated tests and reviewing code changes"
+              },
+              {
+                "de": "Abstimmung technischer Schnittstellen mit den beteiligten Teams",
+                "en": "Defining technical interfaces with the teams involved"
+              }
+            ]
+          },
+          {
+            "id": "hr",
+            "de": "Personalbetreuung",
+            "en": "HR services",
+            "tasks": [
+              {
+                "de": "Beratung von Beschäftigten zu Personalprozessen",
+                "en": "Advising employees on HR processes"
+              },
+              {
+                "de": "Vorbereitung von Vertragsunterlagen und Bescheinigungen",
+                "en": "Preparing contracts and employment records"
+              },
+              {
+                "de": "Koordination der Einarbeitung neuer Teammitglieder",
+                "en": "Coordinating induction for new team members"
+              }
+            ]
+          },
+          {
+            "id": "procurement",
+            "de": "Einkauf",
+            "en": "Procurement",
+            "tasks": [
+              {
+                "de": "Einholung und Vergleich von Angeboten",
+                "en": "Obtaining and comparing quotations"
+              },
+              {
+                "de": "Abstimmung von Lieferterminen mit Lieferbetrieben",
+                "en": "Agreeing delivery dates with suppliers"
+              },
+              {
+                "de": "Bearbeitung von Bestellungen und Reklamationen",
+                "en": "Processing orders and complaints"
+              }
+            ]
+          },
+          {
+            "id": "accounting",
+            "de": "Finanzbuchhaltung",
+            "en": "Financial accounting",
+            "tasks": [
+              {
+                "de": "Prüfung und Verbuchung eingehender Rechnungen",
+                "en": "Checking and posting incoming invoices"
+              },
+              {
+                "de": "Abstimmung von Konten und Klärung offener Posten",
+                "en": "Reconciling accounts and resolving outstanding items"
+              },
+              {
+                "de": "Aufbereitung von Unterlagen für den Monatsabschluss",
+                "en": "Preparing documentation for monthly closing"
+              }
+            ]
+          },
+          {
+            "id": "service",
+            "de": "Kundenservice",
+            "en": "Customer service",
+            "tasks": [
+              {
+                "de": "Bearbeitung telefonischer und schriftlicher Anfragen",
+                "en": "Handling enquiries by telephone and in writing"
+              },
+              {
+                "de": "Koordination von Servicefällen mit den Fachabteilungen",
+                "en": "Coordinating service cases with specialist teams"
+              },
+              {
+                "de": "Pflege der Wissensdatenbank für wiederkehrende Fragen",
+                "en": "Maintaining the knowledge base for recurring enquiries"
+              }
+            ]
+          },
+          {
+            "id": "operations",
+            "de": "Technischer Betrieb",
+            "en": "Technical operations",
+            "tasks": [
+              {
+                "de": "Überwachung von Betriebszuständen und Analyse von Störungen",
+                "en": "Monitoring operating conditions and investigating faults"
+              },
+              {
+                "de": "Planung und Begleitung von Wartungsarbeiten",
+                "en": "Planning and overseeing maintenance work"
+              },
+              {
+                "de": "Dokumentation von Prüfergebnissen und technischen Änderungen",
+                "en": "Documenting inspection results and technical changes"
+              }
+            ]
+          },
+          {
+            "id": "analytics",
+            "de": "Datenanalyse",
+            "en": "Data analysis",
+            "tasks": [
+              {
+                "de": "Zusammenführung und Prüfung von Daten aus unterschiedlichen Quellen",
+                "en": "Consolidating and checking data from multiple sources"
+              },
+              {
+                "de": "Entwicklung von Kennzahlen und Berichten für die Fachbereiche",
+                "en": "Developing metrics and reports for business units"
+              },
+              {
+                "de": "Präsentation der Ergebnisse in bereichsübergreifenden Arbeitsgruppen",
+                "en": "Presenting findings to cross-functional working groups"
+              }
+            ]
+          },
+          {
+            "id": "qa",
+            "de": "Qualitätssicherung",
+            "en": "Quality assurance",
+            "tasks": [
+              {
+                "de": "Erarbeitung von Prüfkriterien für neue Produkte",
+                "en": "Defining test criteria for new products"
+              },
+              {
+                "de": "Durchführung von Stichproben und Auswertung der Ergebnisse",
+                "en": "Taking samples and evaluating the results"
+              },
+              {
+                "de": "Nachverfolgung vereinbarter Korrekturmaßnahmen",
+                "en": "Following up on agreed corrective actions"
+              }
+            ]
+          },
+          {
+            "id": "management",
+            "de": "Teamleitung",
+            "en": "Team leadership",
+            "tasks": [
+              {
+                "de": "Verteilung von Aufgaben und Planung der Teamkapazitäten",
+                "en": "Allocating tasks and planning team capacity"
+              },
+              {
+                "de": "Führung regelmäßiger Entwicklungs- und Feedbackgespräche",
+                "en": "Holding regular development and feedback meetings"
+              },
+              {
+                "de": "Abstimmung der Teamziele mit der Bereichsleitung",
+                "en": "Agreeing team objectives with department management"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script id="model">
+      "use strict";
+      // Die deutschen und englischen Texte sind eigene, ungeprüfte Formulierungsvorschläge.
+      const TYPES = {
+        end: ["Arbeitszeugnis", "Employment reference"],
+        interim: ["Zwischenzeugnis", "Interim reference"],
+        training: ["Ausbildungszeugnis", "Vocational training certificate"],
+        internship: ["Praktikumszeugnis", "Internship certificate"],
+      };
+
+      const catalogue = JSON.parse(document.getElementById("catalog").textContent);
+      const ROLES = catalogue.roles.map((r) => [r.de, r.en, r.tasks.map((t) => [t.de, t.en])]);
+      const CRITERIA = Object.fromEntries(catalogue.criteria.map((c) => [c.id, c.label]));
+      const LEVELS = ["", ...catalogue.grades.map((g) => g.label)];
+      const PHRASES = Object.fromEntries(
+        catalogue.criteria.map((c) => [c.id, c.variants.map((v) => [v.de, v.en])]),
+      );
+      const GROUPS = {
+        neutral: "dem Team",
+        plain: "Kollegen",
+        pair: "Kolleginnen und Kollegen",
+        star: "Kolleg*innen",
+        colon: "Kolleg:innen",
+      };
+      function emptyJob() {
+        return { role: "", roleEn: "", from: "", to: "", tasks: "", tasksEn: "" };
+      }
+      function blank() {
+        return {
+          demo: false,
+          kind: "end",
+          lang: "de",
+          name: "",
+          company: "",
+          pronoun: "name",
+          gender: "neutral",
+          qualified: true,
+          jobs: [emptyJob()],
+          grades: { knowledge: 0, method: 0, quality: 0, leadership: 0, conduct: 0, total: 0 },
+          lead: false,
+          reason: "",
+          reasonEn: "",
+          goal: "",
+          goalEn: "",
+          skills: "",
+          skillsEn: "",
+          notes: "",
+          notesEn: "",
+          city: "",
+          date: "",
+          signer: "",
+          position: "",
+          positionEn: "",
+          footer: "",
+          logo: "",
+          closing: false,
+          cover: false,
+          recipient: "",
+          library: [],
+        };
+      }
+      function fromRole(r) {
+        return {
+          role: r[0],
+          roleEn: r[1],
+          tasks: r[2].map((a) => a[0]).join("\n"),
+          tasksEn: r[2].map((a) => a[1]).join("\n"),
+        };
+      }
+      function sample() {
+        return {
+          ...blank(),
+          demo: true,
+          name: "Mira Bergmann",
+          company: "Nordlicht Systeme GmbH",
+          pronoun: "she",
+          jobs: [
+            {
+              ...fromRole(ROLES[0]),
+              role: "Projektmanagerin",
+              roleEn: "Project Manager",
+              from: "2022-04-01",
+              to: "2026-11-30",
+            },
+          ],
+          grades: { knowledge: 2, method: 1, quality: 2, leadership: 0, conduct: 1, total: 2 },
+          closing: true,
+          city: "Hamburg",
+          date: "2026-11-30",
+          signer: "Jonas Feld",
+          position: "Leitung Personal",
+          positionEn: "Head of HR",
+          footer: "Nordlicht Systeme GmbH · Hamburg",
+        };
+      }
+      const langs = (d) => (d.lang === "both" ? [0, 1] : [d.lang === "en" ? 1 : 0]);
+      const active = (d) =>
+        d.qualified ? Object.keys(CRITERIA).filter((k) => k !== "leadership" || d.lead) : [];
+      const lines = (t) =>
+        t
+          .split(/\r\n?|\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+      const field = (o, k, en) => o[k + (en ? "En" : "")].trim();
+      const dateText = (iso, en) =>
+        iso
+          ? new Date(iso + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "de-DE", {
+              timeZone: "UTC",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : "…";
+      function assessment(d, en) {
+        const who = d.name.trim() || "…",
+          now = d.kind === "interim";
+        const pro = { he: ["Er", "He"], she: ["Sie", "She"], name: [who, who] }[d.pronoun][en];
+        const tense = (t) => t.replace(/\[([^/\]]+)\/([^\]]+)\]/g, (_, a, b) => (now ? a : b));
+        const phrase = (k) => tense(PHRASES[k][d.grades[k] - 1][en]);
+        const s = [];
+        if (d.grades.knowledge) s.push(who + " " + phrase("knowledge") + ".");
+        if (d.grades.method) {
+          if (d.pronoun === "name" && s.length && s[0].length + phrase("method").length < 160)
+            s[0] = s[0].slice(0, -1) + (en ? " and " : " und ") + phrase("method") + ".";
+          else s.push((s.length ? pro : who) + " " + phrase("method") + ".");
+        }
+        if (d.grades.quality) s.push(phrase("quality"));
+        if (d.lead && d.grades.leadership) s.push(pro + " " + phrase("leadership") + ".");
+        const paragraphs = s.length ? [s.join(" ")] : [];
+        if (d.grades.total)
+          paragraphs.push(
+            who +
+              tense(
+                en
+                  ? " [performs/performed] the assigned duties "
+                  : " [erledigt/erledigte] die übertragenen Aufgaben ",
+              ) +
+              phrase("total") +
+              ".",
+          );
+        if (d.grades.conduct)
+          paragraphs.push(
+            (en
+              ? "Conduct towards supervisors and colleagues " + tense("[is/was] ")
+              : "Das Verhalten gegenüber Vorgesetzten und " + GROUPS[d.gender] + " " + tense("[ist/war] ")) +
+              phrase("conduct") +
+              ".",
+          );
+        return paragraphs;
+      }
+      function documents(d) {
+        const out = [],
+          now = d.kind === "interim",
+          train = d.kind === "training";
+        for (const en of langs(d)) {
+          const company = d.company.trim() || "…",
+            who = d.name.trim() || "…",
+            first = d.jobs[0],
+            last = d.jobs[d.jobs.length - 1];
+          const when = (v) => dateText(v, en);
+          const start = when(first.from),
+            end = when(last.to),
+            time = now
+              ? (en ? "since " : "seit ") + start
+              : (en ? "from " : "vom ") + start + (en ? " to " : " bis zum ") + end;
+          const sign = {
+            type: "sign",
+            line: [d.city.trim(), d.date && when(d.date)].filter(Boolean).join(", "),
+            name: d.signer.trim(),
+            position: field(d, "position", en),
+          };
+          const title = TYPES[d.kind][en];
+          if (d.cover)
+            out.push({
+              en,
+              blocks: [
+                { type: "p", text: d.recipient },
+                { type: "title", text: en ? "Your reference" : "Ihr Zeugnis" },
+                { type: "p", text: en ? "Dear " + who + "," : "Guten Tag, " + who + "," },
+                {
+                  type: "p",
+                  text: en
+                    ? "Please find your reference enclosed. If you have any questions, please contact us."
+                    : "anbei erhalten Sie Ihr Zeugnis. Bei Fragen können Sie sich gerne an uns wenden.",
+                },
+                { type: "p", text: en ? "Kind regards," : "Mit freundlichen Grüßen" },
+                sign,
+              ],
+            });
+          const blocks = [{ type: "title", text: title }];
+          const add = (text, type = "p") => {
+            if (text) blocks.push({ type, text });
+          };
+          if (en) {
+            if (now) add(who + " has been employed by " + company + " " + time + ".");
+            else if (train) add(who + " undertook vocational training at " + company + " " + time + ".");
+            else if (d.kind === "internship")
+              add(who + " worked as an intern at " + company + " " + time + ".");
+            else add(who + " was employed by " + company + " " + time + ".");
+          } else {
+            if (now) add(who + " ist " + time + " bei " + company + " beschäftigt.");
+            else if (train) add(who + " absolvierte " + time + " eine Berufsausbildung bei " + company + ".");
+            else if (d.kind === "internship")
+              add(who + " absolvierte " + time + " ein Praktikum bei " + company + ".");
+            else add(who + " war " + time + " bei " + company + " beschäftigt.");
+          }
+          if (train) add((en ? "Training objective: " : "Ausbildungsziel: ") + (field(d, "goal", en) || "…"));
+          d.jobs.forEach((j, i) => {
+            const range =
+              d.jobs.length > 1
+                ? " · " +
+                  when(j.from) +
+                  " – " +
+                  (now && i === d.jobs.length - 1 ? (en ? "present" : "heute") : when(j.to))
+                : "";
+            add((field(j, "role", en) || "…") + range, "role");
+            lines(field(j, "tasks", en)).forEach((t) => add(t, "item"));
+          });
+          if (train)
+            add(
+              (en
+                ? "Skills and knowledge acquired: "
+                : "Erworbene Fertigkeiten, Kenntnisse und Fähigkeiten: ") + (field(d, "skills", en) || "…"),
+            );
+          if (d.qualified) {
+            assessment(d, en).forEach((t) => add(t));
+            add(field(d, "notes", en));
+          }
+          if (now) add(field(d, "reason", en));
+          if (d.closing) {
+            if (now)
+              add(
+                en
+                  ? "We thank " +
+                      who +
+                      " for the work to date and look forward to continuing to work together."
+                  : "Wir danken " +
+                      who +
+                      " für die bisherige Arbeit und freuen uns auf die weitere Zusammenarbeit.",
+              );
+            else
+              add(
+                en
+                  ? "We thank " +
+                      who +
+                      " for the work performed and wish " +
+                      (d.pronoun === "she" ? "her" : d.pronoun === "he" ? "him" : who) +
+                      " all the best for the future."
+                  : "Wir danken " +
+                      who +
+                      " für die Zusammenarbeit und wünschen " +
+                      (d.pronoun === "she" ? "ihr" : d.pronoun === "he" ? "ihm" : who) +
+                      " für die Zukunft alles Gute.",
+              );
+          }
+          blocks.push(sign);
+          out.push({ en, blocks });
+        }
+        return out;
+      }
+      // Nur als Prüfhilfe für den separat erfassten Beurteilungstext.
+      // Wir unterscheiden ein fehlendes Signal von einer ausdrücklich gewählten Note.
+      function formulaHints(notes, total) {
+        const text = notes.toLowerCase().replace(/\s+/g, " ").trim();
+        const hints = [];
+        const match =
+          /(?:\b(stets|jederzeit|immer|durchgehend|nur teilweise|im wesentlichen|im allgemeinen|im großen und ganzen|insgesamt) )?\b(?:zu unserer|zur) (?:(vollen|vollsten) )?zufriedenheit\b/gu;
+        for (const found of text.matchAll(match)) {
+          const [phrase, frequency, level] = found;
+          const prefix = text.slice(Math.max(0, found.index - 100), found.index);
+          const suffix = text.slice(found.index + phrase.length);
+          if (
+            /\b(?:befragung|umfrage|analyse|studie|erhebung)[^.!?]{0,40}$/u.test(prefix) ||
+            /^ (?:der|des|von|mit)\b/u.test(suffix)
+          )
+            continue;
+          if (
+            /\b(?:nicht|kaum|selten|nie|niemals|keineswegs)(?: \w+)? $/u.test(prefix) ||
+            ["im wesentlichen", "im allgemeinen", "im großen und ganzen", "insgesamt"].includes(frequency) ||
+            (frequency === "nur teilweise" && level)
+          ) {
+            hints.push("Eingeschränkte oder verneinte Zufriedenheitsformel in der Ergänzung prüfen.");
+            continue;
+          }
+          const normalized = phrase
+            .replace(/\bzur /, "zu unserer ")
+            .replace(/^(immer|jederzeit|durchgehend) /, "stets ");
+          const grade = PHRASES.total.findIndex(([de]) => de.toLowerCase() === normalized) + 1;
+          const candidate = normalized === "stets zu unserer zufriedenheit" ? 3 : grade;
+          if (candidate && total && candidate !== total) {
+            hints.push(
+              "Die Ergänzung enthält eine Formulierung für Stufe " +
+                candidate +
+                " im Musterkatalog. Gewählt ist Stufe " +
+                total +
+                ". Den Kontext prüfen.",
+            );
+          } else
+            hints.push(
+              "Zusätzliche Zufriedenheitsformel in der Beurteilung auf Wiederholungen und Widersprüche prüfen.",
+            );
+        }
+        return [...new Set(hints)];
+      }
+
+      function validDate(s) {
+        if (!/^\d{4}-\d\d-\d\d$/.test(s) || s.startsWith("0000")) return false;
+        const t = new Date(s + "T12:00Z");
+        return Number.isFinite(t.getTime()) && t.toISOString().slice(0, 10) === s;
+      }
+      function review(d) {
+        const errors = [],
+          warnings = [],
+          missing = [];
+        if (!d.name.trim()) missing.push("Name");
+        if (!d.company.trim()) missing.push("Unternehmen");
+        if (!d.city.trim()) missing.push("Ort");
+        if (!validDate(d.date)) missing.push("Ausstellungsdatum");
+        if (!d.signer.trim()) missing.push("unterzeichnende Person");
+        if (d.cover && !d.recipient.trim()) missing.push("Anschrift für das Anschreiben");
+        if (missing.length) errors.push("Bitte ergänzen – " + missing.join(", ") + ".");
+        const now = d.kind === "interim";
+        d.jobs.forEach((j, i) => {
+          const label = "Station " + (i + 1),
+            open = now && i === d.jobs.length - 1;
+          if (!validDate(j.from) || (!open && !validDate(j.to)))
+            errors.push(label + " – Zeitraum vervollständigen.");
+          if (!open && j.from && j.to && j.from > j.to) errors.push(label + " – Ende liegt vor dem Beginn.");
+          if (i > 0 && j.from && d.jobs[i - 1].from > j.from)
+            errors.push(label + " – Stationen chronologisch anordnen.");
+          else if (i > 0 && j.from && d.jobs[i - 1].to >= j.from)
+            warnings.push(label + " – zeitliche Überschneidung prüfen.");
+          if (d.date && d.date < (open ? j.from : j.to))
+            warnings.push(label + " – Ausstellungsdatum und Zeitraum vergleichen.");
+          for (const en of langs(d)) {
+            if (!field(j, "role", en) || !lines(field(j, "tasks", en)).length)
+              errors.push(
+                label + " – Funktion und Aufgaben " + (en ? "auf Englisch" : "auf Deutsch") + " ergänzen.",
+              );
+          }
+        });
+        const criteria = active(d);
+        const unrated = criteria.filter((k) => !d.grades[k]);
+        if (unrated.length)
+          errors.push("Bewertung fehlt für " + unrated.map((k) => CRITERIA[k]).join(", ") + ".");
+        if (d.qualified && d.grades.total) {
+          const different = criteria.filter(
+            (k) => k !== "conduct" && d.grades[k] && Math.abs(d.grades[k] - d.grades.total) >= 2,
+          );
+          if (different.length)
+            warnings.push(
+              "Mindestens zwei Stufen Abstand zum Gesamturteil – " +
+                different.map((k) => CRITERIA[k]).join(", ") +
+                ". Bitte begründen oder anpassen.",
+            );
+        }
+        for (const en of langs(d)) {
+          if (d.kind === "training" && (!field(d, "goal", en) || !field(d, "skills", en)))
+            errors.push(
+              "Ausbildungsziel und erworbene Fähigkeiten " +
+                (en ? "auf Englisch" : "auf Deutsch") +
+                " ergänzen.",
+            );
+        }
+        if (d.lang === "both") {
+          for (const k of ["position", ...(d.qualified ? ["notes"] : []), ...(now ? ["reason"] : [])]) {
+            if (Boolean(field(d, k, 0)) !== Boolean(field(d, k, 1)))
+              warnings.push(
+                "Die zweite Sprachfassung fehlt bei " +
+                  { position: "der Funktion der Unterschrift", notes: "der Ergänzung", reason: "dem Anlass" }[
+                    k
+                  ] +
+                  ".",
+              );
+          }
+          if (d.jobs.some((j) => lines(j.tasks).length !== lines(j.tasksEn).length))
+            warnings.push("Die Anzahl der Tätigkeiten unterscheidet sich zwischen Deutsch und Englisch.");
+        }
+        if (d.qualified && d.lang !== "en" && d.notes) {
+          if (
+            /\b(bemüht|gesellig|verständnis für (?:die |seine |ihre )?arbeit|im rahmen (?:der|seiner|ihrer) möglichkeiten)\b/iu.test(
+              d.notes,
+            )
+          )
+            warnings.push(
+              "Die Ergänzung zur Beurteilung enthält eine mehrdeutige Wendung. Eine beobachtbare Leistung beschreiben.",
+            );
+          warnings.push(...formulaHints(d.notes, d.grades.total));
+        }
+        const texts = documents(d)
+          .flatMap((page) => page.blocks.flatMap((b) => Object.values(b)))
+          .concat(d.company, d.footer);
+        if (texts.some((s) => /\{\{[^}]+\}\}|\[[^\]]+\]|<[^>]+>|%[a-z]+%|\b(?:xxx|TODO)\b/i.test(s)))
+          warnings.push("Möglichen Platzhalter im Dokument prüfen.");
+        return { errors, warnings };
+      }
+      function parseCSV(input) {
+        const fail = (msg) => {
+          throw Error(msg);
+        };
+        const t = input.replace(/^\uFEFF/, "");
+        const first = t.split(/\r?\n/)[0];
+        const delimiter = [";", ",", "\t"].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+        const rows = [];
+        let row = [],
+          cell = "",
+          quoted = false,
+          afterQuote = false;
+        for (let i = 0; i <= t.length; ++i) {
+          const ch = i === t.length ? "\n" : t[i];
+          if (quoted) {
+            if (ch === '"' && t[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              quoted = false;
+              afterQuote = true;
+            } else cell += ch;
+          } else if (ch === delimiter || ch === "\r" || ch === "\n") {
+            row.push(cell.trim());
+            cell = "";
+            afterQuote = false;
+            if (row.length > 100) fail("Maximal 100 Spalten pro Zeile.");
+            if (ch !== delimiter) {
+              if (row.some(Boolean)) rows.push(row);
+              if (rows.length > 5001) fail("Maximal 5.000 Personen pro Import.");
+              if (ch === "\r" && t[i + 1] === "\n") i++;
+              row = [];
+            }
+          } else if (ch === '"' && !cell && !afterQuote) quoted = true;
+          else if (afterQuote || ch === '"') fail("Anführungszeichen in der CSV-Datei prüfen.");
+          else cell += ch;
+        }
+        if (quoted) fail("Ein Textfeld in der CSV-Datei wurde nicht geschlossen.");
+        if (rows.length < 2) fail("Es fehlen Personen oder Spaltenüberschriften.");
+        const hdr = rows.shift().map((x) => x.toLowerCase());
+        if (new Set(hdr).size !== hdr.length) fail("Doppelte Spaltenüberschrift.");
+        if (!hdr.includes("name") && !(hdr.includes("vorname") && hdr.includes("nachname")))
+          fail("Spalte „Name“ oder „Vorname“ und „Nachname“ erforderlich.");
+        return rows.map((r, i) => {
+          if (r.length !== hdr.length) fail("Spaltenzahl im Datensatz " + (i + 1) + " stimmt nicht.");
+          const get = (...names) => names.map((n) => r[hdr.indexOf(n)]).find(Boolean) || "";
+          const date = (v) => {
+            if (!v) return "";
+            const iso = v.replace(/^(\d\d)\.(\d\d)\.(\d{4})$/, "$3-$2-$1");
+            if (!validDate(iso)) fail("Datum im Datensatz " + (i + 1) + " prüfen.");
+            return iso;
+          };
+          const name = get("name") || [get("vorname"), get("nachname")].filter(Boolean).join(" ");
+          if (!name) fail("Name im Datensatz " + (i + 1) + " fehlt.");
+          return {
+            name,
+            company: get("unternehmen", "firma"),
+            jobs: [
+              {
+                role: get("funktion", "position"),
+                roleEn: get("funktion_en", "position_en"),
+                from: date(get("beginn", "eintritt")),
+                to: date(get("ende", "austritt")),
+                tasks: get("aufgaben", "tätigkeiten"),
+                tasksEn: get("aufgaben_en", "tätigkeiten_en"),
+              },
+            ],
+          };
+        });
+      }
+      function validateDraft(d) {
+        const check = (cond) => {
+          if (!cond) throw Error("Ungültiges Entwurfsformat.");
+        };
+        function shape(v, example) {
+          check(v && typeof v === "object" && !Array.isArray(v));
+          check(Object.keys(v).every((key) => Object.hasOwn(example, key)));
+          for (const [k, value] of Object.entries(example)) {
+            check(Object.hasOwn(v, k) && typeof v[k] === typeof value);
+            if (typeof value === "string") check(v[k].length <= (k === "logo" ? 1600000 : 100000));
+          }
+        }
+        shape(d, blank());
+        check(
+          Object.hasOwn(TYPES, d.kind) &&
+            ["de", "en", "both"].includes(d.lang) &&
+            ["name", "he", "she"].includes(d.pronoun) &&
+            Object.hasOwn(GROUPS, d.gender),
+        );
+        check(Array.isArray(d.jobs) && d.jobs.length >= 1 && d.jobs.length <= 50);
+        for (const j of d.jobs) shape(j, emptyJob());
+        shape(d.grades, blank().grades);
+        check(Object.values(d.grades).every((g) => Number.isInteger(g) && g >= 0 && g <= 5));
+        check(Array.isArray(d.library) && d.library.length <= 100);
+        for (const j of d.library) shape(j, fromRole(ROLES[0]));
+        check(!d.logo || /^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(d.logo));
+        return d;
+      }
+    </script>
+    <script id="files">
+      "use strict";
+      const utf = (s) => new TextEncoder().encode(s);
+      function to64(u8) {
+        let s = "";
+        for (let i = 0; i < u8.length; i += 16384) s += String.fromCharCode(...u8.subarray(i, i + 16384));
+        return btoa(s);
+      }
+      const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      async function getKey(password, salt) {
+        if (!globalThis.crypto?.subtle) throw Error("Web Crypto ist in diesem Browser nicht verfügbar.");
+        const key = await crypto.subtle.importKey("raw", utf(password), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt },
+          key,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"],
+        );
+      }
+      async function seal(d, password) {
+        if (password.trim().length < 12) throw Error("Mindestens zwölf Zeichen für das Passwort verwenden.");
+        const data = utf(JSON.stringify({ draft: validateDraft(d), content: documents(d) }));
+        if (data.length > 3000000) throw Error("Entwurf zu groß. Bitte Logo oder Texte verkleinern.");
+        const salt = crypto.getRandomValues(new Uint8Array(16)),
+          iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await getKey(password, salt);
+        const bytes = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, data);
+        return JSON.stringify({
+          format: "ZGN1",
+          salt: to64(salt),
+          iv: to64(iv),
+          ciphertext: to64(new Uint8Array(bytes)),
+        });
+      }
+      async function unseal(text, password, allowChanges = () => false) {
+        const invalid = "Datei beschädigt oder Passwort falsch.";
+        if (text.length > 4500000) throw Error("Entwurfsdatei zu groß.");
+        let data;
+        try {
+          const box = JSON.parse(text),
+            iv = from64(box.iv),
+            salt = from64(box.salt);
+          if (box.format !== "ZGN1" || iv.length !== 12 || salt.length !== 16) throw Error();
+          const key = await getKey(password, salt);
+          data = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, from64(box.ciphertext));
+        } catch {
+          throw Error(invalid);
+        }
+        const box = JSON.parse(new TextDecoder().decode(data));
+        const result = validateDraft(box.draft);
+        if (JSON.stringify(box.content) !== JSON.stringify(documents(result)) && !allowChanges())
+          throw Error(
+            "Der Wortlaut hat sich gegenüber dem gespeicherten Stand geändert. Bitte mit der ursprünglichen HTML-Version öffnen.",
+          );
+        return result;
+      }
+
+      // Ein unkomprimiertes ZIP mit UTF-8-Dateinamen für das kleine OOXML-Paket.
+      function zip(files) {
+        const chunks = [],
+          central = [];
+        let offset = 0,
+          size = 0;
+        const u16 = (n) => [n & 255, (n >>> 8) & 255];
+        const u32 = (n) => [...u16(n), ...u16(n >>> 16)];
+        for (const [key, data] of Object.entries(files)) {
+          const name = utf(key),
+            bytes = typeof data === "string" ? utf(data) : data;
+          let crc = -1;
+          for (const x of bytes) {
+            crc ^= x;
+            for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+          }
+          const meta = [
+            ...u16(20),
+            ...u16(2048),
+            ...u16(0),
+            ...u16(0),
+            ...u16(33),
+            ...u32(~crc),
+            ...u32(bytes.length),
+            ...u32(bytes.length),
+            ...u16(name.length),
+            ...u16(0),
+          ];
+          const file = Uint8Array.from([...u32(0x04034b50), ...meta, ...name]);
+          const entry = Uint8Array.from([
+            ...u32(0x02014b50),
+            ...u16(20),
+            ...meta,
+            ...new Array(10).fill(0),
+            ...u32(offset),
+            ...name,
+          ]);
+          chunks.push(file, bytes);
+          central.push(entry);
+          offset += file.length + bytes.length;
+          size += entry.length;
+        }
+        const end = Uint8Array.from([
+          ...u32(0x06054b50),
+          ...u32(0),
+          ...u16(central.length),
+          ...u16(central.length),
+          ...u32(size),
+          ...u32(offset),
+          ...u16(0),
+        ]);
+        return new Blob([...chunks, ...central, end], {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        });
+      }
+      const escapeText = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      function word(d, logoSize) {
+        const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+        const ns = "http://schemas.openxmlformats.org/";
+        const w = ns + "wordprocessingml/2006/main",
+          r = ns + "officeDocument/2006/relationships";
+        const type = "application/vnd.openxmlformats-officedocument.wordprocessingml.";
+        const rels = (rows) =>
+          xml +
+          '<Relationships xmlns="' +
+          ns +
+          'package/2006/relationships">' +
+          rows
+            .map(
+              ([id, kind, target]) =>
+                '<Relationship Id="' + id + '" Type="' + r + "/" + kind + '" Target="' + target + '"/>',
+            )
+            .join("") +
+          "</Relationships>";
+        const entries = {},
+          relsDoc = [["footer", "footer", "footer1.xml"]];
+        let extra = "",
+          picture = "";
+        if (d.logo) {
+          const extension = d.logo.startsWith("data:image/jpeg;") ? "jpeg" : "png";
+          const path = "media/logo." + extension;
+          entries["word/" + path] = from64(d.logo.split(",")[1]);
+          relsDoc.push(["logo", "image", path]);
+          extra = '<Default Extension="' + extension + '" ContentType="image/' + extension + '"/>';
+          const scale = Math.min(1450000 / logoSize.width, 520000 / logoSize.height);
+          const dims =
+            'cx="' +
+            Math.round(logoSize.width * scale) +
+            '" cy="' +
+            Math.round(logoSize.height * scale) +
+            '"';
+          picture =
+            '<w:r><w:drawing><wp:inline xmlns:wp="' +
+            ns +
+            'drawingml/2006/wordprocessingDrawing"><wp:extent ' +
+            dims +
+            "/>" +
+            '<wp:docPr id="ID" name="Logo"/><a:graphic xmlns:a="' +
+            ns +
+            'drawingml/2006/main"><a:graphicData uri="' +
+            ns +
+            'drawingml/2006/picture">' +
+            '<pic:pic xmlns:pic="' +
+            ns +
+            'drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="Logo"/><pic:cNvPicPr/></pic:nvPicPr>' +
+            '<pic:blipFill><a:blip r:embed="logo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+            '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext ' +
+            dims +
+            '/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+            "</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>";
+        }
+        entries["[Content_Types].xml"] =
+          xml +
+          '<Types xmlns="' +
+          ns +
+          'package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          extra +
+          '<Override PartName="/word/document.xml" ContentType="' +
+          type +
+          'document.main+xml"/>' +
+          '<Override PartName="/word/footer1.xml" ContentType="' +
+          type +
+          'footer+xml"/></Types>';
+        entries["_rels/.rels"] = rels([["doc", "officeDocument", "word/document.xml"]]);
+        entries["word/_rels/document.xml.rels"] = rels(relsDoc);
+        let lang = "de-DE";
+        const para = (text, opts = {}) => {
+          const {
+            size = 23,
+            bold = false,
+            before = 0,
+            after = 145,
+            keep = false,
+            breakPage = false,
+            head = "",
+            bullet = false,
+          } = opts;
+          const value = escapeText(text.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""))
+            .split(/\r\n?|\n/)
+            .join('</w:t><w:br/><w:t xml:space="preserve">');
+          return (
+            "<w:p><w:pPr>" +
+            (keep ? "<w:keepNext/>" : "") +
+            "<w:keepLines/>" +
+            (breakPage ? "<w:pageBreakBefore/>" : "") +
+            '<w:spacing w:before="' +
+            before +
+            '" w:after="' +
+            after +
+            '" w:line="300" w:lineRule="auto"/>' +
+            (bullet ? '<w:ind w:left="340" w:hanging="280"/>' : "") +
+            "</w:pPr>" +
+            head +
+            "<w:r><w:rPr>" +
+            '<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>' +
+            (bold ? "<w:b/>" : "") +
+            '<w:sz w:val="' +
+            size +
+            '"/><w:lang w:val="' +
+            lang +
+            '"/></w:rPr>' +
+            '<w:t xml:space="preserve">' +
+            value +
+            "</w:t></w:r></w:p>"
+          );
+        };
+        entries["word/footer1.xml"] =
+          xml + '<w:ftr xmlns:w="' + w + '">' + para(d.footer, { size: 18, after: 0 }) + "</w:ftr>";
+        const body = documents(d)
+          .map(({ en, blocks }, i) => {
+            lang = en ? "en-GB" : "de-DE";
+            let out = para((picture ? "   " : "") + d.company, {
+              size: 26,
+              bold: true,
+              after: 320,
+              keep: true,
+              head: picture.replace('id="ID"', 'id="' + (i + 1) + '"'),
+              breakPage: i > 0,
+            });
+            for (const b of blocks) {
+              if (b.type === "sign")
+                out +=
+                  para(b.line, { before: 160, after: 650, keep: true }) +
+                  para([b.name, b.position].filter(Boolean).join("\n"), { size: 22 });
+              else if (b.type === "title")
+                out += para(b.text, { size: 38, bold: true, after: 290, keep: true });
+              else if (b.type === "item") out += para("•   " + b.text, { bullet: true, after: 85 });
+              else if (b.type === "role")
+                out += para(b.text, { before: 75, bold: true, after: 95, keep: true });
+              else out += para(b.text);
+            }
+            return out;
+          })
+          .join("");
+        entries["word/document.xml"] =
+          xml +
+          '<w:document xmlns:w="' +
+          w +
+          '" xmlns:r="' +
+          r +
+          '"><w:body>' +
+          body +
+          '<w:sectPr><w:footerReference w:type="default" r:id="footer"/><w:pgSz w:w="11906" w:h="16838"/>' +
+          '<w:pgMar w:top="1134" w:right="1247" w:bottom="1247" w:left="1247" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+        return zip(entries);
+      }
+    </script>
+    <script id="app">
+      "use strict";
+      const $ = (s) => document.querySelector(s),
+        esc = escapeText;
+      const icons = {
+        brand:
+          "M6 3.5h8l4 4V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5q0-1.5 2-1.5ZM14 4v4h4M8 11h6m-6 4h3m2 2 2 2 6-7",
+        lock: "M7 10V7a5 5 0 1 1 10 0v3M5 10h14v11H5zM12 14v3",
+        plus: "M12 5v14M5 12h14",
+        folder: "M3 19V5h7l2 3h9v11zM3 11h18",
+        download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
+        expand: "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
+        next: "M4 12h16m-6-6 6 6-6 6",
+        back: "M20 12H4m6-6-6 6 6 6",
+        close: "m6 6 12 12M6 18 18 6",
+        check: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6",
+        warn: "M12 3 2 20h20ZM12 9v4m0 3v.1",
+        doc: "M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h5",
+        csv: "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11",
+        load: "M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5",
+        print: "M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zm11-2h1",
+        trash: "M4 6h16M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7",
+        bookmark: "M6 3h12v18l-6-4-6 4z",
+        user: "M15 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM5 20v-1a7 5 0 1 1 14 0v1",
+      };
+      function icon(k) {
+        return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`;
+      }
+      document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+      const stages = ["Person", "Werdegang", "Beurteilung", "Brief"];
+      let draft = sample(),
+        step = 0,
+        dirty = false,
+        records = [],
+        toastId;
+      const modal = $("#modal");
+      function notify(text) {
+        const t = $("#toast");
+        t.textContent = text;
+        t.hidden = false;
+        clearTimeout(toastId);
+        toastId = setTimeout(() => {
+          t.hidden = true;
+        }, 3800);
+      }
+      function getPath(key) {
+        const [k, i, a] = key.split(".");
+        return k === "jobs" ? draft.jobs[Number(i)][a] : draft[k];
+      }
+      function input(k, label, wide = false, type = "text", placeholder = "") {
+        const val = esc(getPath(k)),
+          attrs = `data-field="${k}" placeholder="${esc(placeholder)}"`;
+        const control =
+          type === "area"
+            ? `<textarea ${attrs} rows="3" maxlength="16000">${val}</textarea>`
+            : `<input ${attrs} type="${type}" value="${val}" maxlength="240" ${type === "date" ? 'min="0001-01-01" max="9999-12-31"' : ""}>`;
+        return `<label class="${wide ? "wide" : ""}">${label}${control}</label>`;
+      }
+      function select(k, label, options, wide = false) {
+        return `<label class="${wide ? "wide" : ""}">${label}<select data-field="${k}">${Object.entries(
+          options,
+        )
+          .map(([v, t]) => `<option value="${v}" ${getPath(k) === v ? "selected" : ""}>${esc(t)}</option>`)
+          .join("")}</select></label>`;
+      }
+      function tick(k, label) {
+        return `<label class="choice wide"><input type="checkbox" data-field="${k}" ${draft[k] ? "checked" : ""}>${label}</label>`;
+      }
+      function bilingual(k, label, type = "text", placeholder = "") {
+        return langs(draft)
+          .map((en) =>
+            input(
+              k + (en ? "En" : ""),
+              label + (en ? " · EN" : draft.lang === "both" ? " · DE" : ""),
+              true,
+              type,
+              placeholder,
+            ),
+          )
+          .join("");
+      }
+      function titlebar(label, extra = "") {
+        return `<div class="titlebar"><h1 id="currentTitle" tabindex="-1">${label}</h1>${extra}</div>`;
+      }
+      function person() {
+        const d = draft;
+        return (
+          titlebar(
+            "Person & Zeitraum",
+            d.demo
+              ? '<span class="badge">Beispieldaten</span>'
+              : `<button class="link" data-do="csv">${icon("csv")}CSV importieren</button>`,
+          ) +
+          `<div class="grid">
+      ${select("kind", "Zeugnisart", { end: "Endzeugnis", interim: "Zwischenzeugnis", training: "Ausbildungszeugnis", internship: "Praktikumszeugnis" })}
+      ${select("pronoun", "Personenbezug", { name: "Voller Name", she: "sie / she", he: "er / he" })}
+      ${input("name", "Vor- und Nachname", true, "text", "z. B. Alex Winter")}
+      ${input("company", "Unternehmen", true, "text", "Name laut Briefkopf")}
+      ${input("jobs.0.from", "Beginn", false, "date")}
+      ${d.kind === "interim" ? '<p class="small" style="align-self:end">Laufendes Beschäftigungsverhältnis</p>' : input("jobs." + (d.jobs.length - 1) + ".to", "Ende", false, "date")}
+    </div><hr><div class="grid">
+      ${select("gender", "Schreibweise für Personengruppen", { neutral: "Neutral · Team", plain: "Ohne Genderung · Kollegen", pair: "Paarform · Kolleginnen und Kollegen", star: "Stern · Kolleg*innen", colon: "Doppelpunkt · Kolleg:innen" }, true)}
+      ${tick("qualified", "Leistung und Verhalten beurteilen")}
+      ${d.kind === "interim" ? bilingual("reason", "Anlass als Satz (optional)", "area") : ""}
+      ${d.kind === "training" ? bilingual("goal", "Ausbildungsziel") + bilingual("skills", "Erworbene Fähigkeiten und Kenntnisse", "area") : ""}
+    </div>
+    ${d.demo ? `<div class="hint">${icon("user")}<span>Fiktives Beispiel · Mit „Neu“ beginnst du ohne Vorgaben.</span></div>` : ""}`
+        );
+      }
+      function jobs() {
+        return (
+          titlebar("Werdegang") +
+          draft.jobs
+            .map((j, i) => {
+              const prefix = "jobs." + i + ".";
+              return `<section class="station">
+        <div class="row"><h3>Station ${i + 1}</h3>
+        ${draft.jobs.length > 1 ? `<button class="link danger" data-do="remove" data-i="${i}">${icon("trash")}Entfernen</button>` : ""}</div>
+        <div class="grid">
+        <button data-do="library" data-i="${i}" class="wide">${icon("bookmark")}Berufsbild auswählen</button>
+        ${bilingual(prefix + "role", "Funktion oder Ausbildung")}
+        ${input(prefix + "from", "Von", false, "date")}
+        ${draft.kind === "interim" && i === draft.jobs.length - 1 ? "" : input(prefix + "to", "Bis", false, "date")}
+        ${bilingual(prefix + "tasks", "Aufgaben · eine pro Zeile", "area")}
+        </div><button class="link" data-do="remember" data-i="${i}">Als eigenes Berufsbild merken</button>
+      </section>`;
+            })
+            .join("") +
+          `<button data-do="add">${icon("plus")}Station hinzufügen</button>`
+        );
+      }
+      function grades() {
+        const d = draft;
+        if (!d.qualified)
+          return (
+            titlebar("Beurteilung") +
+            "<p>Für dieses Zeugnis sind Angaben zu Leistung und Verhalten ausgeschaltet.</p><hr>" +
+            tick("qualified", "Beurteilung aufnehmen")
+          );
+        return (
+          titlebar("Beurteilung", '<button class="link" data-do="clearGrades">Noten leeren</button>') +
+          tick("lead", "Führungsverantwortung berücksichtigen") +
+          '<div class="scorelegend"><span>1 · Sehr gut</span><span>5 · Mangelhaft</span></div>' +
+          active(d)
+            .map(
+              (k) =>
+                `<div class="score ${k === "total" ? "total" : ""}"><span>${esc(CRITERIA[k])}</span><div role="group" aria-label="${esc(CRITERIA[k])}" class="radio">${LEVELS.slice(
+                  1,
+                )
+                  .map(
+                    (text, j) =>
+                      `<button data-do="grade" data-k="${k}" data-i="${j + 1}" aria-pressed="${d.grades[k] === j + 1}" title="${esc(text)}" aria-label="${j + 1} · ${esc(text)}">${j + 1}</button>`,
+                  )
+                  .join("")}</div></div>`,
+            )
+            .join("") +
+          '<p class="small">Gesamturteil selbst wählen. Erneutes Anklicken entfernt die Note.</p><hr><div class="grid">' +
+          bilingual(
+            "notes",
+            "Individuelle Ergänzung (optional)",
+            "area",
+            "Konkretes Ergebnis als ganzen Satz ergänzen",
+          ) +
+          "</div>"
+        );
+      }
+      function letter() {
+        return (
+          titlebar("Brief & Unterschrift") +
+          `<div class="grid">
+    ${input("city", "Ort")}${input("date", "Ausstellungsdatum", false, "date")}
+    ${input("signer", "Unterzeichnende Person", true)}
+    ${bilingual("position", "Funktion der unterzeichnenden Person")}
+    ${input("footer", "Fußzeile (optional)", true)}
+    <div class="wide row"><label>Logo (optional, PNG oder JPEG)<input type="file" id="logo" accept="image/png,image/jpeg"></label>${draft.logo ? '<button class="link danger" data-do="removeLogo">Entfernen</button>' : ""}</div>
+    ${tick("closing", "Dank und gute Wünsche hinzufügen")}
+    ${tick("cover", "Anschreiben beilegen")}
+    ${draft.cover ? input("recipient", "Postanschrift einschließlich Name", true, "area") : ""}
+    </div>`
+        );
+      }
+      function renderEditor() {
+        $("#steps").innerHTML = stages
+          .map(
+            (s, i) =>
+              `<button data-do="step" data-i="${i}" ${step === i ? 'aria-current="step"' : ""}><b>${i + 1}</b>${s}</button>`,
+          )
+          .join("");
+        $("#fields").innerHTML = [person, jobs, grades, letter][step]();
+        $("#stepbar").innerHTML =
+          (step === 0
+            ? `<button class="link" data-do="${draft.demo ? "csv" : "sample"}">${icon(draft.demo ? "csv" : "doc")}${draft.demo ? "CSV importieren" : "Beispiel laden"}</button>`
+            : `<button data-do="step" data-i="${step - 1}">${icon("back")}Zurück</button>`) +
+          (step === 3
+            ? `<button class="primary" data-do="export">${icon("download")}Exportieren</button>`
+            : `<button class="primary" data-do="step" data-i="${step + 1}">Weiter ${["zum Werdegang", "zur Beurteilung", "zum Brief"][step]}${icon("next")}</button>`);
+      }
+      function pages() {
+        return documents(draft)
+          .map(({ en, blocks }) => {
+            let html = `<article class="sheet" lang="${en ? "en" : "de"}"><div class="letterhead">${draft.logo ? `<img src="${esc(draft.logo)}" alt="">` : ""}<span>${esc(draft.company) || "…"}</span></div>`;
+            for (const [i, b] of blocks.entries()) {
+              if (b.type === "sign")
+                html += `<div class="sign">${esc(b.line)}<div>${esc(b.name)}<br>${esc(b.position)}</div></div>`;
+              else if (b.type === "item")
+                html +=
+                  (blocks[i - 1]?.type === "item" ? "" : "<ul>") +
+                  "<li>" +
+                  esc(b.text) +
+                  "</li>" +
+                  (blocks[i + 1]?.type === "item" ? "" : "</ul>");
+              else if (b.type === "title") html += "<h3>" + esc(b.text) + "</h3>";
+              else html += `<p class="${b.type}">${esc(b.text)}</p>`;
+            }
+            return (
+              html + (draft.footer ? `<div class="bottom">${esc(draft.footer)}</div>` : "") + "</article>"
+            );
+          })
+          .join("");
+      }
+      function preview() {
+        const wrap = $("#papers"),
+          y = wrap.scrollTop;
+        wrap.innerHTML = pages();
+        wrap.scrollTop = y;
+        const { errors, warnings } = review(draft),
+          n = errors.length + warnings.length;
+        $("#review").innerHTML =
+          icon(n ? "warn" : "check") +
+          (n ? n + (n === 1 ? " Hinweis" : " Hinweise") : "Keine offenen Hinweise");
+        $("#review").classList.toggle("warn", n > 0);
+        $("#wordcount").textContent = wrap.innerText.trim().split(/\s+/).length + " Wörter";
+      }
+      function render() {
+        renderEditor();
+        $("#lang").innerHTML = Object.entries({ de: "DE", en: "EN", both: "Beide" })
+          .map(
+            ([k, v]) =>
+              `<button data-do="lang" data-k="${k}" aria-pressed="${draft.lang === k}">${v}</button>`,
+          )
+          .join("");
+        preview();
+      }
+      function show(title, html, large = false) {
+        modal.classList.toggle("large", large);
+        $("#dialogbody").innerHTML =
+          `<div class="modalhead"><h2 id="modalHeading">${esc(title)}</h2><button class="square" aria-label="Schließen" data-do="close">${icon("close")}</button></div>${html}<p id="error" role="alert" class="error" hidden></p>`;
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+      }
+      function closeModal() {
+        modal.close();
+        records = [];
+        $("#dialogbody").replaceChildren();
+      }
+      modal.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        closeModal();
+      });
+      function option(action, glyph, title, sub) {
+        return `<button data-do="${action}" class="option">${icon(glyph)}<span>${esc(title)}<span class="small">${esc(sub)}</span></span></button>`;
+      }
+      function report(exporting) {
+        const { errors, warnings } = review(draft);
+        const items = (list) => "<ul>" + list.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+        let body = errors.length ? "<h3>Fehlende oder ungültige Angaben</h3>" + items(errors) : "";
+        if (warnings.length) body += "<h3>Bitte inhaltlich prüfen</h3>" + items(warnings);
+        if (!body && !exporting)
+          body =
+            "<p>Die geprüften Felder sind ausgefüllt. Es wurden keine Widersprüche durch die eingebauten Regeln erkannt.</p>";
+        if (exporting && !errors.length) {
+          body +=
+            (draft.lang === "both"
+              ? "<p>Freie Texte und Aufgaben werden nicht automatisch übersetzt. Beide Sprachfassungen vor dem Export vergleichen.</p>"
+              : "") +
+            `<p>${draft.demo ? "Dieser Entwurf enthält Beispieldaten. " : ""}${{ de: "Deutsch", en: "Englisch", both: "Deutsch und Englisch" }[draft.lang]}${draft.cover ? " mit Anschreiben" : ""}. Exporte enthalten unverschlüsselte Daten.</p>` +
+            option("word", "doc", "Word herunterladen", "Bearbeitbares Dokument im Format .docx") +
+            option("print", "print", "Drucken / PDF", "Im Druckdialog als PDF speichern");
+        }
+        body +=
+          '<p class="small">Vor Weitergabe Wortlaut, Tatsachen und Unterschrift prüfen. Die Hinweise ersetzen keine rechtliche Prüfung.</p>';
+        if (errors.length)
+          body +=
+            '<div class="actions"><button class="primary" data-do="close">Weiter bearbeiten</button></div>';
+        show(
+          errors.length
+            ? "Entwurf vervollständigen"
+            : exporting
+              ? "Zeugnis exportieren"
+              : "Hinweise zum Entwurf",
+          body,
+        );
+      }
+      function download(blob, name) {
+        const url = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+      }
+      function replace(d, changed = false) {
+        if (
+          dirty &&
+          !confirm(
+            "Aktuellen Entwurf einschließlich eigener Berufsbilder ersetzen? Ungesicherte Änderungen gehen verloren.",
+          )
+        )
+          return;
+        draft = d;
+        dirty = changed;
+        step = 0;
+        $("#printArea")?.remove();
+        closeModal();
+        render();
+        $("#papers").scrollTop = 0;
+        window.scrollTo(0, 0);
+      }
+      function library(i) {
+        const cards = [...ROLES.map(fromRole), ...draft.library];
+        show(
+          "Berufsbild auswählen",
+          `<p class="small">Funktion und Tätigkeiten beider Sprachen werden ersetzt. Nur tatsächlich ausgeübte Aufgaben stehen lassen.</p>
+    ${cards.map((item, k) => `<button class="option" data-do="applyRole" data-i="${i}" data-n="${k}">${icon("bookmark")}<span>${esc(item.role || item.roleEn)}<span class="small">${k >= ROLES.length ? "Eigenes Berufsbild · " : ""}${esc(item.roleEn || item.role)}</span></span></button>`).join("")}`,
+        );
+      }
+      function csvDialog() {
+        show(
+          "Person aus CSV übernehmen",
+          `<p>Wähle eine lokale UTF-8-Datei mit Semikolon, Komma oder Tabulator. „Name“ oder „Vorname“ und „Nachname“ sind erforderlich.</p>
+    <p class="small">Optional sind Unternehmen, Beginn, Ende, Funktion, Aufgaben, Funktion_EN und Aufgaben_EN. Daten als TT.MM.JJJJ oder JJJJ-MM-TT angeben.</p>
+    <button class="link" data-do="csvDemo">${icon("download")}Beispiel-CSV herunterladen</button>
+    <label>CSV-Datei<input type="file" id="csvInput" accept=".csv,text/csv,.tsv"></label>
+    <div id="csvOptions"></div>`,
+        );
+      }
+      function fileDialog() {
+        show(
+          "Entwurf & Daten",
+          option(
+            "save",
+            "lock",
+            "Entwurf verschlüsselt sichern",
+            "Enthält alle Eingaben und eigene Berufsbilder",
+          ) +
+            option("open", "folder", "Entwurf öffnen", "Lokale Datei mit der Endung .zgn") +
+            option("csv", "csv", "Person aus CSV übernehmen", "Neue Akte ohne Bewertungen beginnen") +
+            option("sample", "user", "Beispiel laden", "Fiktive Angaben zum Ausprobieren") +
+            option(
+              "clear",
+              "trash",
+              "Arbeitsdaten leeren",
+              "Entwurf und eigene Berufsbilder aus der Ansicht entfernen",
+            ),
+        );
+      }
+      function passwordDialog(save) {
+        if (!crypto.subtle) throw Error("Zum Öffnen und Speichern ist Web Crypto erforderlich.");
+        show(
+          save ? "Verschlüsselt sichern" : "Entwurf öffnen",
+          (save
+            ? "<p>Eine lokale Datei enthält alle Entwurfsfelder, auch ausgeblendete Sprachfassungen und Bewertungen. Das Passwort kann nicht zurückgesetzt werden.</p>"
+            : '<label>Verschlüsselte Datei<input type="file" id="encrypted" accept=".zgn"></label>') +
+            `<label>Passwort${save ? " (mindestens 12 Zeichen)" : ""}<input id="pw" autocomplete="off" type="password"></label>` +
+            (save
+              ? '<label>Passwort wiederholen<input id="pw2" type="password" autocomplete="off"></label>'
+              : "") +
+            `<div class="actions"><button class="primary" data-do="${save ? "encrypt" : "decrypt"}">${save ? "Datei sichern" : "Öffnen"}</button></div>`,
+        );
+      }
+      async function loadImage(src) {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        if (!img.naturalWidth || !img.naturalHeight) throw Error("Bild ist leer.");
+        return img;
+      }
+      function showError(e) {
+        const box = $("#error");
+        if (modal.open && box) {
+          box.textContent = e.message;
+          box.hidden = false;
+        } else notify(e.message);
+      }
+      function goTo(i) {
+        step = i;
+        renderEditor();
+        if ($(".editor").getBoundingClientRect().top < 0) $(".editor").scrollIntoView();
+        $("#currentTitle").focus({ preventScroll: true });
+      }
+      async function action(btn) {
+        const { do: cmd, k } = btn.dataset,
+          i = Number(btn.dataset.i);
+        switch (cmd) {
+          case "step":
+            goTo(i);
+            return;
+          case "close":
+            closeModal();
+            return;
+          case "new":
+            replace(blank());
+            return;
+          case "clear":
+            if (
+              !confirm(
+                "Alle Arbeitsdaten in diesem Tab leeren? Bereits gespeicherte Dateien bleiben erhalten.",
+              )
+            )
+              return;
+            dirty = false;
+            replace(blank());
+            notify("Arbeitsdaten geleert.");
+            return;
+          case "sample":
+            replace(sample());
+            return;
+          case "files":
+            fileDialog();
+            return;
+          case "csv":
+            csvDialog();
+            return;
+          case "csvDemo":
+            download(
+              new Blob(
+                [
+                  '\ufeffName;Unternehmen;Beginn;Ende;Funktion;Aufgaben;Funktion_EN;Aufgaben_EN\r\nAlex Winter;Beispielfirma;01.03.2023;31.10.2026;Einkauf;"Angebote vergleichen; Bestellungen verfolgen";Procurement;Comparing quotes and tracking orders\r\nMika Sommer;Beispielfirma;01.04.2024;;Softwareentwicklung;Testplanung;Software development;Planning tests\r\n',
+                ],
+                { type: "text/csv;charset=utf-8" },
+              ),
+              "Beispiel.csv",
+            );
+            return;
+          case "takeCSV": {
+            const row = records[Number($("#person").value)];
+            if (!row) throw Error("Eine Person wählen.");
+            replace({ ...blank(), ...row }, true);
+            return;
+          }
+          case "save":
+            passwordDialog(true);
+            return;
+          case "open":
+            passwordDialog(false);
+            return;
+          case "encrypt": {
+            const pw = $("#pw").value;
+            if (pw !== $("#pw2").value) throw Error("Die Passwörter stimmen nicht überein.");
+            const box = await seal(draft, pw);
+            if (!btn.isConnected) return;
+            download(new Blob([box], { type: "application/octet-stream" }), "Entwurf.zgn");
+            closeModal();
+            notify("Download gestartet. Datei vor dem Schließen prüfen.");
+            return;
+          }
+          case "decrypt": {
+            const file = $("#encrypted").files[0],
+              pw = $("#pw").value;
+            if (!file || file.size > 4500000) throw Error("Eine Entwurfsdatei bis 4,5 MB wählen.");
+            const opened = await unseal(await file.text(), pw, () =>
+              btn.isConnected && confirm("Der Wortlaut weicht vom gespeicherten Stand ab. Zum Beispiel kann sich der Katalog geändert haben. Die Eingaben mit neuen Formulierungen öffnen? Die ursprüngliche Datei bleibt unverändert."),
+            );
+            if (opened.logo) await loadImage(opened.logo);
+            if (btn.isConnected) replace(opened);
+            return;
+          }
+          case "export":
+            report(true);
+            return;
+          case "review":
+            report(false);
+            return;
+          case "expand":
+            show("Dokumentvorschau", '<div class="pages">' + pages() + "</div>", true);
+            return;
+          case "word": {
+            const image = draft.logo ? await loadImage(draft.logo) : null;
+            if (!btn.isConnected) return;
+            download(word(draft, image), "Zeugnis.docx");
+            closeModal();
+            return;
+          }
+          case "print":
+            closeModal();
+            window.print();
+            return;
+          case "about":
+            show(
+              "Daten & Hinweise",
+              "<p>Diese Datei arbeitet ohne Backend, KI-Dienst oder automatische Speicherung. Änderungen gelten im aktuellen Tab. Eigene Berufsbilder gehören zum Entwurf.</p><p>Unter „Datei“ lässt sich der Entwurf verschlüsselt sichern oder der Tab leeren. Bereits gespeicherte Dateien, Druckaufträge und Browser-Sicherungen musst du separat verwalten.</p><p>Die Mustertexte sind eigene Entwürfe. Die Prüfung deckt ausgewählte Eingabefehler, Notenabstände und mögliche Unklarheiten ab. Sie bewertet keine Person und erteilt keine Freigabe.</p>",
+            );
+            return;
+          case "lang":
+            draft.lang = k;
+            break;
+          case "add":
+            if (draft.jobs.length >= 50) throw Error("Maximal 50 Stationen.");
+            draft.jobs.push(emptyJob());
+            break;
+          case "remove":
+            if (!confirm("Diese Station mit ihren Tätigkeiten entfernen?")) return;
+            draft.jobs.splice(i, 1);
+            break;
+          case "library":
+            library(i);
+            return;
+          case "applyRole": {
+            const j = draft.jobs[i],
+              n = Number(btn.dataset.n);
+            if (
+              [j.role, j.tasks, j.roleEn, j.tasksEn].some(Boolean) &&
+              !confirm("Funktion und Aufgaben dieser Station in beiden Sprachen ersetzen?")
+            )
+              return;
+            Object.assign(j, n < ROLES.length ? fromRole(ROLES[n]) : draft.library[n - ROLES.length]);
+            closeModal();
+            break;
+          }
+          case "remember": {
+            const { role, tasks, roleEn, tasksEn } = draft.jobs[i];
+            if (!((role.trim() && tasks.trim()) || (roleEn.trim() && tasksEn.trim())))
+              throw Error("Funktion und Aufgaben ergänzen.");
+            if (draft.library.length >= 100) throw Error("Maximal 100 eigene Berufsbilder.");
+            draft.library.push({ role, tasks, roleEn, tasksEn });
+            notify("Im Entwurf gemerkt.");
+            break;
+          }
+          case "grade":
+            draft.grades[k] = draft.grades[k] === i ? 0 : i;
+            dirty = true;
+            btn.parentElement
+              .querySelectorAll("button")
+              .forEach((el) =>
+                el.setAttribute("aria-pressed", String(Number(el.dataset.i) === draft.grades[k])),
+              );
+            preview();
+            return;
+          case "clearGrades":
+            if (!confirm("Alle Noten aus diesem Entwurf entfernen?")) return;
+            for (const key in draft.grades) draft.grades[key] = 0;
+            break;
+          case "removeLogo":
+            draft.logo = "";
+            break;
+          default:
+            return;
+        }
+        dirty = true;
+        render();
+        if (cmd === "add") $("#fields .station:last-of-type input")?.focus();
+      }
+      document.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-do]");
+        if (!btn) return;
+        const wait = ["encrypt", "decrypt", "word"].includes(btn.dataset.do);
+        if (wait) btn.disabled = true;
+        try {
+          await action(btn);
+        } catch (err) {
+          showError(err);
+        } finally {
+          if (wait) btn.disabled = false;
+        }
+      });
+      document.addEventListener("input", (e) => {
+        const t = e.target;
+        const path = t.dataset.field;
+        if (!path) return;
+        const v = t.type === "checkbox" ? t.checked : t.value;
+        const [k, i, a] = path.split(".");
+        if (k === "jobs") draft.jobs[Number(i)][a] = v;
+        else draft[k] = v;
+        dirty = true;
+        if (["kind", "qualified", "lead", "cover"].includes(k)) {
+          renderEditor();
+          document.querySelector('[data-field="' + k + '"]')?.focus({ preventScroll: true });
+        }
+        preview();
+      });
+      document.addEventListener("change", async (e) => {
+        const t = e.target;
+        if (t.type !== "file") return;
+        const f = t.files[0];
+        try {
+          if (t.id === "csvInput") {
+            records = [];
+            $("#csvOptions").replaceChildren();
+            $("#error").hidden = true;
+            if (!f) return;
+            if (f.size > 2000000) throw Error("Maximal 2 MB pro CSV-Datei.");
+            const parsed = parseCSV(new TextDecoder("utf-8", { fatal: true }).decode(await f.arrayBuffer()));
+            if (!t.isConnected || t.files[0] !== f) return;
+            records = parsed;
+            $("#csvOptions").innerHTML =
+              `<label>Person wählen<select id="person">${records.map((p, i) => `<option value="${i}">${i + 1} · ${esc(p.name)} · ${esc(p.company)}</option>`).join("")}</select></label><div class="actions"><button data-do="takeCSV" class="primary">Übernehmen</button></div>`;
+          } else if (t.id === "logo" && f) {
+            if (f.size > 1000000 || !["image/png", "image/jpeg"].includes(f.type))
+              throw Error("Bitte PNG oder JPEG bis 1 MB wählen.");
+            const bytes = new Uint8Array(await f.arrayBuffer());
+            const prefix = f.type === "image/png" ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255];
+            if (!prefix.every((v, i) => bytes[i] === v)) throw Error("Unpassendes Logoformat.");
+            const src = "data:" + f.type + ";base64," + to64(bytes);
+            const image = await loadImage(src);
+            if (image.naturalWidth * image.naturalHeight > 16000000)
+              throw Error("Bitte ein kleineres Logo wählen.");
+            if (t.isConnected && t.files[0] === f) {
+              draft.logo = src;
+              dirty = true;
+              render();
+            }
+          }
+        } catch (err) {
+          showError(err);
+        }
+      });
+      window.addEventListener("beforeprint", () => {
+        $("#printArea")?.remove();
+        const area = document.createElement("div");
+        area.id = "printArea";
+        if (review(draft).errors.length)
+          area.textContent = "Entwurf unvollständig. Bitte Hinweise im Zeugnisgenerator prüfen.";
+        else area.innerHTML = pages();
+        document.body.appendChild(area);
+      });
+      window.addEventListener("afterprint", () => $("#printArea")?.remove());
+      window.addEventListener("beforeunload", (e) => {
+        if (dirty) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>
