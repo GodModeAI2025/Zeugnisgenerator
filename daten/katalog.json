@@ -1,27 +1,32 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "Entwurf ohne fachliche und rechtliche Freigabe",
-  "origin": "Eigene zweisprachige Muster für dieses Projekt. Keine Übernahme der recherchierten Fremdkataloge.",
+  "origin": "Eigene DE/EN-Sätze und Tätigkeiten. Kategorien mit MIT-Quellen abgeglichen. Quelle und Rechte der separaten ESCO-Auswahl siehe esco.json, mit.json und THIRD_PARTY_NOTICES.md.",
   "grades": [
     {
       "grade": 1,
-      "label": "Sehr gut"
+      "label": "Sehr gut",
+      "en": "Excellent"
     },
     {
       "grade": 2,
-      "label": "Gut"
+      "label": "Gut",
+      "en": "Good"
     },
     {
       "grade": 3,
-      "label": "Befriedigend"
+      "label": "Befriedigend",
+      "en": "Satisfactory"
     },
     {
       "grade": 4,
-      "label": "Ausreichend"
+      "label": "Ausreichend",
+      "en": "Sufficient"
     },
     {
       "grade": 5,
-      "label": "Mangelhaft"
+      "label": "Mangelhaft",
+      "en": "Unsatisfactory"
     }
   ],
   "criteria": [
@@ -32,29 +37,53 @@
         {
           "grade": 1,
           "de": "[beherrscht/beherrschte] das Fachgebiet in außergewöhnlicher Tiefe und [findet/fand] auch für neuartige Fragen überzeugende Lösungen",
-          "en": "[demonstrates/demonstrated] exceptional expertise and [finds/found] effective solutions even to unfamiliar problems"
+          "en": "[demonstrates/demonstrated] exceptional expertise and [finds/found] effective solutions even to unfamiliar problems",
+          "alternative": {
+            "de": "[verfügt/verfügte] über herausragendes Fachwissen und [verbindet/verband] es souverän mit Kenntnissen angrenzender Gebiete",
+            "en": "[has/had] outstanding expertise and confidently [draws/drew] on knowledge of related fields"
+          }
         },
         {
           "grade": 2,
           "de": "[nutzt/nutzte] fundierte Fachkenntnisse auch bei schwierigen Aufgaben sicher",
-          "en": "[applies/applied] sound professional knowledge confidently, even to complex tasks"
+          "en": "[applies/applied] sound professional knowledge confidently, even to complex tasks",
+          "alternative": {
+            "de": "[beherrscht/beherrschte] die fachlichen Grundlagen und Details des Aufgabengebiets sicher",
+            "en": "[shows/showed] a strong command of both the fundamentals and the finer points of the role"
+          }
         },
         {
           "grade": 3,
           "de": "[bringt/brachte] die für die Aufgaben erforderlichen Fachkenntnisse mit",
-          "en": "[has/had] the professional knowledge required for the role"
+          "en": "[has/had] the professional knowledge required for the role",
+          "alternative": {
+            "de": "[verfügt/verfügte] über die für die Tätigkeit nötigen Kenntnisse",
+            "en": "[possesses/possessed] the knowledge needed for the work"
+          }
         },
         {
           "grade": 4,
           "de": "[wendet/wandte] die fachlichen Grundlagen bei vertrauten Aufgaben an und [benötigt/benötigte] bei neuen Fragen Unterstützung",
-          "en": "[applies/applied] basic knowledge to familiar tasks and [needs/needed] support with new issues"
+          "en": "[applies/applied] basic knowledge to familiar tasks and [needs/needed] support with new issues",
+          "alternative": {
+            "de": "[kennt/kannte] die wesentlichen Grundlagen und [braucht/brauchte] bei Einzelheiten noch Hilfestellung",
+            "en": "[knows/knew] the essentials and [needs/needed] some guidance on points of detail"
+          }
         },
         {
           "grade": 5,
           "de": "[benötigt/benötigte] auch bei wiederkehrenden Fachfragen regelmäßig Anleitung",
-          "en": "[requires/required] regular guidance even on recurring issues"
+          "en": "[requires/required] regular guidance even on recurring issues",
+          "alternative": {
+            "de": "[weist/wies] in wesentlichen Teilen des Fachgebiets noch Kenntnislücken auf",
+            "en": "[has/had] gaps in knowledge in key areas of the role"
+          }
         }
-      ]
+      ],
+      "en": "Expertise",
+      "group": "core",
+      "optional": false,
+      "leadOnly": false
     },
     {
       "id": "method",
@@ -63,29 +92,53 @@
         {
           "grade": 1,
           "de": "[plant/plante] vorausschauend, [erkennt/erkannte] Risiken frühzeitig und [setzt/setzte] jederzeit die richtigen Prioritäten",
-          "en": "[plans/planned] ahead, [identifies/identified] risks early and consistently [sets/set] the right priorities"
+          "en": "[plans/planned] ahead, [identifies/identified] risks early and consistently [sets/set] the right priorities",
+          "alternative": {
+            "de": "[ordnet/ordnete] auch vielschichtige Aufgaben jederzeit klar und [stimmt/stimmte] die Arbeitsschritte ausgezeichnet aufeinander ab",
+            "en": "[brings/brought] exceptional clarity to complex assignments and consistently [coordinates/coordinated] each stage of the work"
+          }
         },
         {
           "grade": 2,
           "de": "[organisiert/organisierte] die Arbeit selbstständig und [hält/hielt] vereinbarte Termine zuverlässig ein",
-          "en": "[organises/organised] work independently and reliably [meets/met] agreed deadlines"
+          "en": "[organises/organised] work independently and reliably [meets/met] agreed deadlines",
+          "alternative": {
+            "de": "[geht/ging] auch bei anspruchsvollen Aufträgen systematisch und selbstständig vor",
+            "en": "[takes/took] a systematic and independent approach even to demanding assignments"
+          }
         },
         {
           "grade": 3,
           "de": "[strukturiert/strukturierte] die Arbeit zweckmäßig und [hält/hielt] die vereinbarten Abläufe ein",
-          "en": "[organises/organised] work effectively and [follows/followed] agreed procedures"
+          "en": "[organises/organised] work effectively and [follows/followed] agreed procedures",
+          "alternative": {
+            "de": "[bearbeitet/bearbeitete] die Aufgaben in einer sinnvollen Reihenfolge",
+            "en": "[carries/carried] out tasks in a logical sequence"
+          }
         },
         {
           "grade": 4,
           "de": "[benötigt/benötigte] bei der Priorisierung und Terminplanung gelegentlich Unterstützung",
-          "en": "[needs/needed] occasional help with priorities and deadlines"
+          "en": "[needs/needed] occasional help with priorities and deadlines",
+          "alternative": {
+            "de": "[findet/fand] bei vertrauten Aufgaben einen geeigneten Arbeitsablauf, bei neuen Aufgaben mit Unterstützung",
+            "en": "[establishes/established] a suitable routine for familiar tasks and [needs/needed] help with unfamiliar ones"
+          }
         },
         {
           "grade": 5,
           "de": "[benötigt/benötigte] häufig Unterstützung bei der Planung und Einhaltung von Terminen",
-          "en": "[needs/needed] frequent support in scheduling work and meeting deadlines"
+          "en": "[needs/needed] frequent support in scheduling work and meeting deadlines",
+          "alternative": {
+            "de": "[benötigt/benötigte] bei der Einteilung der täglichen Arbeit regelmäßige Anleitung",
+            "en": "[needs/needed] regular guidance in organising day-to-day work"
+          }
         }
-      ]
+      ],
+      "en": "Working methods",
+      "group": "core",
+      "optional": false,
+      "leadOnly": false
     },
     {
       "id": "quality",
@@ -94,29 +147,53 @@
         {
           "grade": 1,
           "de": "Die Ergebnisse [übertreffen/übertrafen] unsere Anforderungen durchgehend in Qualität und Genauigkeit.",
-          "en": "The results consistently [exceed/exceeded] our requirements for quality and accuracy."
+          "en": "The results consistently [exceed/exceeded] our requirements for quality and accuracy.",
+          "alternative": {
+            "de": "Die Arbeitsergebnisse [zeichnen/zeichneten] sich stets durch außerordentliche Präzision und hohe Praxistauglichkeit aus.",
+            "en": "The work consistently [stands/stood] out for its exceptional accuracy and practical value."
+          }
         },
         {
           "grade": 2,
           "de": "Die Ergebnisse [liegen/lagen] regelmäßig über unseren Qualitätsanforderungen.",
-          "en": "The results regularly [exceed/exceeded] our quality requirements."
+          "en": "The results regularly [exceed/exceeded] our quality requirements.",
+          "alternative": {
+            "de": "Die Ergebnisse [überzeugen/überzeugten] durch hohe Genauigkeit und [lassen/ließen] sich direkt weiterverwenden.",
+            "en": "The results [are/were] highly accurate and ready for immediate use."
+          }
         },
         {
           "grade": 3,
           "de": "Die Ergebnisse [entsprechen/entsprachen] den vereinbarten Anforderungen.",
-          "en": "The results [meet/met] the agreed requirements."
+          "en": "The results [meet/met] the agreed requirements.",
+          "alternative": {
+            "de": "Die Arbeitsergebnisse [erreichen/erreichten] den vorgesehenen Qualitätsstandard.",
+            "en": "The work [meets/met] the specified quality standard."
+          }
         },
         {
           "grade": 4,
           "de": "Die Ergebnisse [erfüllen/erfüllten] die wesentlichen Anforderungen, [erfordern/erforderten] aber teilweise Nacharbeit.",
-          "en": "The results [meet/met] the main requirements, although some work [needs/needed] revision."
+          "en": "The results [meet/met] the main requirements, although some work [needs/needed] revision.",
+          "alternative": {
+            "de": "Die Ergebnisse [sind/waren] nach einzelnen Korrekturen verwendbar.",
+            "en": "The work [is/was] usable after some corrections."
+          }
         },
         {
           "grade": 5,
           "de": "Die Ergebnisse [erreichen/erreichten] die vereinbarte Qualität wiederholt nicht.",
-          "en": "The results repeatedly [fall/fell] short of the agreed quality standards."
+          "en": "The results repeatedly [fall/fell] short of the agreed quality standards.",
+          "alternative": {
+            "de": "Wesentliche Teile der Ergebnisse [müssen/mussten] mehrfach überarbeitet werden.",
+            "en": "Substantial parts of the work [require/required] repeated revision."
+          }
         }
-      ]
+      ],
+      "en": "Results",
+      "group": "core",
+      "optional": false,
+      "leadOnly": false
     },
     {
       "id": "leadership",
@@ -125,29 +202,53 @@
         {
           "grade": 1,
           "de": "[gibt/gab] dem Team eine klare Richtung und [fördert/förderte] die Entwicklung jedes Teammitglieds in besonderem Maße",
-          "en": "[gives/gave] the team clear direction and exceptional support for individual development"
+          "en": "[gives/gave] the team clear direction and exceptional support for individual development",
+          "alternative": {
+            "de": "[richtet/richtete] das Team auch in schwierigen Phasen ausgezeichnet auf gemeinsame Ziele aus",
+            "en": "[keeps/kept] the team exceptionally well focused on shared goals through demanding periods"
+          }
         },
         {
           "grade": 2,
           "de": "[vereinbart/vereinbarte] klare Ziele und [unterstützt/unterstützte] das Team wirksam bei der Umsetzung",
-          "en": "[sets/set] clear objectives and [supports/supported] the team effectively in achieving them"
+          "en": "[sets/set] clear objectives and [supports/supported] the team effectively in achieving them",
+          "alternative": {
+            "de": "[führt/führte] das Team mit klaren Absprachen und wirksamer Unterstützung",
+            "en": "[leads/led] the team effectively through clear agreements and practical support"
+          }
         },
         {
           "grade": 3,
           "de": "[verteilt/verteilte] die Aufgaben im Team angemessen und [prüft/prüfte] die Zielerreichung",
-          "en": "[allocates/allocated] work appropriately and [reviews/reviewed] progress against objectives"
+          "en": "[allocates/allocated] work appropriately and [reviews/reviewed] progress against objectives",
+          "alternative": {
+            "de": "[vermittelt/vermittelte] dem Team die vereinbarten Ziele und [bespricht/besprach] die Fortschritte",
+            "en": "[communicates/communicated] agreed goals to the team and [reviews/reviewed] progress"
+          }
         },
         {
           "grade": 4,
           "de": "[braucht/brauchte] bei der Abstimmung der Teamziele gelegentlich Unterstützung",
-          "en": "[needs/needed] occasional help with coordinating team objectives"
+          "en": "[needs/needed] occasional help with coordinating team objectives",
+          "alternative": {
+            "de": "[gibt/gab] dem Team bei Routineaufgaben Orientierung und [braucht/brauchte] bei Zielkonflikten Unterstützung",
+            "en": "[guides/guided] the team on routine work and [needs/needed] help with conflicting goals"
+          }
         },
         {
           "grade": 5,
           "de": "[klärt/klärte] die Zuständigkeiten im Team wiederholt erst nach Rückfragen",
-          "en": "[clarifies/clarified] responsibilities within the team only after repeated requests"
+          "en": "[clarifies/clarified] responsibilities within the team only after repeated requests",
+          "alternative": {
+            "de": "[lässt/ließ] wesentliche Fragen der Zusammenarbeit im Team wiederholt ungeklärt",
+            "en": "[leaves/left] important issues affecting teamwork unresolved on several occasions"
+          }
         }
-      ]
+      ],
+      "en": "Leadership",
+      "group": "core",
+      "optional": false,
+      "leadOnly": true
     },
     {
       "id": "conduct",
@@ -156,29 +257,53 @@
         {
           "grade": 1,
           "de": "jederzeit vorbildlich",
-          "en": "consistently exemplary"
+          "en": "consistently exemplary",
+          "alternative": {
+            "de": "ausnahmslos vorbildlich",
+            "en": "exemplary in every respect"
+          }
         },
         {
           "grade": 2,
           "de": "stets einwandfrei",
-          "en": "consistently professional"
+          "en": "consistently professional",
+          "alternative": {
+            "de": "jederzeit einwandfrei",
+            "en": "professional at all times"
+          }
         },
         {
           "grade": 3,
           "de": "korrekt",
-          "en": "appropriate"
+          "en": "appropriate",
+          "alternative": {
+            "de": "einwandfrei",
+            "en": "in line with professional expectations"
+          }
         },
         {
           "grade": 4,
           "de": "überwiegend angemessen",
-          "en": "generally appropriate"
+          "en": "generally appropriate",
+          "alternative": {
+            "de": "im Wesentlichen angemessen",
+            "en": "largely appropriate"
+          }
         },
         {
           "grade": 5,
           "de": "wiederholt nicht angemessen",
-          "en": "repeatedly below expectations"
+          "en": "repeatedly below expectations",
+          "alternative": {
+            "de": "in mehreren Situationen unangemessen",
+            "en": "inappropriate on several occasions"
+          }
         }
-      ]
+      ],
+      "en": "Professional conduct",
+      "group": "core",
+      "optional": false,
+      "leadOnly": false
     },
     {
       "id": "total",
@@ -187,27 +312,1371 @@
         {
           "grade": 1,
           "de": "stets zu unserer vollsten Zufriedenheit",
-          "en": "consistently to an exceptionally high standard"
+          "en": "consistently to an exceptionally high standard",
+          "alternative": {
+            "de": "durchgehend in herausragender Qualität",
+            "en": "to an outstanding standard throughout"
+          }
         },
         {
           "grade": 2,
           "de": "stets zu unserer vollen Zufriedenheit",
-          "en": "consistently to a high standard"
+          "en": "consistently to a high standard",
+          "alternative": {
+            "de": "stets mit guten Ergebnissen",
+            "en": "with consistently good results"
+          }
         },
         {
           "grade": 3,
           "de": "zu unserer vollen Zufriedenheit",
-          "en": "to the expected standard"
+          "en": "to the expected standard",
+          "alternative": {
+            "de": "entsprechend unseren Erwartungen",
+            "en": "in line with our expectations"
+          }
         },
         {
           "grade": 4,
           "de": "zu unserer Zufriedenheit",
-          "en": "to a sufficient standard"
+          "en": "to a sufficient standard",
+          "alternative": {
+            "de": "mit Ergebnissen, die unsere Mindestanforderungen [erfüllen/erfüllten]",
+            "en": "to the minimum standard required"
+          }
         },
         {
           "grade": 5,
           "de": "nur teilweise zu unserer Zufriedenheit",
-          "en": "only partly to the required standard"
+          "en": "only partly to the required standard",
+          "alternative": {
+            "de": "mit deutlichen Abweichungen von den vereinbarten Anforderungen",
+            "en": "well below the agreed standard"
+          }
+        }
+      ],
+      "en": "Overall assessment",
+      "group": "core",
+      "optional": false,
+      "leadOnly": false
+    },
+    {
+      "id": "experience",
+      "label": "Berufserfahrung",
+      "en": "Professional experience",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erkennt/erkannte] selbst bei neuartigen Fällen entscheidende Parallelen zu früheren Projekten und [leitet/leitete] daraus ausgezeichnete Lösungen ab.",
+          "en": "~ [identifies/identified] crucial parallels with earlier projects even in unfamiliar cases and [uses/used] them to develop outstanding solutions.",
+          "alternative": {
+            "de": "Die breite Praxiserfahrung [ermöglicht/ermöglichte] auch in ungewöhnlichen Situationen ein außerordentlich sicheres Vorgehen.",
+            "en": "Extensive practical experience [enables/enabled] exceptionally sound judgement even in unusual situations."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [nutzt/nutzte] Erfahrungen aus früheren Aufträgen gezielt, um schwierige Fälle sicher zu bearbeiten.",
+          "en": "~ [draws/drew] effectively on previous assignments to handle difficult cases with confidence.",
+          "alternative": {
+            "de": "Praktische Erfahrung [kommt/kam] auch bei anspruchsvollen Aufgaben deutlich zum Tragen.",
+            "en": "Practical experience [proves/proved] valuable even on demanding assignments."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [greift/griff] bei vergleichbaren Aufgaben auf bewährte Vorgehensweisen zurück.",
+          "en": "~ [uses/used] proven approaches when handling similar tasks.",
+          "alternative": {
+            "de": "Die vorhandene Erfahrung [entspricht/entsprach] den Anforderungen der Tätigkeit.",
+            "en": "Practical experience [matches/matched] the requirements of the role."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [überträgt/übertrug] frühere Erfahrungen nach einem Hinweis auf ähnliche Fälle.",
+          "en": "~ [applies/applied] previous experience to similar cases when prompted.",
+          "alternative": {
+            "de": "Bei Abweichungen von bekannten Fällen [ist/war] gelegentlich Rat erforderlich.",
+            "en": "Occasional advice [is/was] needed when cases [differ/differed] from familiar ones."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [braucht/brauchte] wiederholt Anleitung, um Lösungen aus früheren Fällen erneut anzuwenden.",
+          "en": "~ [needs/needed] repeated guidance to reuse solutions from previous cases.",
+          "alternative": {
+            "de": "Erfahrungen aus vergleichbaren Aufgaben [fließen/flossen] nur selten in die Bearbeitung ein.",
+            "en": "Experience from comparable tasks [is/was] seldom put to use."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "label": "Umsetzung in der Praxis",
+      "en": "Practical application",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [übersetzt/übersetzte] auch komplexe fachliche Vorgaben stets in besonders wirksame und praktikable Abläufe.",
+          "en": "~ consistently [turns/turned] even complex requirements into highly effective, practical procedures.",
+          "alternative": {
+            "de": "Aus fachlichen Vorgaben [entwickelt/entwickelte] ~ auch in schwierigen Fällen ausgezeichnete Lösungen für die Praxis.",
+            "en": "~ [develops/developed] outstanding practical solutions from technical requirements even in complex cases."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [setzt/setzte] fachliche Vorgaben sicher um und [prüft/prüfte] die Wirkung im laufenden Betrieb.",
+          "en": "~ [applies/applied] technical requirements confidently and [checks/checked] their effect in practice.",
+          "alternative": {
+            "de": "Die Umsetzung neuer Verfahren [gelingt/gelang] auch unter schwierigen Bedingungen gut.",
+            "en": "New procedures [are/were] implemented effectively even under difficult conditions."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [wendet/wandte] die vereinbarten Verfahren sachgerecht auf die jeweiligen Aufgaben an.",
+          "en": "~ [applies/applied] agreed procedures appropriately to each task.",
+          "alternative": {
+            "de": "Die praktische Umsetzung [entspricht/entsprach] den fachlichen Vorgaben.",
+            "en": "Implementation [meets/met] the technical requirements."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [setzt/setzte] bekannte Verfahren selbstständig um und [braucht/brauchte] bei Abweichungen Anleitung.",
+          "en": "~ [applies/applied] familiar procedures independently and [needs/needed] guidance on exceptions.",
+          "alternative": {
+            "de": "Bei neuen Verfahren [sind/waren] einzelne Korrekturen in der Umsetzung erforderlich.",
+            "en": "New procedures [require/required] some corrections during implementation."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [benötigt/benötigte] auch bei der Umsetzung vertrauter Vorgaben wiederholt Unterstützung.",
+          "en": "~ [requires/required] repeated help even when applying familiar requirements.",
+          "alternative": {
+            "de": "Bei der praktischen Anwendung [bleiben/blieben] wesentliche Vorgaben mehrfach unberücksichtigt.",
+            "en": "Key requirements [are/were] repeatedly overlooked in practice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "Lernbereitschaft",
+      "en": "Learning and development",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erschließt/erschloss] sich neue Fachgebiete aus eigener Initiative und [nutzt/nutzte] das Gelernte umgehend mit ausgezeichneten Ergebnissen.",
+          "en": "~ [explores/explored] new fields independently and immediately [applies/applied] new knowledge with excellent results.",
+          "alternative": {
+            "de": "~ [erweitert/erweiterte] das eigene Wissen ausdauernd und mit außergewöhnlichem Erfolg.",
+            "en": "~ consistently [expands/expanded] professional knowledge with outstanding results."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [erkennt/erkannte] den eigenen Lernbedarf früh und [setzt/setzte] neu erworbene Kenntnisse sicher ein.",
+          "en": "~ [identifies/identified] learning needs early and [applies/applied] new knowledge confidently.",
+          "alternative": {
+            "de": "~ [bildet/bildete] sich regelmäßig aus eigenem Antrieb mit gutem Erfolg weiter.",
+            "en": "~ regularly [pursues/pursued] professional development independently with good results."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [nimmt/nahm] die vereinbarten Lernangebote wahr und [wendet/wandte] das Gelernte im Arbeitsalltag an.",
+          "en": "~ [completes/completed] agreed training and [applies/applied] it in day-to-day work.",
+          "alternative": {
+            "de": "~ [erreicht/erreichte] die vereinbarten Lernziele.",
+            "en": "~ [achieves/achieved] the agreed learning objectives."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [arbeitet/arbeitete] sich mit gezielter Anleitung in neue Themen ein und [erreicht/erreichte] die grundlegenden Lernziele.",
+          "en": "~ [studies/studied] new topics with guidance and [meets/met] the basic learning objectives.",
+          "alternative": {
+            "de": "Für den Erwerb neuer Kenntnisse [braucht/brauchte] ~ gelegentlich zusätzliche Unterstützung.",
+            "en": "~ [needs/needed] occasional extra support in acquiring new knowledge."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [erreicht/erreichte] vereinbarte Lernziele trotz wiederholter Anleitung nur teilweise.",
+          "en": "~ [meets/met] agreed learning objectives only in part despite repeated guidance.",
+          "alternative": {
+            "de": "Wesentliche Lerninhalte [müssen/mussten] mehrfach neu erarbeitet werden.",
+            "en": "Key learning material [needs/needed] to be covered several times."
+          }
+        }
+      ]
+    },
+    {
+      "id": "comprehension",
+      "label": "Auffassungsgabe",
+      "en": "Grasp of new concepts",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erfasst/erfasste] selbst komplexe Zusammenhänge außerordentlich schnell und [erkennt/erkannte] sofort, worauf es ankommt.",
+          "en": "~ [grasps/grasped] even complex issues exceptionally quickly and immediately [identifies/identified] the key points.",
+          "alternative": {
+            "de": "Auch in unbekannten Themengebieten [findet/fand] ~ sich außergewöhnlich rasch zurecht.",
+            "en": "~ [becomes/became] familiar with new subject areas exceptionally quickly."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [erfasst/erfasste] auch anspruchsvolle neue Sachverhalte rasch und sicher.",
+          "en": "~ [grasps/grasped] demanding new concepts quickly and accurately.",
+          "alternative": {
+            "de": "~ [versteht/verstand] neue Aufgaben nach kurzer Einarbeitung gut.",
+            "en": "~ [develops/developed] a good understanding of new tasks after a short introduction."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [erkennt/erkannte] nach einer Einführung die wesentlichen Zusammenhänge der Aufgabe.",
+          "en": "~ [understands/understood] the main aspects of a task following an introduction.",
+          "alternative": {
+            "de": "~ [arbeitet/arbeitete] sich in der vorgesehenen Zeit in neue Themen ein.",
+            "en": "~ [becomes/became] familiar with new topics within the time allowed."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [erfasst/erfasste] die wichtigsten Punkte nach zusätzlichen Erläuterungen.",
+          "en": "~ [grasps/grasped] the main points after further explanation.",
+          "alternative": {
+            "de": "Bei neuen Zusammenhängen [braucht/brauchte] ~ konkrete Beispiele und zusätzliche Hinweise.",
+            "en": "~ [needs/needed] specific examples and extra guidance to understand new concepts."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [braucht/brauchte] auch bei überschaubaren neuen Aufgaben mehrfach Erläuterungen zu den Grundlagen.",
+          "en": "~ [needs/needed] the basics explained several times even for straightforward new tasks.",
+          "alternative": {
+            "de": "Wesentliche Zusammenhänge [bleiben/blieben] auch nach der Einführung wiederholt unklar.",
+            "en": "Key connections frequently [remain/remained] unclear even after an introduction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "label": "Planung und Organisation",
+      "en": "Planning and organisation",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [sieht/sah] Engpässe weit im Voraus und [stimmt/stimmte] auch komplexe Abläufe jederzeit ausgezeichnet aufeinander ab.",
+          "en": "~ [anticipates/anticipated] bottlenecks well in advance and consistently [coordinates/coordinated] complex workflows to an exceptional standard.",
+          "alternative": {
+            "de": "Die Planung [berücksichtigt/berücksichtigte] Abhängigkeiten und Reserven in vorbildlicher Weise.",
+            "en": "Plans [make/made] exemplary provision for dependencies and contingencies."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [plant/plante] Termine und Ressourcen realistisch und [passt/passte] die Planung bei Änderungen rechtzeitig an.",
+          "en": "~ [sets/set] realistic schedules and resource plans and [adjusts/adjusted] them promptly when circumstances [change/changed].",
+          "alternative": {
+            "de": "~ [koordiniert/koordinierte] Termine und verfügbare Mittel auch bei Änderungen sicher.",
+            "en": "~ [coordinates/coordinated] schedules and resources effectively even as requirements [change/changed]."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [legt/legte] Arbeitsschritte und Termine fest und [stimmt/stimmte] sie mit allen Beteiligten ab.",
+          "en": "~ [sets/set] out tasks and deadlines and [agrees/agreed] them with everyone involved.",
+          "alternative": {
+            "de": "~ [organisiert/organisierte] den Ablauf entsprechend den vereinbarten Zielen.",
+            "en": "~ [organises/organised] the work in line with agreed objectives."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [plant/plante] Routineaufgaben selbstständig und [braucht/brauchte] bei parallelen Aufträgen gelegentlich Hilfe.",
+          "en": "~ [plans/planned] routine work independently and [needs/needed] occasional help with concurrent assignments.",
+          "alternative": {
+            "de": "Einzelne Abhängigkeiten [berücksichtigt/berücksichtigte] ~ erst nach Rücksprache.",
+            "en": "~ [takes/took] some dependencies into account only after consultation."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [übersieht/übersah] bei der Planung wiederholt wichtige Abhängigkeiten, sodass Termine neu abgestimmt werden [müssen/mussten].",
+          "en": "~ repeatedly [overlooks/overlooked] important dependencies, making it necessary to renegotiate deadlines.",
+          "alternative": {
+            "de": "Die Zeitplanung [erfordert/erforderte] regelmäßig grundlegende Korrekturen.",
+            "en": "Schedules regularly [require/required] substantial revision."
+          }
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "label": "Sorgfalt und Prüfung",
+      "en": "Attention to detail",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [prüft/prüfte] auch umfangreiche Arbeiten mit außergewöhnlicher Sorgfalt und [entdeckt/entdeckte] selbst schwer erkennbare Abweichungen.",
+          "en": "~ [reviews/reviewed] even large assignments with exceptional care and [spots/spotted] subtle discrepancies.",
+          "alternative": {
+            "de": "Die Kontrollen [zeichnen/zeichneten] sich stets durch außergewöhnliche Gründlichkeit aus.",
+            "en": "The checks [are/were] consistently exceptionally thorough."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [prüft/prüfte] die eigenen Ergebnisse gründlich und [behebt/behob] Abweichungen vor der Übergabe zuverlässig.",
+          "en": "~ [checks/checked] results thoroughly and reliably [corrects/corrected] discrepancies before handover.",
+          "alternative": {
+            "de": "~ [achtet/achtete] auch bei umfangreichen Aufgaben genau auf Einzelheiten.",
+            "en": "~ [pays/paid] close attention to detail even on extensive assignments."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [führt/führte] die vorgesehenen Kontrollen durch und [dokumentiert/dokumentierte] die Ergebnisse nachvollziehbar.",
+          "en": "~ [performs/performed] the specified checks and [records/recorded] the results clearly.",
+          "alternative": {
+            "de": "~ [prüft/prüfte] die Arbeit anhand der vereinbarten Kriterien.",
+            "en": "~ [reviews/reviewed] the work against agreed criteria."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [erkennt/erkannte] die meisten Abweichungen selbst, wobei einzelne Details eine zusätzliche Prüfung [erfordern/erforderten].",
+          "en": "~ [identifies/identified] most discrepancies independently, although some details [need/needed] an extra check.",
+          "alternative": {
+            "de": "Gelegentlich [ist/war] eine zweite Durchsicht erforderlich.",
+            "en": "An additional review [is/was] occasionally necessary."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [übersieht/übersah] bei der Kontrolle mehrfach wesentliche Fehler, die eine Nachbearbeitung [erfordern/erforderten].",
+          "en": "~ repeatedly [misses/missed] significant errors that [require/required] rework.",
+          "alternative": {
+            "de": "Die vorgesehenen Kontrollen [bleiben/blieben] wiederholt unvollständig.",
+            "en": "The required checks [are/were] repeatedly left incomplete."
+          }
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "label": "Arbeitsmenge und Tempo",
+      "en": "Output and pace",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [bewältigt/bewältigte] selbst bei anspruchsvollen Aufträgen ein außergewöhnlich hohes Arbeitspensum bei gleichbleibend hoher Qualität.",
+          "en": "~ [handles/handled] an exceptional volume of demanding work while maintaining a high standard.",
+          "alternative": {
+            "de": "Die Arbeitsmenge [liegt/lag] bei durchgehend hoher Qualität deutlich über den vereinbarten Zielen.",
+            "en": "Output [exceeds/exceeded] targets by a wide margin while quality [remains/remained] consistently high."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [erledigt/erledigte] auch größere Aufträge zügig und mit guten Ergebnissen.",
+          "en": "~ [completes/completed] substantial workloads promptly and to a high standard.",
+          "alternative": {
+            "de": "Das Arbeitstempo [liegt/lag] regelmäßig über unseren Erwartungen.",
+            "en": "The pace of work regularly [exceeds/exceeded] our expectations."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [bewältigt/bewältigte] das vereinbarte Arbeitspensum in der vorgesehenen Zeit.",
+          "en": "~ [completes/completed] the agreed workload within the allotted time.",
+          "alternative": {
+            "de": "Die Arbeitsmenge [entspricht/entsprach] den vereinbarten Zielen.",
+            "en": "Output [meets/met] the agreed targets."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [erledigt/erledigte] den wesentlichen Teil des Arbeitspensums fristgerecht und [braucht/brauchte] für einzelne Aufgaben mehr Zeit.",
+          "en": "~ [completes/completed] most work on schedule and [needs/needed] extra time for some tasks.",
+          "alternative": {
+            "de": "Die vereinbarte Arbeitsmenge [wird/wurde] mit gelegentlichen Fristverlängerungen erreicht.",
+            "en": "Output targets [are/were] met with occasional deadline extensions."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [erreicht/erreichte] die vereinbarte Arbeitsmenge in der vorgesehenen Zeit wiederholt nicht.",
+          "en": "~ repeatedly [falls/fell] short of the agreed volume of work in the time available.",
+          "alternative": {
+            "de": "Das Arbeitspensum [bleibt/blieb] mehrfach deutlich hinter den vereinbarten Zielen zurück.",
+            "en": "Output [falls/fell] well below agreed targets on several occasions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "Wirtschaftliches Denken",
+      "en": "Commercial judgement",
+      "group": "resources",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [wägt/wog] Aufwand, Nutzen und Folgewirkungen auch bei komplexen Vorhaben hervorragend ab und [findet/fand] besonders wirtschaftliche Lösungen.",
+          "en": "~ [weighs/weighed] costs, benefits and longer-term effects with exceptional skill and [finds/found] highly cost-effective solutions even on complex projects.",
+          "alternative": {
+            "de": "Die wirtschaftlichen Empfehlungen [überzeugen/überzeugten] stets durch außergewöhnliche Weitsicht.",
+            "en": "The recommendations consistently [show/showed] exceptional commercial foresight."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [vergleicht/verglich] Alternativen sorgfältig und [bezieht/bezog] den langfristigen Nutzen überzeugend in Entscheidungen ein.",
+          "en": "~ [compares/compared] options carefully and [gives/gave] due weight to long-term value in making decisions.",
+          "alternative": {
+            "de": "~ [beurteilt/beurteilte] die Wirtschaftlichkeit verschiedener Lösungen sicher.",
+            "en": "~ [assesses/assessed] the commercial merits of different options with confidence."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [berücksichtigt/berücksichtigte] bei Entscheidungen die vereinbarten wirtschaftlichen Ziele.",
+          "en": "~ [takes/took] agreed commercial objectives into account in making decisions.",
+          "alternative": {
+            "de": "~ [stellt/stellte] Aufwand und Nutzen nachvollziehbar gegenüber.",
+            "en": "~ [sets/set] out costs and benefits clearly for comparison."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [prüft/prüfte] die unmittelbaren Kosten selbstständig und [braucht/brauchte] bei der Einschätzung des längerfristigen Nutzens Unterstützung.",
+          "en": "~ [reviews/reviewed] immediate costs independently and [needs/needed] support in assessing longer-term benefits.",
+          "alternative": {
+            "de": "Wirtschaftliche Folgen [bezieht/bezog] ~ teilweise erst nach Rückfrage ein.",
+            "en": "~ sometimes [considers/considered] commercial implications only when prompted."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [lässt/ließ] bei Vergleichen wiederholt wesentliche Kosten oder Nutzenaspekte außer Acht.",
+          "en": "~ repeatedly [omits/omitted] material costs or benefits when comparing options.",
+          "alternative": {
+            "de": "Die wirtschaftliche Bewertung [erfordert/erforderte] mehrfach grundlegende Ergänzungen.",
+            "en": "The commercial assessment [needs/needed] substantial additions on several occasions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "Kostenbewusstsein",
+      "en": "Cost control",
+      "group": "resources",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erkennt/erkannte] Kostentreiber frühzeitig und [erschließt/erschloss] regelmäßig erhebliche Einsparungen bei unveränderter Leistung.",
+          "en": "~ [identifies/identified] cost drivers early and regularly [secures/secured] substantial savings without reducing service levels.",
+          "alternative": {
+            "de": "~ [nutzt/nutzte] die verfügbaren Mittel durchgehend besonders effizient.",
+            "en": "~ [makes/made] exceptionally efficient use of available resources throughout."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [behält/behielt] die Kosten zuverlässig im Blick und [leitet/leitete] bei Abweichungen frühzeitig wirksame Maßnahmen ein.",
+          "en": "~ [monitors/monitored] costs reliably and [takes/took] effective action at an early stage when spending [deviates/deviated] from plan.",
+          "alternative": {
+            "de": "~ [geht/ging] umsichtig mit dem Budget um und [vermeidet/vermied] unnötige Ausgaben.",
+            "en": "~ [manages/managed] the budget carefully and [avoids/avoided] unnecessary expenditure."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [hält/hielt] den festgelegten Kostenrahmen ein und [meldet/meldete] absehbare Abweichungen.",
+          "en": "~ [works/worked] within the agreed budget and [reports/reported] anticipated variances.",
+          "alternative": {
+            "de": "~ [prüft/prüfte] die Ausgaben anhand der Budgetvorgaben.",
+            "en": "~ [checks/checked] expenditure against the budget."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [überwacht/überwachte] die laufenden Ausgaben und [benötigt/benötigte] gelegentlich Hilfe beim Erkennen von Mehrkosten.",
+          "en": "~ [tracks/tracked] current spending and [needs/needed] occasional help identifying additional costs.",
+          "alternative": {
+            "de": "Einzelne Mehrkosten [spricht/sprach] ~ erst auf Nachfrage an.",
+            "en": "~ [raises/raised] some additional costs only when asked."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [meldet/meldete] absehbare Überschreitungen des Budgets wiederholt zu spät für eine rechtzeitige Korrektur.",
+          "en": "~ repeatedly [reports/reported] foreseeable budget overruns too late for corrective action.",
+          "alternative": {
+            "de": "Wesentliche Kostenabweichungen [bleiben/blieben] mehrfach unberücksichtigt.",
+            "en": "Significant cost variances [are/were] overlooked on several occasions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "label": "Kundenorientierung",
+      "en": "Customer focus",
+      "group": "collaboration",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erfasst/erfasste] auch unausgesprochene Anliegen durch gezielte Rückfragen und [entwickelt/entwickelte] stets ausgezeichnete Lösungen für die Kundschaft.",
+          "en": "~ [uncovers/uncovered] unspoken needs through focused questions and consistently [develops/developed] excellent solutions for customers.",
+          "alternative": {
+            "de": "~ [löst/löste] auch besonders schwierige Kundenanliegen jederzeit vorbildlich.",
+            "en": "~ [resolves/resolved] even the most challenging customer issues to an exemplary standard."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [klärt/klärte] Kundenwünsche sorgfältig, [erläutert/erläuterte] die Möglichkeiten verständlich und [hält/hielt] Zusagen zuverlässig ein.",
+          "en": "~ [clarifies/clarified] customer needs carefully, [explains/explained] options clearly and reliably [delivers/delivered] on commitments.",
+          "alternative": {
+            "de": "~ [findet/fand] auch bei anspruchsvollen Anfragen überzeugende Lösungen für die Kundschaft.",
+            "en": "~ [finds/found] effective solutions even for demanding customer enquiries."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [nimmt/nahm] Kundenanliegen auf und [bearbeitet/bearbeitete] sie entsprechend den vereinbarten Abläufen.",
+          "en": "~ [records/recorded] customer requests and [handles/handled] them in line with agreed procedures.",
+          "alternative": {
+            "de": "~ [beantwortet/beantwortete] Kundenanfragen sachlich und verständlich.",
+            "en": "~ [answers/answered] customer enquiries clearly and factually."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [bearbeitet/bearbeitete] übliche Anfragen selbstständig und [braucht/brauchte] bei Beschwerden gelegentlich Unterstützung.",
+          "en": "~ [handles/handled] routine enquiries independently and [needs/needed] occasional support with complaints.",
+          "alternative": {
+            "de": "Bei komplexeren Anliegen [sind/waren] einzelne Rückfragen zur Klärung des Kundenwunsches nötig.",
+            "en": "More complex requests occasionally [require/required] further clarification of customer needs."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [klärt/klärte] wesentliche Kundenanforderungen mehrfach zu spät, sodass vereinbarte Lösungen geändert werden [müssen/mussten].",
+          "en": "~ repeatedly [clarifies/clarified] key customer requirements late, making it necessary to revise agreed solutions.",
+          "alternative": {
+            "de": "Kundenanliegen [bleiben/blieben] trotz Rückfragen wiederholt unvollständig bearbeitet.",
+            "en": "Customer requests frequently [remain/remained] incomplete despite follow-up enquiries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "solving",
+      "label": "Problemlösung",
+      "en": "Problem solving",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [grenzt/grenzte] selbst schwer erkennbare Ursachen sehr schnell ein und [entwickelt/entwickelte] dauerhaft wirksame Lösungen.",
+          "en": "~ [pinpoints/pinpointed] even obscure causes very quickly and [develops/developed] lasting solutions.",
+          "alternative": {
+            "de": "~ [löst/löste] auch besonders komplexe Probleme mit außergewöhnlicher Sicherheit.",
+            "en": "~ [solves/solved] even highly complex problems with exceptional skill."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [untersucht/untersuchte] Ursachen systematisch und [prüft/prüfte] zuverlässig, ob die gewählte Lösung [wirkt/wirkte].",
+          "en": "~ [investigates/investigated] causes systematically and reliably [checks/checked] whether the chosen solution [works/worked].",
+          "alternative": {
+            "de": "~ [findet/fand] für schwierige Probleme rasch tragfähige Lösungen.",
+            "en": "~ quickly [finds/found] sound solutions to difficult problems."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [analysiert/analysierte] auftretende Probleme und [setzt/setzte] geeignete Maßnahmen um.",
+          "en": "~ [analyses/analysed] problems as they [arise/arose] and [takes/took] appropriate action.",
+          "alternative": {
+            "de": "~ [löst/löste] die im Arbeitsalltag auftretenden Probleme sachgerecht.",
+            "en": "~ [handles/handled] day-to-day problems appropriately."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [löst/löste] bekannte Probleme eigenständig und [benötigt/benötigte] bei der Eingrenzung neuer Ursachen Hinweise.",
+          "en": "~ [solves/solved] familiar problems independently and [needs/needed] guidance in tracing new causes.",
+          "alternative": {
+            "de": "Bei ungewohnten Problemen [ist/war] gelegentlich fachliche Hilfe notwendig.",
+            "en": "Unfamiliar problems occasionally [require/required] specialist assistance."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [braucht/brauchte] wiederholt Anleitung, um Ursachen von Symptomen zu unterscheiden und passende Maßnahmen zu wählen.",
+          "en": "~ repeatedly [needs/needed] guidance to distinguish causes from symptoms and select suitable action.",
+          "alternative": {
+            "de": "Bei wiederkehrenden Problemen [bleiben/blieben] wesentliche Ursachen mehrfach ungeklärt.",
+            "en": "Key causes of recurring problems frequently [remain/remained] unresolved."
+          }
+        }
+      ]
+    },
+    {
+      "id": "innovation",
+      "label": "Ideen und Verbesserungen",
+      "en": "Innovation and improvement",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [entwickelt/entwickelte] außergewöhnlich nützliche Ideen und [führt/führte] sie auch bei schwierigen Rahmenbedingungen erfolgreich in die Praxis über.",
+          "en": "~ [develops/developed] exceptionally useful ideas and [puts/put] them into practice successfully even in difficult circumstances.",
+          "alternative": {
+            "de": "Die Vorschläge [verbessern/verbesserten] bestehende Verfahren in besonderem Maße.",
+            "en": "The proposals [bring/brought] exceptional improvements to existing procedures."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [schlägt/schlug] regelmäßig praktikable Verbesserungen vor und [erprobt/erprobte] sie mit guten Ergebnissen.",
+          "en": "~ regularly [proposes/proposed] practical improvements and [tests/tested] them with good results.",
+          "alternative": {
+            "de": "~ [findet/fand] überzeugende neue Wege für wiederkehrende Aufgaben.",
+            "en": "~ [finds/found] effective new ways of handling recurring work."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [bringt/brachte] umsetzbare Vorschläge zur Verbesserung der Arbeitsabläufe ein.",
+          "en": "~ [suggests/suggested] workable improvements to existing processes.",
+          "alternative": {
+            "de": "~ [beteiligt/beteiligte] sich an der Weiterentwicklung bestehender Verfahren.",
+            "en": "~ [contributes/contributed] to the improvement of existing procedures."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [arbeitet/arbeitete] nach konkreten Anregungen an Verbesserungen mit und [benötigt/benötigte] bei der Ausarbeitung Unterstützung.",
+          "en": "~ [contributes/contributed] to improvements when given specific prompts and [needs/needed] help developing the details.",
+          "alternative": {
+            "de": "Die Vorschläge [sind/waren] nach einzelnen Anpassungen umsetzbar.",
+            "en": "The proposals [are/were] workable after some adjustments."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [berücksichtigt/berücksichtigte] bei Verbesserungsvorschlägen mehrfach wesentliche Rahmenbedingungen nicht.",
+          "en": "~ repeatedly [overlooks/overlooked] key constraints when proposing improvements.",
+          "alternative": {
+            "de": "Die vorgelegten Ideen [lassen/ließen] sich auch nach Überarbeitung nur selten umsetzen.",
+            "en": "The ideas submitted [are/were] seldom practicable even after revision."
+          }
+        }
+      ]
+    },
+    {
+      "id": "resilience",
+      "label": "Arbeiten unter Zeitdruck",
+      "en": "Working under pressure",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [behält/behielt] selbst bei engen Fristen und wechselnden Prioritäten jederzeit den Überblick und [erzielt/erzielte] ausgezeichnete Ergebnisse.",
+          "en": "~ [keeps/kept] a clear overview even with tight deadlines and changing priorities and consistently [delivers/delivered] outstanding results.",
+          "alternative": {
+            "de": "Auch in Spitzenzeiten [bleiben/blieben] Tempo und Qualität der Arbeit außergewöhnlich hoch.",
+            "en": "Even at peak times, the pace and quality of work [remain/remained] exceptionally high."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [setzt/setzte] auch unter Zeitdruck klare Prioritäten und [liefert/lieferte] zuverlässig gute Ergebnisse.",
+          "en": "~ [sets/set] clear priorities under pressure and reliably [delivers/delivered] high-quality work.",
+          "alternative": {
+            "de": "~ [arbeitet/arbeitete] auch bei hohem Arbeitsaufkommen konzentriert und sicher.",
+            "en": "~ [works/worked] with focus and confidence even when workloads [are/were] high."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [bewältigt/bewältigte] die üblichen Arbeitsspitzen und [hält/hielt] die wesentlichen Termine ein.",
+          "en": "~ [manages/managed] routine peaks in workload and [meets/met] key deadlines.",
+          "alternative": {
+            "de": "Auch bei erhöhtem Arbeitsanfall [erfüllt/erfüllte] ~ die vereinbarten Anforderungen.",
+            "en": "~ [meets/met] agreed requirements when the workload [increases/increased]."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [braucht/brauchte] bei engen Fristen gelegentlich Hilfe, um dringende Aufgaben zu ordnen.",
+          "en": "~ [needs/needed] occasional help prioritising urgent tasks when deadlines [are/were] tight.",
+          "alternative": {
+            "de": "Bei Arbeitsspitzen [ist/war] vereinzelt zusätzliche Abstimmung nötig.",
+            "en": "At peak times, extra coordination [is/was] occasionally necessary."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [benötigt/benötigte] bei erhöhtem Arbeitsanfall wiederholt Unterstützung, um die wichtigsten Aufträge abzuschließen.",
+          "en": "~ repeatedly [needs/needed] help to finish priority assignments during busy periods.",
+          "alternative": {
+            "de": "Unter Zeitdruck [bleiben/blieben] wichtige Aufgaben mehrfach unerledigt.",
+            "en": "Important tasks [remain/remained] unfinished on several occasions under time pressure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "initiative",
+      "label": "Eigeninitiative",
+      "en": "Initiative",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erkennt/erkannte] Handlungsbedarf weit im Voraus und [stößt/stieß] selbstständig besonders wirkungsvolle Verbesserungen an.",
+          "en": "~ [anticipates/anticipated] the need for action well in advance and independently [initiates/initiated] highly effective improvements.",
+          "alternative": {
+            "de": "~ [zeigt/zeigte] außergewöhnliche Eigeninitiative bei der Lösung neuer Aufgaben.",
+            "en": "~ [shows/showed] exceptional initiative in tackling new assignments."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [greift/griff] offene Themen frühzeitig auf und [bringt/brachte] sie aus eigenem Antrieb zuverlässig zum Abschluss.",
+          "en": "~ [takes/took] up outstanding issues promptly and reliably [sees/saw] them through independently.",
+          "alternative": {
+            "de": "~ [ergreift/ergriff] häufig selbst die Initiative und [bringt/brachte] die Arbeit wirksam voran.",
+            "en": "~ often [takes/took] the initiative and [moves/moved] work forward effectively."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [übernimmt/übernahm] anstehende Aufgaben im eigenen Bereich selbstständig.",
+          "en": "~ [takes/took] on tasks within the remit of the role independently.",
+          "alternative": {
+            "de": "~ [wird/wurde] bei erkennbarem Handlungsbedarf im eigenen Aufgabenbereich tätig.",
+            "en": "~ [acts/acted] when the need for action within the role [becomes/became] clear."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [beginnt/begann] vertraute Aufgaben selbstständig und [braucht/brauchte] für weiterführende Schritte gelegentlich einen Anstoß.",
+          "en": "~ [starts/started] familiar work independently and occasionally [needs/needed] prompting to take the next steps.",
+          "alternative": {
+            "de": "Einzelne naheliegende Aufgaben [greift/griff] ~ erst nach einem Hinweis auf.",
+            "en": "~ [takes/took] up some obvious tasks only after prompting."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [wartet/wartete] auch bei klar vereinbarten Aufgaben mehrfach auf eine erneute Aufforderung.",
+          "en": "~ repeatedly [waits/waited] for another prompt even on clearly agreed tasks.",
+          "alternative": {
+            "de": "~ [leitet/leitete] notwendige Arbeitsschritte nur selten eigenständig ein.",
+            "en": "~ rarely [initiates/initiated] necessary steps independently."
+          }
+        }
+      ]
+    },
+    {
+      "id": "responsibility",
+      "label": "Verantwortung",
+      "en": "Accountability",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [übernimmt/übernahm] auch in schwierigen Situationen vorbildlich Verantwortung und [sorgt/sorgte] konsequent für die Klärung offener Punkte.",
+          "en": "~ [shows/showed] exemplary accountability in difficult situations and consistently [ensures/ensured] that outstanding issues [are/were] resolved.",
+          "alternative": {
+            "de": "~ [steht/stand] jederzeit vorbildlich für die eigenen Entscheidungen und deren Folgen ein.",
+            "en": "~ consistently [takes/took] full responsibility for decisions and their consequences."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [übernimmt/übernahm] verlässlich Verantwortung für die eigenen Ergebnisse und [veranlasst/veranlasste] notwendige Korrekturen umgehend.",
+          "en": "~ [takes/took] responsibility for results and promptly [arranges/arranged] any necessary corrections.",
+          "alternative": {
+            "de": "~ [geht/ging] mit den übertragenen Befugnissen umsichtig und verantwortungsvoll um.",
+            "en": "~ [uses/used] delegated authority carefully and responsibly."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [nimmt/nahm] die vereinbarte Verantwortung wahr und [meldet/meldete] offene Fragen an die zuständige Stelle.",
+          "en": "~ [fulfils/fulfilled] assigned responsibilities and [refers/referred] outstanding questions to the appropriate people.",
+          "alternative": {
+            "de": "~ [steht/stand] für die Ergebnisse der eigenen Arbeit ein.",
+            "en": "~ [takes/took] responsibility for the results of the work."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [nimmt/nahm] die laufenden Aufgaben wahr und [benötigt/benötigte] beim Nachverfolgen einzelner Zusagen Unterstützung.",
+          "en": "~ [handles/handled] routine responsibilities and [needs/needed] support in following up on some commitments.",
+          "alternative": {
+            "de": "Offene Verpflichtungen [klärt/klärte] ~ gelegentlich erst auf Nachfrage.",
+            "en": "~ sometimes [deals/dealt] with outstanding commitments only when asked."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [verfolgt/verfolgte] vereinbarte Korrekturen im eigenen Verantwortungsbereich mehrfach nicht bis zum Abschluss.",
+          "en": "~ repeatedly [fails/failed] to follow agreed corrective action through to completion within the scope of the role.",
+          "alternative": {
+            "de": "Zugesagte Schritte [bleiben/blieben] trotz Erinnerung mehrfach offen.",
+            "en": "Agreed actions frequently [remain/remained] outstanding despite reminders."
+          }
+        }
+      ]
+    },
+    {
+      "id": "judgement",
+      "label": "Urteils- und Entscheidungsvermögen",
+      "en": "Judgement and decision making",
+      "group": "expertise",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [trennt/trennte] auch unter Unsicherheit sicher Fakten von Annahmen und [trifft/traf] ausgezeichnet begründete Entscheidungen.",
+          "en": "~ [distinguishes/distinguished] facts from assumptions even under uncertainty and [makes/made] exceptionally well-reasoned decisions.",
+          "alternative": {
+            "de": "Auch bei widersprüchlichen Informationen [urteilt/urteilte] ~ mit außergewöhnlicher Sicherheit.",
+            "en": "~ [shows/showed] exceptional judgement even when information [is/was] conflicting."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [prüft/prüfte] die verfügbaren Informationen sorgfältig und [entscheidet/entschied] auch bei schwierigen Fragen sicher und rechtzeitig.",
+          "en": "~ [reviews/reviewed] the available evidence carefully and [makes/made] sound, timely decisions even on difficult issues.",
+          "alternative": {
+            "de": "~ [wägt/wog] Alternativen gut ab und [begründet/begründete] Entscheidungen überzeugend.",
+            "en": "~ [weighs/weighed] options carefully and [explains/explained] decisions convincingly."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [trifft/traf] im vereinbarten Rahmen sachgerechte Entscheidungen und [legt/legte] die Gründe nachvollziehbar dar.",
+          "en": "~ [makes/made] appropriate decisions within agreed limits and [explains/explained] the reasons clearly.",
+          "alternative": {
+            "de": "~ [beurteilt/beurteilte] die vorliegenden Informationen sachgerecht.",
+            "en": "~ [assesses/assessed] the available information appropriately."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [entscheidet/entschied] in vertrauten Fällen selbstständig und [benötigt/benötigte] bei mehreren Optionen gelegentlich Rat.",
+          "en": "~ [decides/decided] independently in familiar cases and occasionally [needs/needed] advice when several options [are/were] available.",
+          "alternative": {
+            "de": "Bei der Abwägung einzelner Risiken [braucht/brauchte] ~ Unterstützung.",
+            "en": "~ [needs/needed] help in weighing some risks."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [bezieht/bezog] entscheidungsrelevante Informationen mehrfach erst nach ausdrücklichem Hinweis ein.",
+          "en": "~ repeatedly [takes/took] key evidence into account only when specifically prompted.",
+          "alternative": {
+            "de": "Entscheidungen [müssen/mussten] wegen übersehener Fakten wiederholt korrigiert werden.",
+            "en": "Decisions repeatedly [require/required] revision because material facts [are/were] overlooked."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flexibility",
+      "label": "Anpassung an Veränderungen",
+      "en": "Adaptability",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [stellt/stellte] sich außergewöhnlich schnell auf neue Anforderungen ein und [sichert/sicherte] auch bei grundlegenden Änderungen einen reibungslosen Ablauf.",
+          "en": "~ [adapts/adapted] exceptionally quickly to new requirements and [keeps/kept] work running smoothly even through major changes.",
+          "alternative": {
+            "de": "~ [meistert/meisterte] selbst kurzfristige Aufgabenwechsel mit außergewöhnlicher Sicherheit.",
+            "en": "~ [handles/handled] even last-minute changes of assignment with exceptional skill."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [passt/passte] die eigene Arbeit rasch und sicher an veränderte Ziele und Abläufe an.",
+          "en": "~ [adjusts/adjusted] working methods quickly and confidently to changes in objectives and processes.",
+          "alternative": {
+            "de": "~ [findet/fand] sich in wechselnden Aufgabenbereichen schnell und gut zurecht.",
+            "en": "~ [settles/settled] quickly and effectively into changing assignments."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [stellt/stellte] die Arbeitsweise nach entsprechender Einführung auf neue Vorgaben um.",
+          "en": "~ [adapts/adapted] working methods to new requirements after an introduction.",
+          "alternative": {
+            "de": "~ [berücksichtigt/berücksichtigte] geänderte Prioritäten bei der weiteren Arbeit.",
+            "en": "~ [takes/took] revised priorities into account in subsequent work."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [übernimmt/übernahm] geänderte Verfahren mit zusätzlicher Einarbeitung und gelegentlicher Anleitung.",
+          "en": "~ [adopts/adopted] revised procedures with additional training and occasional guidance.",
+          "alternative": {
+            "de": "Für kurzfristige Änderungen [braucht/brauchte] ~ gelegentlich mehr Zeit.",
+            "en": "~ occasionally [needs/needed] extra time to adjust to changes at short notice."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [wendet/wandte] nach vereinbarten Umstellungen mehrfach noch überholte Verfahren an.",
+          "en": "~ repeatedly [continues/continued] to use outdated procedures after agreed changes.",
+          "alternative": {
+            "de": "Die Umstellung auf neue Abläufe [erfordert/erforderte] wiederholt intensive Begleitung.",
+            "en": "Adapting to new processes repeatedly [requires/required] intensive support."
+          }
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "label": "Kommunikation",
+      "en": "Communication",
+      "group": "collaboration",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erklärt/erklärte] selbst schwierige Sachverhalte für unterschiedliche Zielgruppen außerordentlich klar und [macht/machte] die Folgen von Entscheidungen unmittelbar verständlich.",
+          "en": "~ [explains/explained] complex issues to different audiences with exceptional clarity and [makes/made] the implications of decisions immediately clear.",
+          "alternative": {
+            "de": "~ [vermittelt/vermittelte] auch komplexe Inhalte jederzeit präzise und besonders anschaulich.",
+            "en": "~ consistently [communicates/communicated] even complex material with exceptional clarity and precision."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [vermittelt/vermittelte] Informationen rechtzeitig, klar und auf die jeweiligen Gesprächspartner abgestimmt.",
+          "en": "~ [shares/shared] information promptly and clearly, adapting the message to the audience.",
+          "alternative": {
+            "de": "~ [hört/hörte] aufmerksam zu und [fasst/fasste] die wesentlichen Punkte treffend zusammen.",
+            "en": "~ [listens/listened] carefully and [summarises/summarised] the key points accurately."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [gibt/gab] die erforderlichen Informationen verständlich an die Beteiligten weiter.",
+          "en": "~ [communicates/communicated] the necessary information clearly to those involved.",
+          "alternative": {
+            "de": "~ [erläutert/erläuterte] die eigene Arbeit sachlich und nachvollziehbar.",
+            "en": "~ [explains/explained] the work clearly and factually."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [gibt/gab] die wichtigsten Informationen weiter und [ergänzt/ergänzte] einzelne Details auf Nachfrage.",
+          "en": "~ [shares/shared] the main information and [provides/provided] some details on request.",
+          "alternative": {
+            "de": "Einzelne Mitteilungen [erfordern/erforderten] Rückfragen zur Klärung.",
+            "en": "Some messages [require/required] further clarification."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [gibt/gab] wesentliche Informationen wiederholt verspätet oder unvollständig weiter.",
+          "en": "~ repeatedly [passes/passed] on key information late or in incomplete form.",
+          "alternative": {
+            "de": "Wichtige Absprachen [bleiben/blieben] trotz Rückfragen mehrfach unklar.",
+            "en": "Key agreements frequently [remain/remained] unclear despite follow-up questions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teamwork",
+      "label": "Zusammenarbeit",
+      "en": "Teamwork",
+      "group": "collaboration",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [verbindet/verband] unterschiedliche fachliche Perspektiven vorbildlich und [trägt/trug] entscheidend zum Erfolg gemeinsamer Vorhaben bei.",
+          "en": "~ [brings/brought] different professional perspectives together exceptionally well and [makes/made] a decisive contribution to joint projects.",
+          "alternative": {
+            "de": "~ [fördert/förderte] die Zusammenarbeit über Teamgrenzen hinweg in herausragender Weise.",
+            "en": "~ [makes/made] an outstanding contribution to collaboration across teams."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [stimmt/stimmte] die Arbeit zuverlässig mit anderen ab und [unterstützt/unterstützte] das Team bei Engpässen wirksam.",
+          "en": "~ [coordinates/coordinated] work reliably with others and [supports/supported] the team effectively during busy periods.",
+          "alternative": {
+            "de": "~ [arbeitet/arbeitete] mit allen Beteiligten konstruktiv und verlässlich zusammen.",
+            "en": "~ [works/worked] constructively and reliably with everyone involved."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [hält/hielt] die Absprachen im Team ein und [leistet/leistete] den vereinbarten Beitrag zu gemeinsamen Aufgaben.",
+          "en": "~ [honours/honoured] team agreements and [makes/made] the agreed contribution to shared tasks.",
+          "alternative": {
+            "de": "~ [stimmt/stimmte] die eigenen Arbeitsschritte mit dem Team ab.",
+            "en": "~ [coordinates/coordinated] individual tasks with the team."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [beteiligt/beteiligte] sich an der gemeinsamen Arbeit und [braucht/brauchte] gelegentlich Hinweise zur Abstimmung von Übergaben.",
+          "en": "~ [participates/participated] in shared work and occasionally [needs/needed] guidance on coordinating handovers.",
+          "alternative": {
+            "de": "Bei der Aufgabenverteilung [sind/waren] vereinzelt zusätzliche Absprachen erforderlich.",
+            "en": "Allocating work occasionally [requires/required] additional discussion."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [stimmt/stimmte] wichtige Übergaben mehrfach nicht rechtzeitig mit dem Team ab.",
+          "en": "~ repeatedly [fails/failed] to coordinate important handovers with the team in time.",
+          "alternative": {
+            "de": "Absprachen im Team [müssen/mussten] wegen unvollständiger Beiträge mehrfach erneuert werden.",
+            "en": "Team arrangements repeatedly [need/needed] revision because contributions [are/were] incomplete."
+          }
+        }
+      ]
+    },
+    {
+      "id": "representation",
+      "label": "Auftreten in Gesprächen",
+      "en": "Professional interactions",
+      "group": "collaboration",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [vertritt/vertrat] auch in schwierigen Gesprächen die fachliche Position außerordentlich souverän und [findet/fand] gemeinsame Lösungen.",
+          "en": "~ [presents/presented] the professional case with exceptional confidence in difficult discussions and [finds/found] common ground.",
+          "alternative": {
+            "de": "~ [führt/führte] auch kontroverse Gespräche stets mit vorbildlicher Ruhe und Klarheit.",
+            "en": "~ consistently [handles/handled] contentious discussions with exemplary composure and clarity."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [tritt/trat] in internen und externen Gesprächen sicher auf und [vertritt/vertrat] die eigenen Argumente überzeugend.",
+          "en": "~ [deals/dealt] confidently with internal and external contacts and [presents/presented] arguments persuasively.",
+          "alternative": {
+            "de": "~ [bleibt/blieb] auch bei kritischen Nachfragen sachlich und überzeugend.",
+            "en": "~ [remains/remained] objective and persuasive even when challenged."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [vertritt/vertrat] die vereinbarte Position im Gespräch sachlich und verständlich.",
+          "en": "~ [presents/presented] the agreed position clearly and objectively in discussions.",
+          "alternative": {
+            "de": "~ [tritt/trat] in dienstlichen Gesprächen angemessen auf.",
+            "en": "~ [conducts/conducted] professional discussions appropriately."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [führt/führte] vertraute Gespräche selbstständig und [braucht/brauchte] bei kritischen Nachfragen gelegentlich Unterstützung.",
+          "en": "~ [handles/handled] familiar discussions independently and occasionally [needs/needed] help responding to challenging questions.",
+          "alternative": {
+            "de": "In anspruchsvollen Gesprächen [ist/war] vereinzelt Unterstützung nötig.",
+            "en": "Demanding discussions occasionally [require/required] support."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [vertritt/vertrat] die abgestimmte Position in wichtigen Gesprächen wiederholt nur unvollständig.",
+          "en": "~ repeatedly [presents/presented] an incomplete account of the agreed position in important discussions.",
+          "alternative": {
+            "de": "Bei Rückfragen [bleiben/blieben] wesentliche Argumente mehrfach ungeklärt.",
+            "en": "Key arguments frequently [remain/remained] unclear when questioned."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mentoring",
+      "label": "Einarbeitung und Wissenstransfer",
+      "en": "Induction and mentoring",
+      "group": "collaboration",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [führt/führte] neue Teammitglieder mit außerordentlich anschaulichen Beispielen ein und [befähigt/befähigte] sie sehr schnell zum selbstständigen Arbeiten.",
+          "en": "~ [uses/used] exceptionally clear examples to bring new team members up to speed and [helps/helped] them work independently very quickly.",
+          "alternative": {
+            "de": "~ [vermittelt/vermittelte] Erfahrungswissen in einer besonders anschaulichen und nachhaltigen Weise.",
+            "en": "~ [shares/shared] practical know-how with exceptional clarity and lasting effect."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [erklärt/erklärte] Arbeitsschritte verständlich und [passt/passte] die Unterstützung sicher an den Lernfortschritt an.",
+          "en": "~ [explains/explained] each step clearly and [tailors/tailored] support effectively to individual progress.",
+          "alternative": {
+            "de": "~ [begleitet/begleitete] die Einarbeitung gut vorbereitet und mit hilfreichen Rückmeldungen.",
+            "en": "~ [provides/provided] well-planned induction and useful feedback."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [weist/wies] neue Teammitglieder in die vorgesehenen Abläufe ein und [beantwortet/beantwortete] fachliche Fragen.",
+          "en": "~ [introduces/introduced] new team members to agreed procedures and [answers/answered] technical questions.",
+          "alternative": {
+            "de": "~ [gibt/gab] die erforderlichen Kenntnisse an neue Teammitglieder weiter.",
+            "en": "~ [passes/passed] on the knowledge new team members [need/needed]."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [erläutert/erläuterte] die wichtigsten Schritte und [benötigt/benötigte] bei der Planung der Einarbeitung gelegentlich Hilfe.",
+          "en": "~ [explains/explained] the main steps and occasionally [needs/needed] help planning induction.",
+          "alternative": {
+            "de": "Einzelne Teile der Einarbeitung [müssen/mussten] nachträglich ergänzt werden.",
+            "en": "Some parts of induction [need/needed] to be added later."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [lässt/ließ] bei der Einarbeitung mehrfach wichtige Schritte aus, die später nachgeholt werden [müssen/mussten].",
+          "en": "~ repeatedly [omits/omitted] important steps during induction that [have/had] to be covered later.",
+          "alternative": {
+            "de": "Die Weitergabe notwendiger Kenntnisse [bleibt/blieb] wiederholt unvollständig.",
+            "en": "Essential knowledge [is/was] repeatedly passed on only in part."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "label": "Zuverlässigkeit",
+      "en": "Reliability",
+      "group": "delivery",
+      "optional": true,
+      "leadOnly": false,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [hält/hielt] Zusagen selbst unter schwierigen Bedingungen ausnahmslos ein und [sichert/sicherte] kritische Übergaben vorbildlich ab.",
+          "en": "~ [honours/honoured] every commitment even in difficult circumstances and [takes/took] exemplary care of critical handovers.",
+          "alternative": {
+            "de": "Auf die Einhaltung von Zusagen [ist/war] auch bei kurzfristigen Änderungen jederzeit Verlass.",
+            "en": "Commitments [are/were] always honoured even when plans [change/changed] at short notice."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [hält/hielt] Vereinbarungen sehr zuverlässig ein und [meldet/meldete] mögliche Hindernisse frühzeitig.",
+          "en": "~ [keeps/kept] commitments very reliably and [flags/flagged] potential obstacles early.",
+          "alternative": {
+            "de": "~ [erledigt/erledigte] zugesagte Arbeiten termintreu und verlässlich.",
+            "en": "~ [completes/completed] agreed work reliably and on time."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [hält/hielt] die vereinbarten Termine und Absprachen ein.",
+          "en": "~ [meets/met] agreed deadlines and commitments.",
+          "alternative": {
+            "de": "~ [führt/führte] übernommene Aufgaben wie vereinbart zu Ende.",
+            "en": "~ [completes/completed] assigned tasks as agreed."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [erfüllt/erfüllte] die meisten Zusagen termingerecht und [benötigt/benötigte] gelegentlich eine Erinnerung.",
+          "en": "~ [meets/met] most commitments on time and occasionally [needs/needed] a reminder.",
+          "alternative": {
+            "de": "Einzelne vereinbarte Termine [müssen/mussten] erneut abgestimmt werden.",
+            "en": "A few agreed deadlines [need/needed] to be renegotiated."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [hält/hielt] wichtige Zusagen auch nach Erinnerung mehrfach nicht ein.",
+          "en": "~ repeatedly [fails/failed] to honour important commitments despite reminders.",
+          "alternative": {
+            "de": "Vereinbarte Übergaben [verzögern/verzögerten] sich wiederholt ohne rechtzeitige Mitteilung.",
+            "en": "Agreed handovers [are/were] repeatedly delayed without adequate notice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "delegation",
+      "label": "Delegation",
+      "en": "Delegation",
+      "group": "lead",
+      "optional": true,
+      "leadOnly": true,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [überträgt/übertrug] Verantwortung besonders treffsicher und [gibt/gab] dem Team auch bei komplexen Vorhaben den nötigen Entscheidungsspielraum.",
+          "en": "~ [delegates/delegated] responsibility with exceptional judgement and [gives/gave] the team scope to make decisions even on complex projects.",
+          "alternative": {
+            "de": "~ [stimmt/stimmte] Aufgaben, Befugnisse und Unterstützung vorbildlich aufeinander ab.",
+            "en": "~ [aligns/aligned] tasks, authority and support exceptionally well."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [verteilt/verteilte] Aufgaben passend zu den Stärken im Team und [vereinbart/vereinbarte] klare Entscheidungsspielräume.",
+          "en": "~ [allocates/allocated] work to suit team members’ strengths and [agrees/agreed] clear decision-making limits.",
+          "alternative": {
+            "de": "~ [delegiert/delegierte] Aufgaben und die nötigen Befugnisse sicher und klar.",
+            "en": "~ [delegates/delegated] tasks and the necessary authority clearly and confidently."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [legt/legte] bei der Aufgabenverteilung Zuständigkeiten und Termine fest.",
+          "en": "~ [sets/set] responsibilities and deadlines when allocating work.",
+          "alternative": {
+            "de": "~ [überträgt/übertrug] Aufgaben entsprechend den Zuständigkeiten im Team.",
+            "en": "~ [assigns/assigned] work in line with team responsibilities."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [verteilt/verteilte] Routineaufgaben angemessen und [klärt/klärte] einzelne Befugnisse nach Rückfrage.",
+          "en": "~ [allocates/allocated] routine work appropriately and [clarifies/clarified] some limits of authority when asked.",
+          "alternative": {
+            "de": "Bei neuen Aufträgen [müssen/mussten] einzelne Zuständigkeiten nachträglich geklärt werden.",
+            "en": "Some responsibilities for new assignments [need/needed] clarification after work [starts/started]."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [überträgt/übertrug] Aufgaben wiederholt ohne klare Zuständigkeiten, sodass im Team Doppelarbeit [entsteht/entstand].",
+          "en": "~ repeatedly [assigns/assigned] tasks without clear ownership, leading to duplication of work.",
+          "alternative": {
+            "de": "Wichtige Befugnisse [bleiben/blieben] bei der Aufgabenverteilung mehrfach ungeklärt.",
+            "en": "Key decision-making powers [remain/remained] unclear on several occasions when tasks [are/were] assigned."
+          }
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "label": "Personalentwicklung",
+      "en": "Staff development",
+      "group": "lead",
+      "optional": true,
+      "leadOnly": true,
+      "variants": [
+        {
+          "grade": 1,
+          "de": "~ [erkennt/erkannte] individuelle Stärken außerordentlich gut und [eröffnet/eröffnete] den Teammitgliedern gezielt anspruchsvolle Entwicklungsmöglichkeiten.",
+          "en": "~ [identifies/identified] individual strengths exceptionally well and [creates/created] challenging development opportunities tailored to each team member.",
+          "alternative": {
+            "de": "~ [fördert/förderte] die Entwicklung der Teammitglieder mit herausragendem Erfolg.",
+            "en": "~ [supports/supported] the development of team members with exceptional success."
+          }
+        },
+        {
+          "grade": 2,
+          "de": "~ [vereinbart/vereinbarte] konkrete Entwicklungsziele und [unterstützt/unterstützte] die Umsetzung mit regelmäßigem, hilfreichem Feedback.",
+          "en": "~ [agrees/agreed] specific development goals and [supports/supported] progress with regular, helpful feedback.",
+          "alternative": {
+            "de": "~ [baut/baute] die Fähigkeiten im Team gezielt und erfolgreich aus.",
+            "en": "~ [develops/developed] the team’s skills in a focused and effective way."
+          }
+        },
+        {
+          "grade": 3,
+          "de": "~ [bespricht/besprach] den Entwicklungsbedarf und [verfolgt/verfolgte] die vereinbarten Maßnahmen nach.",
+          "en": "~ [discusses/discussed] development needs and [follows/followed] up on agreed actions.",
+          "alternative": {
+            "de": "~ [führt/führte] die vorgesehenen Entwicklungsgespräche mit dem Team.",
+            "en": "~ [holds/held] the planned development discussions with team members."
+          }
+        },
+        {
+          "grade": 4,
+          "de": "~ [führt/führte] die vereinbarten Gespräche und [braucht/brauchte] bei der Konkretisierung einzelner Entwicklungsziele Unterstützung.",
+          "en": "~ [holds/held] agreed discussions and [needs/needed] help defining some development goals.",
+          "alternative": {
+            "de": "Einzelne Fördermaßnahmen [werden/wurden] erst nach Erinnerung weiterverfolgt.",
+            "en": "Some development actions [are/were] followed up only after reminders."
+          }
+        },
+        {
+          "grade": 5,
+          "de": "~ [greift/griff] vereinbarte Entwicklungsziele mehrfach nicht wieder auf, sodass Fortschritte ungeprüft [bleiben/blieben].",
+          "en": "~ repeatedly [fails/failed] to revisit agreed development goals, leaving progress unreviewed.",
+          "alternative": {
+            "de": "Wesentliche Schritte der Personalentwicklung [bleiben/blieben] mehrfach aus.",
+            "en": "Important staff development activities repeatedly [fail/failed] to take place."
+          }
         }
       ]
     }
@@ -229,7 +1698,16 @@
         {
           "de": "Überwachung von Terminen und Berichterstattung an die Projektleitung",
           "en": "Monitoring deadlines and reporting to project leads"
+        },
+        {
+          "de": "Pflege des Risikoregisters und Nachverfolgung vereinbarter Maßnahmen",
+          "en": "Maintaining the risk register and tracking agreed actions"
         }
+      ],
+      "sector": "projects",
+      "aliases": [
+        "Projektleitung",
+        "Project Manager"
       ]
     },
     {
@@ -248,7 +1726,17 @@
         {
           "de": "Abstimmung technischer Schnittstellen mit den beteiligten Teams",
           "en": "Defining technical interfaces with the teams involved"
+        },
+        {
+          "de": "Dokumentation von Änderungen für Betrieb und technischen Support",
+          "en": "Documenting changes for operations and technical support teams"
         }
+      ],
+      "sector": "digital",
+      "aliases": [
+        "Software Engineer",
+        "Entwickler",
+        "Developer"
       ]
     },
     {
@@ -267,7 +1755,17 @@
         {
           "de": "Koordination der Einarbeitung neuer Teammitglieder",
           "en": "Coordinating induction for new team members"
+        },
+        {
+          "de": "Abstimmung von Personaländerungen mit Führungskräften und Entgeltabrechnung",
+          "en": "Coordinating staff changes with managers and payroll"
         }
+      ],
+      "sector": "people",
+      "aliases": [
+        "HR",
+        "Human Resources",
+        "Personalreferent"
       ]
     },
     {
@@ -286,8 +1784,14 @@
         {
           "de": "Bearbeitung von Bestellungen und Reklamationen",
           "en": "Processing orders and complaints"
+        },
+        {
+          "de": "Pflege von Lieferantenstammdaten und Prüfung von Konditionen",
+          "en": "Maintaining supplier records and checking commercial terms"
         }
-      ]
+      ],
+      "sector": "business",
+      "aliases": []
     },
     {
       "id": "accounting",
@@ -305,8 +1809,14 @@
         {
           "de": "Aufbereitung von Unterlagen für den Monatsabschluss",
           "en": "Preparing documentation for monthly closing"
+        },
+        {
+          "de": "Klärung von Buchungsdifferenzen mit den zuständigen Fachbereichen",
+          "en": "Resolving posting discrepancies with the relevant departments"
         }
-      ]
+      ],
+      "sector": "business",
+      "aliases": []
     },
     {
       "id": "service",
@@ -324,8 +1834,14 @@
         {
           "de": "Pflege der Wissensdatenbank für wiederkehrende Fragen",
           "en": "Maintaining the knowledge base for recurring enquiries"
+        },
+        {
+          "de": "Auswertung wiederkehrender Anliegen für die Serviceplanung",
+          "en": "Analysing recurring enquiries to support service planning"
         }
-      ]
+      ],
+      "sector": "customer",
+      "aliases": []
     },
     {
       "id": "operations",
@@ -343,8 +1859,14 @@
         {
           "de": "Dokumentation von Prüfergebnissen und technischen Änderungen",
           "en": "Documenting inspection results and technical changes"
+        },
+        {
+          "de": "Übergabe offener Betriebsaufträge an die Folgeschicht",
+          "en": "Handing over outstanding operational tasks to the next shift"
         }
-      ]
+      ],
+      "sector": "technical",
+      "aliases": []
     },
     {
       "id": "analytics",
@@ -362,8 +1884,14 @@
         {
           "de": "Präsentation der Ergebnisse in bereichsübergreifenden Arbeitsgruppen",
           "en": "Presenting findings to cross-functional working groups"
+        },
+        {
+          "de": "Abstimmung von Kennzahlendefinitionen mit den Datenverantwortlichen",
+          "en": "Agreeing metric definitions with data owners"
         }
-      ]
+      ],
+      "sector": "digital",
+      "aliases": []
     },
     {
       "id": "qa",
@@ -381,7 +1909,16 @@
         {
           "de": "Nachverfolgung vereinbarter Korrekturmaßnahmen",
           "en": "Following up on agreed corrective actions"
+        },
+        {
+          "de": "Vorbereitung von Qualitätsberichten für die Produktionsleitung",
+          "en": "Preparing quality reports for production management"
         }
+      ],
+      "sector": "technical",
+      "aliases": [
+        "Quality Assurance",
+        "QS"
       ]
     },
     {
@@ -400,8 +1937,2636 @@
         {
           "de": "Abstimmung der Teamziele mit der Bereichsleitung",
           "en": "Agreeing team objectives with department management"
+        },
+        {
+          "de": "Klärung von Zuständigkeiten und Begleitung personeller Veränderungen",
+          "en": "Clarifying responsibilities and supporting staffing changes"
+        }
+      ],
+      "sector": "projects",
+      "aliases": [
+        "Team Lead",
+        "Teamleiter"
+      ]
+    },
+    {
+      "id": "product",
+      "de": "Produktverantwortung",
+      "en": "Product ownership",
+      "sector": "digital",
+      "aliases": [
+        "Product Owner",
+        "Backlog"
+      ],
+      "tasks": [
+        {
+          "de": "Erhebung und Priorisierung von Anforderungen aus den Fachbereichen",
+          "en": "Gathering and prioritising business requirements"
+        },
+        {
+          "de": "Pflege der Produktziele und des Backlogs",
+          "en": "Maintaining product goals and the product backlog"
+        },
+        {
+          "de": "Festlegung von Abnahmekriterien für neue Funktionen",
+          "en": "Defining acceptance criteria for new features"
+        },
+        {
+          "de": "Abnahme umgesetzter Funktionen mit den Fachbereichen",
+          "en": "Reviewing and accepting completed features with business teams"
+        }
+      ]
+    },
+    {
+      "id": "ux",
+      "de": "Interaktionsdesign",
+      "en": "Interaction design",
+      "sector": "digital",
+      "aliases": [
+        "UX",
+        "UI",
+        "User Experience"
+      ],
+      "tasks": [
+        {
+          "de": "Durchführung von Interviews zu typischen Nutzungssituationen",
+          "en": "Interviewing users about common scenarios"
+        },
+        {
+          "de": "Entwurf von Navigationsabläufen und interaktiven Prototypen",
+          "en": "Designing navigation flows and interactive prototypes"
+        },
+        {
+          "de": "Organisation und Auswertung von Gebrauchstauglichkeitstests",
+          "en": "Organising and analysing usability tests"
+        },
+        {
+          "de": "Dokumentation wiederverwendbarer Oberflächenelemente",
+          "en": "Documenting reusable interface components"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "de": "Frontend-Entwicklung",
+      "en": "Front-end development",
+      "sector": "digital",
+      "aliases": [
+        "React",
+        "Webentwicklung",
+        "JavaScript"
+      ],
+      "tasks": [
+        {
+          "de": "Umsetzung responsiver Ansichten anhand von Entwürfen",
+          "en": "Implementing responsive views from designs"
+        },
+        {
+          "de": "Anbindung der Oberfläche an Datenschnittstellen",
+          "en": "Connecting the interface to data services"
+        },
+        {
+          "de": "Prüfung der Tastaturbedienung und der Darstellung in verschiedenen Browsern",
+          "en": "Testing keyboard navigation and rendering across browsers"
+        },
+        {
+          "de": "Pflege einer gemeinsamen Komponentenbibliothek",
+          "en": "Maintaining a shared component library"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "de": "Backend-Entwicklung",
+      "en": "Back-end development",
+      "sector": "digital",
+      "aliases": [
+        "API",
+        "Serverentwicklung"
+      ],
+      "tasks": [
+        {
+          "de": "Entwurf und Implementierung von Programmierschnittstellen",
+          "en": "Designing and implementing application programming interfaces"
+        },
+        {
+          "de": "Modellierung von Datenstrukturen und Pflege von Datenbankmigrationen",
+          "en": "Modelling data structures and maintaining database migrations"
+        },
+        {
+          "de": "Analyse von Laufzeiten und Optimierung von Datenbankabfragen",
+          "en": "Analysing execution times and optimising database queries"
+        },
+        {
+          "de": "Erstellung von Integrationstests für angebundene Dienste",
+          "en": "Writing integration tests for connected services"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "de": "Mobile App-Entwicklung",
+      "en": "Mobile app development",
+      "sector": "digital",
+      "aliases": [
+        "iOS",
+        "Android",
+        "Swift",
+        "Kotlin"
+      ],
+      "tasks": [
+        {
+          "de": "Umsetzung mobiler Bedienabläufe für unterschiedliche Bildschirmgrößen",
+          "en": "Implementing mobile user flows for different screen sizes"
+        },
+        {
+          "de": "Entwicklung der lokalen Datenhaltung und der Synchronisation",
+          "en": "Developing local data storage and synchronisation"
+        },
+        {
+          "de": "Durchführung von Kompatibilitätstests auf Testgeräten",
+          "en": "Running compatibility tests on test devices"
+        },
+        {
+          "de": "Vorbereitung von Testversionen und Veröffentlichungsunterlagen",
+          "en": "Preparing test builds and release documentation"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "de": "Softwarearchitektur",
+      "en": "Software architecture",
+      "sector": "digital",
+      "aliases": [
+        "Software Architect",
+        "Architektur"
+      ],
+      "tasks": [
+        {
+          "de": "Entwurf von Systemgrenzen und Verantwortlichkeiten einzelner Komponenten",
+          "en": "Defining system boundaries and component responsibilities"
+        },
+        {
+          "de": "Bewertung von Architekturvarianten anhand technischer Anforderungen",
+          "en": "Evaluating architecture options against technical requirements"
+        },
+        {
+          "de": "Dokumentation von Architekturentscheidungen und Abhängigkeiten",
+          "en": "Recording architectural decisions and dependencies"
+        },
+        {
+          "de": "Begleitung der Entwicklungsteams bei der schrittweisen Systemumstellung",
+          "en": "Supporting development teams during phased system migration"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "de": "Softwaretest",
+      "en": "Software testing",
+      "sector": "digital",
+      "aliases": [
+        "Testautomatisierung",
+        "QA",
+        "Testing"
+      ],
+      "tasks": [
+        {
+          "de": "Ableitung von Testfällen aus fachlichen Anforderungen",
+          "en": "Deriving test cases from business requirements"
+        },
+        {
+          "de": "Automatisierung wiederkehrender Regressionstests",
+          "en": "Automating recurring regression tests"
+        },
+        {
+          "de": "Dokumentation reproduzierbarer Fehler und Prüfung der Korrekturen",
+          "en": "Documenting reproducible defects and checking fixes"
+        },
+        {
+          "de": "Zusammenstellung der Testergebnisse für Freigabeentscheidungen",
+          "en": "Compiling test results for release decisions"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "de": "Cloud-Plattformbetrieb",
+      "en": "Cloud platform operations",
+      "sector": "digital",
+      "aliases": [
+        "DevOps",
+        "Cloud Engineer",
+        "SRE",
+        "Platform"
+      ],
+      "tasks": [
+        {
+          "de": "Bereitstellung standardisierter Entwicklungs- und Betriebsumgebungen",
+          "en": "Provisioning standard development and production environments"
+        },
+        {
+          "de": "Pflege automatisierter Abläufe für Builds und Auslieferungen",
+          "en": "Maintaining automated build and deployment pipelines"
+        },
+        {
+          "de": "Überwachung von Verfügbarkeit und Ressourcennutzung",
+          "en": "Monitoring service availability and resource usage"
+        },
+        {
+          "de": "Durchführung und Dokumentation von Wiederherstellungstests",
+          "en": "Running and documenting recovery tests"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "de": "Systemadministration",
+      "en": "Systems administration",
+      "sector": "digital",
+      "aliases": [
+        "IT-Administration",
+        "Server",
+        "Windows",
+        "Linux"
+      ],
+      "tasks": [
+        {
+          "de": "Einrichtung und Pflege von Servern und Benutzerkonten",
+          "en": "Configuring and maintaining servers and user accounts"
+        },
+        {
+          "de": "Planung und Durchführung von Systemaktualisierungen",
+          "en": "Planning and applying system updates"
+        },
+        {
+          "de": "Kontrolle von Datensicherungen und Bearbeitung von Fehlermeldungen",
+          "en": "Checking backups and investigating error reports"
+        },
+        {
+          "de": "Führung des Systeminventars und der Betriebsdokumentation",
+          "en": "Maintaining system inventories and operational documentation"
+        }
+      ]
+    },
+    {
+      "id": "servicedesk",
+      "de": "IT-Service-Desk",
+      "en": "IT service desk",
+      "sector": "digital",
+      "aliases": [
+        "Helpdesk",
+        "IT Support",
+        "First Level"
+      ],
+      "tasks": [
+        {
+          "de": "Erfassung und Einordnung eingehender Störungsmeldungen",
+          "en": "Logging and classifying incoming incident reports"
+        },
+        {
+          "de": "Unterstützung bei der Einrichtung von Arbeitsplatzgeräten",
+          "en": "Helping users set up workplace devices"
+        },
+        {
+          "de": "Übergabe komplexer Fälle an die zuständigen Supportgruppen",
+          "en": "Referring complex cases to the appropriate support teams"
+        },
+        {
+          "de": "Erstellung von Kurzanleitungen für häufige Anwendungsfragen",
+          "en": "Writing quick guides for common user questions"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "de": "Informationssicherheitsmanagement",
+      "en": "Information security management",
+      "sector": "digital",
+      "aliases": [
+        "ISMS",
+        "Information Security"
+      ],
+      "tasks": [
+        {
+          "de": "Pflege des Verzeichnisses schutzbedürftiger Informationen",
+          "en": "Maintaining the inventory of information assets requiring protection"
+        },
+        {
+          "de": "Koordination von Risikobewertungen mit den Prozessverantwortlichen",
+          "en": "Coordinating risk assessments with process owners"
+        },
+        {
+          "de": "Nachverfolgung vereinbarter Sicherheitsmaßnahmen",
+          "en": "Tracking agreed security measures"
+        },
+        {
+          "de": "Vorbereitung interner Prüfungen und Sensibilisierungsschulungen",
+          "en": "Preparing internal audits and awareness training"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "de": "Netzwerkbetrieb",
+      "en": "Network operations",
+      "sector": "digital",
+      "aliases": [
+        "Netzwerkadministration",
+        "LAN",
+        "WLAN"
+      ],
+      "tasks": [
+        {
+          "de": "Dokumentation von Netzwerkverbindungen und Standorten",
+          "en": "Documenting network connections and locations"
+        },
+        {
+          "de": "Koordination von Wartungsfenstern mit den betroffenen Bereichen",
+          "en": "Coordinating maintenance windows with affected departments"
+        },
+        {
+          "de": "Überwachung von Netzauslastung und Verfügbarkeit",
+          "en": "Monitoring network utilisation and availability"
+        },
+        {
+          "de": "Bearbeitung von Verbindungsstörungen mit internen und externen Diensten",
+          "en": "Resolving connectivity issues with internal teams and external providers"
+        }
+      ]
+    },
+    {
+      "id": "dataeng",
+      "de": "Datenintegration",
+      "en": "Data engineering",
+      "sector": "digital",
+      "aliases": [
+        "ETL",
+        "Data Engineer",
+        "Data Warehouse"
+      ],
+      "tasks": [
+        {
+          "de": "Aufbau von Datenflüssen aus operativen Quellsystemen",
+          "en": "Building data pipelines from operational source systems"
+        },
+        {
+          "de": "Umsetzung von Prüfregeln für eingehende Daten",
+          "en": "Implementing validation rules for incoming data"
+        },
+        {
+          "de": "Überwachung planmäßiger Ladevorgänge und Klärung von Abbrüchen",
+          "en": "Monitoring scheduled data loads and investigating failures"
+        },
+        {
+          "de": "Dokumentation von Datenherkunft und Transformationsschritten",
+          "en": "Documenting data lineage and transformations"
+        }
+      ]
+    },
+    {
+      "id": "bi",
+      "de": "Berichtswesen und Business Intelligence",
+      "en": "Reporting and business intelligence",
+      "sector": "digital",
+      "aliases": [
+        "BI",
+        "Power BI",
+        "Dashboard"
+      ],
+      "tasks": [
+        {
+          "de": "Ermittlung des Informationsbedarfs von Fach- und Führungskräften",
+          "en": "Identifying reporting needs for specialists and managers"
+        },
+        {
+          "de": "Aufbau von Datenmodellen für das Berichtswesen",
+          "en": "Building data models for reporting"
+        },
+        {
+          "de": "Erstellung interaktiver Berichte mit Filter- und Vergleichsfunktionen",
+          "en": "Creating interactive reports with filtering and comparison features"
+        },
+        {
+          "de": "Abgleich veröffentlichter Kennzahlen mit den Quellsystemen",
+          "en": "Reconciling published metrics with source systems"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "de": "Datenwissenschaft",
+      "en": "Data science",
+      "sector": "digital",
+      "aliases": [
+        "Data Scientist",
+        "Machine Learning",
+        "KI",
+        "AI"
+      ],
+      "tasks": [
+        {
+          "de": "Aufbereitung von Datensätzen für statistische Untersuchungen",
+          "en": "Preparing datasets for statistical analysis"
+        },
+        {
+          "de": "Entwicklung und Vergleich von Prognosemodellen",
+          "en": "Developing and comparing forecasting models"
+        },
+        {
+          "de": "Prüfung der Modellgüte an unabhängigen Testdaten",
+          "en": "Evaluating model performance on independent test data"
+        },
+        {
+          "de": "Erläuterung der Ergebnisse und ihrer Grenzen für Fachabteilungen",
+          "en": "Explaining findings and their limitations to business teams"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "de": "KI-Anwendungsentwicklung",
+      "en": "AI application development",
+      "sector": "digital",
+      "aliases": [
+        "Generative KI",
+        "AI Engineer",
+        "LLM"
+      ],
+      "tasks": [
+        {
+          "de": "Abgrenzung geeigneter Anwendungsfälle mit den Fachbereichen",
+          "en": "Defining suitable use cases with business teams"
+        },
+        {
+          "de": "Entwicklung von Prototypen zur Suche in freigegebenen Wissensbeständen",
+          "en": "Prototyping search tools for approved knowledge collections"
+        },
+        {
+          "de": "Aufbau von Testfällen für Antwortqualität und Quellenbezug",
+          "en": "Creating test cases for answer quality and source attribution"
+        },
+        {
+          "de": "Dokumentation von Modellversionen und Ergebnissen der Qualitätssicherung",
+          "en": "Documenting model versions and quality assurance findings"
+        }
+      ]
+    },
+    {
+      "id": "erp",
+      "de": "ERP-Anwendungsbetreuung",
+      "en": "ERP application support",
+      "sector": "digital",
+      "aliases": [
+        "SAP",
+        "ERP",
+        "Key User"
+      ],
+      "tasks": [
+        {
+          "de": "Aufnahme fachlicher Änderungswünsche für das ERP-System",
+          "en": "Recording business change requests for the ERP system"
+        },
+        {
+          "de": "Abstimmung von Systemeinstellungen mit den Prozessverantwortlichen",
+          "en": "Agreeing system settings with process owners"
+        },
+        {
+          "de": "Begleitung von Funktionstests vor Versionswechseln",
+          "en": "Supporting functional tests before upgrades"
+        },
+        {
+          "de": "Schulung von Anwendergruppen in geänderten Geschäftsabläufen",
+          "en": "Training user groups on revised business processes"
+        }
+      ]
+    },
+    {
+      "id": "hcm",
+      "de": "Personalinformationssysteme",
+      "en": "HR information systems",
+      "sector": "people",
+      "aliases": [
+        "SAP HCM",
+        "HRIS",
+        "HR IT",
+        "Personalsoftware"
+      ],
+      "tasks": [
+        {
+          "de": "Pflege von Organisationsstrukturen im Personalinformationssystem",
+          "en": "Maintaining organisational structures in the HR information system"
+        },
+        {
+          "de": "Prüfung von Stammdatenänderungen auf Vollständigkeit",
+          "en": "Checking master data changes for completeness"
+        },
+        {
+          "de": "Koordination von Tests für Zeitwirtschaft und Entgeltabrechnung",
+          "en": "Coordinating tests for time management and payroll"
+        },
+        {
+          "de": "Bearbeitung fachlicher Rückfragen zu Standardauswertungen",
+          "en": "Answering business queries about standard reports"
+        }
+      ]
+    },
+    {
+      "id": "itservice",
+      "de": "IT-Servicemanagement",
+      "en": "IT service management",
+      "sector": "digital",
+      "aliases": [
+        "ITSM",
+        "ITIL",
+        "Service Manager"
+      ],
+      "tasks": [
+        {
+          "de": "Abstimmung von Leistungsumfang und Servicezeiten mit den Fachbereichen",
+          "en": "Agreeing service scope and hours with business units"
+        },
+        {
+          "de": "Koordination der Bearbeitung bereichsübergreifender Störungen",
+          "en": "Coordinating the resolution of incidents affecting multiple departments"
+        },
+        {
+          "de": "Auswertung von Bearbeitungszeiten und Servicequalität",
+          "en": "Analysing resolution times and service quality"
+        },
+        {
+          "de": "Moderation regelmäßiger Gespräche mit Dienstleistern",
+          "en": "Facilitating regular service reviews with providers"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "de": "Digitale Barrierefreiheit",
+      "en": "Digital accessibility",
+      "sector": "digital",
+      "aliases": [
+        "Accessibility",
+        "A11y"
+      ],
+      "tasks": [
+        {
+          "de": "Prüfung digitaler Angebote mit Tastatur und Screenreader",
+          "en": "Testing digital services with a keyboard and screen reader"
+        },
+        {
+          "de": "Dokumentation von Barrieren anhand konkreter Bedienabläufe",
+          "en": "Documenting barriers in specific user journeys"
+        },
+        {
+          "de": "Beratung der Design- und Entwicklungsteams zu zugänglichen Komponenten",
+          "en": "Advising design and development teams on accessible components"
+        },
+        {
+          "de": "Nachprüfung umgesetzter Korrekturen mit Testpersonen",
+          "en": "Retesting implemented fixes with participants"
+        }
+      ]
+    },
+    {
+      "id": "recruiting",
+      "de": "Personalgewinnung",
+      "en": "Recruitment",
+      "sector": "people",
+      "aliases": [
+        "Recruiting",
+        "Talent Acquisition"
+      ],
+      "tasks": [
+        {
+          "de": "Abstimmung von Anforderungsprofilen mit den einstellenden Bereichen",
+          "en": "Agreeing role requirements with hiring departments"
+        },
+        {
+          "de": "Erstellung und Veröffentlichung von Stellenausschreibungen",
+          "en": "Preparing and publishing job advertisements"
+        },
+        {
+          "de": "Organisation strukturierter Auswahlgespräche",
+          "en": "Organising structured interviews"
+        },
+        {
+          "de": "Begleitung der Bewerbenden bis zum Vertragsangebot",
+          "en": "Supporting candidates through to the offer stage"
+        }
+      ]
+    },
+    {
+      "id": "payroll",
+      "de": "Entgeltabrechnung",
+      "en": "Payroll",
+      "sector": "people",
+      "aliases": [
+        "Lohnbuchhaltung",
+        "Gehaltsabrechnung"
+      ],
+      "tasks": [
+        {
+          "de": "Verarbeitung abrechnungsrelevanter Änderungen im Monatslauf",
+          "en": "Processing monthly changes affecting pay"
+        },
+        {
+          "de": "Prüfung der Abrechnungsergebnisse und Klärung von Differenzen",
+          "en": "Checking payroll results and resolving discrepancies"
+        },
+        {
+          "de": "Erstellung von Bescheinigungen und Standardmeldungen",
+          "en": "Preparing certificates and routine notifications"
+        },
+        {
+          "de": "Beantwortung von Rückfragen zu Abrechnungsbestandteilen",
+          "en": "Answering queries about individual pay components"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "de": "Zeitwirtschaft",
+      "en": "Time and attendance management",
+      "sector": "people",
+      "aliases": [
+        "Zeiterfassung",
+        "Arbeitszeit"
+      ],
+      "tasks": [
+        {
+          "de": "Pflege von Arbeitszeitmodellen und Schichtkalendern",
+          "en": "Maintaining working time patterns and shift calendars"
+        },
+        {
+          "de": "Klärung unvollständiger Zeitbuchungen mit den zuständigen Teams",
+          "en": "Resolving incomplete time entries with the relevant teams"
+        },
+        {
+          "de": "Abstimmung von Zeitkonten vor dem Monatsabschluss",
+          "en": "Reconciling time accounts before month-end"
+        },
+        {
+          "de": "Erstellung von Übersichten zu Arbeitszeiten und Abwesenheiten",
+          "en": "Compiling reports on working hours and absences"
+        }
+      ]
+    },
+    {
+      "id": "hrpartner",
+      "de": "Personalberatung der Fachbereiche",
+      "en": "HR business partnering",
+      "sector": "people",
+      "aliases": [
+        "HRBP",
+        "HR Business Partner"
+      ],
+      "tasks": [
+        {
+          "de": "Beratung von Führungskräften bei der Personalplanung",
+          "en": "Advising managers on workforce planning"
+        },
+        {
+          "de": "Begleitung organisatorischer Veränderungen aus Personalsicht",
+          "en": "Supporting organisational changes from an HR perspective"
+        },
+        {
+          "de": "Vorbereitung von Personalgesprächen mit den verantwortlichen Führungskräften",
+          "en": "Preparing for employee meetings with line managers"
+        },
+        {
+          "de": "Auswertung von Personalkennzahlen zur Ableitung von Maßnahmen",
+          "en": "Analysing workforce metrics to identify actions"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "de": "Betriebliche Weiterbildung",
+      "en": "Learning and development",
+      "sector": "people",
+      "aliases": [
+        "L&D",
+        "Personalentwicklung",
+        "Training"
+      ],
+      "tasks": [
+        {
+          "de": "Ermittlung des Weiterbildungsbedarfs in den Fachabteilungen",
+          "en": "Assessing training needs across departments"
+        },
+        {
+          "de": "Auswahl und Beauftragung von Schulungsanbietern",
+          "en": "Selecting and commissioning training providers"
+        },
+        {
+          "de": "Organisation von Präsenzveranstaltungen und digitalen Lernangeboten",
+          "en": "Organising classroom sessions and online learning"
+        },
+        {
+          "de": "Auswertung von Rückmeldungen zur Anwendung des Gelernten",
+          "en": "Evaluating feedback on the practical use of learning"
+        }
+      ]
+    },
+    {
+      "id": "apprentices",
+      "de": "Ausbildungsbetreuung",
+      "en": "Apprenticeship coordination",
+      "sector": "people",
+      "aliases": [
+        "Azubi",
+        "Ausbilder",
+        "Ausbildung"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung betrieblicher Ausbildungs- und Einsatzpläne",
+          "en": "Preparing apprenticeship and placement schedules"
+        },
+        {
+          "de": "Abstimmung der Lernziele mit den Einsatzbereichen",
+          "en": "Agreeing learning objectives with host departments"
+        },
+        {
+          "de": "Durchführung von Lernstandsgesprächen mit Auszubildenden",
+          "en": "Holding progress reviews with apprentices"
+        },
+        {
+          "de": "Koordination der Prüfungsvorbereitung mit Berufsschulen und Fachabteilungen",
+          "en": "Coordinating exam preparation with vocational schools and departments"
+        }
+      ]
+    },
+    {
+      "id": "hradmin",
+      "de": "Personalverwaltung",
+      "en": "HR administration",
+      "sector": "people",
+      "aliases": [
+        "Personalservice",
+        "People Operations"
+      ],
+      "tasks": [
+        {
+          "de": "Vorbereitung von Eintritten, Versetzungen und Austritten",
+          "en": "Preparing paperwork for starters, transfers and leavers"
+        },
+        {
+          "de": "Pflege digitaler Personalakten nach vorgegebenen Abläufen",
+          "en": "Maintaining digital personnel files under agreed procedures"
+        },
+        {
+          "de": "Erstellung von Vertragsänderungen und Bestätigungsschreiben",
+          "en": "Preparing contract amendments and confirmation letters"
+        },
+        {
+          "de": "Überwachung von Fristen und Koordination fehlender Unterlagen",
+          "en": "Tracking deadlines and following up on missing documents"
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "de": "Organisationsentwicklung",
+      "en": "Organisational development",
+      "sector": "people",
+      "aliases": [
+        "Change Management",
+        "Transformation"
+      ],
+      "tasks": [
+        {
+          "de": "Aufnahme bestehender Zuständigkeiten und Entscheidungswege",
+          "en": "Mapping existing responsibilities and decision-making processes"
+        },
+        {
+          "de": "Konzeption von Workshops zur künftigen Aufgabenverteilung",
+          "en": "Designing workshops on future responsibilities"
+        },
+        {
+          "de": "Begleitung der Einführung neuer Teamstrukturen",
+          "en": "Supporting the introduction of new team structures"
+        },
+        {
+          "de": "Erhebung und Auswertung von Rückmeldungen zur Umstellung",
+          "en": "Collecting and evaluating feedback on the transition"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "de": "Büroorganisation",
+      "en": "Office administration",
+      "sector": "projects",
+      "aliases": [
+        "Assistenz",
+        "Office Management"
+      ],
+      "tasks": [
+        {
+          "de": "Koordination von Terminen und Besprechungsräumen",
+          "en": "Coordinating appointments and meeting rooms"
+        },
+        {
+          "de": "Bearbeitung der ein- und ausgehenden Korrespondenz",
+          "en": "Handling incoming and outgoing correspondence"
+        },
+        {
+          "de": "Organisation von Dienstreisen und Vorbereitung der Abrechnung",
+          "en": "Arranging business travel and preparing expense claims"
+        },
+        {
+          "de": "Pflege gemeinsamer Ablagen und Wiedervorlagen",
+          "en": "Maintaining shared filing systems and follow-up reminders"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "de": "Geschäftsleitungsassistenz",
+      "en": "Executive assistance",
+      "sector": "projects",
+      "aliases": [
+        "Executive Assistant",
+        "Vorstandsassistenz"
+      ],
+      "tasks": [
+        {
+          "de": "Vorbereitung von Entscheidungsunterlagen für die Geschäftsleitung",
+          "en": "Preparing decision papers for senior management"
+        },
+        {
+          "de": "Koordination von Gremiensitzungen mit internen und externen Beteiligten",
+          "en": "Coordinating committee meetings with internal and external participants"
+        },
+        {
+          "de": "Protokollierung von Beschlüssen und Nachverfolgung von Arbeitsaufträgen",
+          "en": "Recording decisions and following up on assigned actions"
+        },
+        {
+          "de": "Abstimmung der Tagesplanung und Priorisierung von Terminanfragen",
+          "en": "Coordinating daily schedules and prioritising meeting requests"
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "de": "Prozessmanagement",
+      "en": "Process management",
+      "sector": "projects",
+      "aliases": [
+        "BPM",
+        "Prozessoptimierung"
+      ],
+      "tasks": [
+        {
+          "de": "Erhebung und Modellierung bestehender Geschäftsprozesse",
+          "en": "Documenting and modelling existing business processes"
+        },
+        {
+          "de": "Analyse von Bearbeitungszeiten und Medienbrüchen",
+          "en": "Analysing processing times and breaks in digital workflows"
+        },
+        {
+          "de": "Entwicklung abgestimmter Sollprozesse mit den Fachbereichen",
+          "en": "Designing target processes with business departments"
+        },
+        {
+          "de": "Pflege von Prozessbeschreibungen und Verantwortlichkeitsübersichten",
+          "en": "Maintaining process descriptions and responsibility charts"
+        }
+      ]
+    },
+    {
+      "id": "pmo",
+      "de": "Projektbüro",
+      "en": "Project management office",
+      "sector": "projects",
+      "aliases": [
+        "PMO",
+        "Projektassistenz"
+      ],
+      "tasks": [
+        {
+          "de": "Zusammenführung von Statusmeldungen aus mehreren Projekten",
+          "en": "Consolidating status updates from multiple projects"
+        },
+        {
+          "de": "Vorbereitung von Sitzungen des Lenkungsausschusses",
+          "en": "Preparing steering committee meetings"
+        },
+        {
+          "de": "Pflege zentraler Projektpläne und Beschlusslisten",
+          "en": "Maintaining central project plans and decision logs"
+        },
+        {
+          "de": "Prüfung von Projektunterlagen auf Vollständigkeit",
+          "en": "Checking project documentation for completeness"
+        }
+      ]
+    },
+    {
+      "id": "programme",
+      "de": "Programmleitung",
+      "en": "Programme management",
+      "sector": "projects",
+      "aliases": [
+        "Program Manager",
+        "Programmmanagement"
+      ],
+      "tasks": [
+        {
+          "de": "Abstimmung der Programmziele mit den Auftraggebenden",
+          "en": "Agreeing programme objectives with sponsors"
+        },
+        {
+          "de": "Steuerung von Abhängigkeiten zwischen Teilprojekten",
+          "en": "Managing dependencies between component projects"
+        },
+        {
+          "de": "Priorisierung gemeinsamer Ressourcen und Budgetbedarfe",
+          "en": "Prioritising shared resources and budget requirements"
+        },
+        {
+          "de": "Berichterstattung zu Nutzen, Risiken und Fortschritt des Programms",
+          "en": "Reporting on programme benefits, risks and progress"
+        }
+      ]
+    },
+    {
+      "id": "agile",
+      "de": "Agile Teambegleitung",
+      "en": "Agile team facilitation",
+      "sector": "projects",
+      "aliases": [
+        "Scrum Master",
+        "Agile Coach"
+      ],
+      "tasks": [
+        {
+          "de": "Moderation von Planungen, Rückblicken und Ergebnisbesprechungen",
+          "en": "Facilitating planning sessions, retrospectives and reviews"
+        },
+        {
+          "de": "Unterstützung des Teams bei der Beseitigung von Hindernissen",
+          "en": "Helping the team remove impediments"
+        },
+        {
+          "de": "Begleitung von Verbesserungen in der Zusammenarbeit",
+          "en": "Supporting improvements in team collaboration"
+        },
+        {
+          "de": "Abstimmung gemeinsamer Arbeitsweisen mit Partnerteams",
+          "en": "Agreeing shared working practices with partner teams"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "de": "Controlling",
+      "en": "Management accounting",
+      "sector": "business",
+      "aliases": [
+        "Controller",
+        "FP&A"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung von Budgetplänen und unterjährigen Hochrechnungen",
+          "en": "Preparing budgets and in-year forecasts"
+        },
+        {
+          "de": "Analyse von Abweichungen zwischen Planung und Ist-Werten",
+          "en": "Analysing variances between budgets and actual results"
+        },
+        {
+          "de": "Aufbereitung von Entscheidungsvorlagen für Investitionsvorhaben",
+          "en": "Preparing decision papers for investment proposals"
+        },
+        {
+          "de": "Erläuterung der Monatsergebnisse für die Bereichsleitung",
+          "en": "Explaining monthly performance to department heads"
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "de": "Finanzdisposition",
+      "en": "Treasury operations",
+      "sector": "business",
+      "aliases": [
+        "Treasury",
+        "Liquidität"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung der täglichen Liquiditätsübersicht",
+          "en": "Preparing daily liquidity reports"
+        },
+        {
+          "de": "Abstimmung geplanter Ein- und Auszahlungen mit den Fachbereichen",
+          "en": "Reconciling planned receipts and payments with departments"
+        },
+        {
+          "de": "Überwachung von Fälligkeiten und Kontoständen",
+          "en": "Monitoring due dates and account balances"
+        },
+        {
+          "de": "Vorbereitung von Zahlungsaufträgen für den Freigabeprozess",
+          "en": "Preparing payment instructions for approval"
+        }
+      ]
+    },
+    {
+      "id": "receivables",
+      "de": "Debitorenbuchhaltung",
+      "en": "Accounts receivable",
+      "sector": "business",
+      "aliases": [
+        "Debitoren",
+        "Forderungen"
+      ],
+      "tasks": [
+        {
+          "de": "Zuordnung eingehender Zahlungen zu offenen Rechnungen",
+          "en": "Matching incoming payments to outstanding invoices"
+        },
+        {
+          "de": "Klärung von Zahlungsdifferenzen mit Vertrieb und Kundschaft",
+          "en": "Resolving payment discrepancies with sales teams and customers"
+        },
+        {
+          "de": "Durchführung regelmäßiger Mahnläufe",
+          "en": "Running scheduled payment reminders"
+        },
+        {
+          "de": "Erstellung von Übersichten zur Altersstruktur offener Forderungen",
+          "en": "Preparing aged receivables reports"
+        }
+      ]
+    },
+    {
+      "id": "payables",
+      "de": "Kreditorenbuchhaltung",
+      "en": "Accounts payable",
+      "sector": "business",
+      "aliases": [
+        "Kreditoren",
+        "Eingangsrechnungen"
+      ],
+      "tasks": [
+        {
+          "de": "Abgleich eingehender Rechnungen mit Bestellungen und Wareneingängen",
+          "en": "Matching invoices to purchase orders and goods receipts"
+        },
+        {
+          "de": "Koordination der sachlichen Rechnungsfreigabe",
+          "en": "Coordinating approval of invoice details"
+        },
+        {
+          "de": "Vorbereitung von Zahlungsläufen unter Beachtung der Zahlungsziele",
+          "en": "Preparing payment runs in line with payment terms"
+        },
+        {
+          "de": "Abstimmung von Lieferantenkonten und Gutschriften",
+          "en": "Reconciling supplier accounts and credit notes"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "de": "Interne Revision",
+      "en": "Internal audit",
+      "sector": "business",
+      "aliases": [
+        "Audit",
+        "Prüfung"
+      ],
+      "tasks": [
+        {
+          "de": "Vorbereitung risikoorientierter Prüfungsprogramme",
+          "en": "Preparing risk-based audit programmes"
+        },
+        {
+          "de": "Durchführung von Prozessinterviews und stichprobenartigen Belegprüfungen",
+          "en": "Interviewing process owners and checking samples of supporting documents"
+        },
+        {
+          "de": "Abstimmung von Prüfungsfeststellungen mit den betroffenen Bereichen",
+          "en": "Discussing audit findings with the departments concerned"
+        },
+        {
+          "de": "Überwachung der Umsetzung vereinbarter Prüfungsmaßnahmen",
+          "en": "Monitoring implementation of agreed audit actions"
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "de": "Steuerabteilung",
+      "en": "Tax operations",
+      "sector": "business",
+      "aliases": [
+        "Tax",
+        "Steuerwesen"
+      ],
+      "tasks": [
+        {
+          "de": "Zusammenstellung von Buchungsdaten für Steuererklärungen",
+          "en": "Compiling accounting data for tax returns"
+        },
+        {
+          "de": "Abstimmung steuerrelevanter Konten mit dem Rechnungswesen",
+          "en": "Reconciling tax accounts with the accounting team"
+        },
+        {
+          "de": "Aufbereitung von Unterlagen für externe Steuerberatungen",
+          "en": "Preparing documentation for external tax advisers"
+        },
+        {
+          "de": "Pflege eines Terminkalenders für steuerliche Meldungen",
+          "en": "Maintaining a calendar of tax filing deadlines"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "de": "Vertragsmanagement",
+      "en": "Contract management",
+      "sector": "business",
+      "aliases": [
+        "Contracts",
+        "Vertragsverwaltung"
+      ],
+      "tasks": [
+        {
+          "de": "Erfassung von Vertragsständen und Änderungswünschen",
+          "en": "Recording contract versions and requested amendments"
+        },
+        {
+          "de": "Koordination der fachlichen und rechtlichen Prüfung von Vertragsentwürfen",
+          "en": "Coordinating business and legal review of draft contracts"
+        },
+        {
+          "de": "Überwachung von Laufzeiten und Kündigungsfristen",
+          "en": "Monitoring contract periods and notice dates"
+        },
+        {
+          "de": "Verwaltung unterzeichneter Verträge und zugehöriger Anlagen",
+          "en": "Maintaining signed contracts and supporting schedules"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "de": "Datenschutzkoordination",
+      "en": "Data protection coordination",
+      "sector": "business",
+      "aliases": [
+        "Datenschutz",
+        "Privacy"
+      ],
+      "tasks": [
+        {
+          "de": "Pflege der Übersicht über Verarbeitungstätigkeiten",
+          "en": "Maintaining the record of processing activities"
+        },
+        {
+          "de": "Koordination eingehender Datenschutzanfragen mit den zuständigen Stellen",
+          "en": "Coordinating data protection requests with the responsible teams"
+        },
+        {
+          "de": "Zusammenstellung von Unterlagen für Datenschutzprüfungen",
+          "en": "Compiling documentation for data protection reviews"
+        },
+        {
+          "de": "Organisation von Informationsveranstaltungen für Beschäftigte",
+          "en": "Organising information sessions for employees"
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "de": "Compliance-Koordination",
+      "en": "Compliance coordination",
+      "sector": "business",
+      "aliases": [
+        "Regelkonformität",
+        "Compliance Management"
+      ],
+      "tasks": [
+        {
+          "de": "Pflege interner Richtlinien und Übersicht der Freigabestände",
+          "en": "Maintaining internal policies and tracking approval status"
+        },
+        {
+          "de": "Organisation und Dokumentation verpflichtender Schulungen",
+          "en": "Organising and recording mandatory training"
+        },
+        {
+          "de": "Koordination von Rückfragen zur Anwendung interner Vorgaben",
+          "en": "Coordinating responses to questions about internal policies"
+        },
+        {
+          "de": "Aufbereitung von Berichten zum Stand vereinbarter Kontrollen",
+          "en": "Preparing progress reports on agreed controls"
+        }
+      ]
+    },
+    {
+      "id": "sourcing",
+      "de": "Strategischer Einkauf",
+      "en": "Strategic sourcing",
+      "sector": "business",
+      "aliases": [
+        "Category Management",
+        "Vergabe"
+      ],
+      "tasks": [
+        {
+          "de": "Analyse von Beschaffungsvolumen und Liefermärkten",
+          "en": "Analysing purchasing volumes and supply markets"
+        },
+        {
+          "de": "Entwicklung von Beschaffungsstrategien für ausgewählte Warengruppen",
+          "en": "Developing sourcing strategies for selected categories"
+        },
+        {
+          "de": "Vorbereitung und Durchführung von Lieferantenverhandlungen",
+          "en": "Preparing and conducting supplier negotiations"
+        },
+        {
+          "de": "Bewertung der Lieferantenleistung anhand vereinbarter Kriterien",
+          "en": "Assessing supplier performance against agreed criteria"
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "de": "Vertriebsinnendienst",
+      "en": "Sales support",
+      "sector": "customer",
+      "aliases": [
+        "Inside Sales",
+        "Vertriebsassistenz"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung von Angeboten anhand abgestimmter Konditionen",
+          "en": "Preparing quotations based on agreed terms"
+        },
+        {
+          "de": "Erfassung und Nachverfolgung von Kundenaufträgen",
+          "en": "Entering and tracking customer orders"
+        },
+        {
+          "de": "Abstimmung von Lieferterminen mit Logistik und Außendienst",
+          "en": "Coordinating delivery dates with logistics and field sales"
+        },
+        {
+          "de": "Pflege von Kontaktdaten und Verkaufschancen im Vertriebssystem",
+          "en": "Maintaining contact details and sales opportunities in the CRM system"
+        }
+      ]
+    },
+    {
+      "id": "keyaccount",
+      "de": "Großkundenbetreuung",
+      "en": "Key account management",
+      "sector": "customer",
+      "aliases": [
+        "Key Account",
+        "Vertrieb B2B"
+      ],
+      "tasks": [
+        {
+          "de": "Entwicklung von Betreuungsplänen für ausgewählte Geschäftskunden",
+          "en": "Developing account plans for selected business customers"
+        },
+        {
+          "de": "Durchführung regelmäßiger Gespräche zu Bedarf und Leistungsumfang",
+          "en": "Holding regular reviews of customer needs and service scope"
+        },
+        {
+          "de": "Koordination kundenspezifischer Angebote mit den Fachabteilungen",
+          "en": "Coordinating tailored proposals with specialist departments"
+        },
+        {
+          "de": "Nachverfolgung vereinbarter Umsatz- und Entwicklungsziele",
+          "en": "Tracking agreed sales and account development targets"
+        }
+      ]
+    },
+    {
+      "id": "complaints",
+      "de": "Beschwerdemanagement",
+      "en": "Complaints management",
+      "sector": "customer",
+      "aliases": [
+        "Reklamation",
+        "Kundenbeschwerden"
+      ],
+      "tasks": [
+        {
+          "de": "Erfassung und Prüfung von Beschwerden anhand der Vorgangshistorie",
+          "en": "Logging complaints and reviewing case histories"
+        },
+        {
+          "de": "Einholung von Stellungnahmen der beteiligten Bereiche",
+          "en": "Obtaining feedback from the departments involved"
+        },
+        {
+          "de": "Ausarbeitung und Kommunikation von Lösungsvorschlägen",
+          "en": "Preparing and communicating proposed resolutions"
+        },
+        {
+          "de": "Analyse wiederkehrender Beschwerdegründe zur Prozessverbesserung",
+          "en": "Analysing recurring causes of complaints to improve processes"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "de": "Kundenbetreuung nach Vertragsabschluss",
+      "en": "Customer success",
+      "sector": "customer",
+      "aliases": [
+        "Customer Success Manager",
+        "Onboarding"
+      ],
+      "tasks": [
+        {
+          "de": "Begleitung neuer Kunden bei der Einführung des Produkts",
+          "en": "Guiding new customers through product implementation"
+        },
+        {
+          "de": "Vereinbarung und Überprüfung gemeinsamer Nutzungsziele",
+          "en": "Agreeing and reviewing product adoption goals"
+        },
+        {
+          "de": "Durchführung von Produktschulungen und regelmäßigen Beratungsterminen",
+          "en": "Delivering product training and regular advisory sessions"
+        },
+        {
+          "de": "Weitergabe von Kundenrückmeldungen an die Produktentwicklung",
+          "en": "Passing customer feedback to the product development team"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "de": "Kampagnenmanagement",
+      "en": "Campaign management",
+      "sector": "customer",
+      "aliases": [
+        "Marketing",
+        "Kampagnen"
+      ],
+      "tasks": [
+        {
+          "de": "Planung von Kampagnen nach Zielgruppen und Kommunikationskanälen",
+          "en": "Planning campaigns by audience and channel"
+        },
+        {
+          "de": "Koordination von Inhalten mit Agenturen und internen Teams",
+          "en": "Coordinating content with agencies and internal teams"
+        },
+        {
+          "de": "Überwachung von Kampagnenbudgets und Veröffentlichungsterminen",
+          "en": "Tracking campaign budgets and publication dates"
+        },
+        {
+          "de": "Auswertung von Reichweite, Resonanz und Anfragen",
+          "en": "Analysing reach, engagement and enquiries"
+        }
+      ]
+    },
+    {
+      "id": "communications",
+      "de": "Unternehmenskommunikation",
+      "en": "Corporate communications",
+      "sector": "customer",
+      "aliases": [
+        "PR",
+        "Redaktion",
+        "Öffentlichkeitsarbeit"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung von Beiträgen für interne und externe Medien",
+          "en": "Writing articles for internal and external channels"
+        },
+        {
+          "de": "Abstimmung von Kernaussagen mit Fachbereichen und Geschäftsleitung",
+          "en": "Agreeing key messages with departments and senior management"
+        },
+        {
+          "de": "Beantwortung von Medienanfragen nach interner Abstimmung",
+          "en": "Responding to media enquiries following internal consultation"
+        },
+        {
+          "de": "Pflege des Redaktionsplans und Auswertung der Medienresonanz",
+          "en": "Maintaining the editorial calendar and analysing media coverage"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "de": "Veranstaltungsorganisation",
+      "en": "Event coordination",
+      "sector": "customer",
+      "aliases": [
+        "Eventmanagement",
+        "Messen"
+      ],
+      "tasks": [
+        {
+          "de": "Konzeption von Fachveranstaltungen und Messeauftritten",
+          "en": "Planning industry events and trade fair participation"
+        },
+        {
+          "de": "Abstimmung von Veranstaltungsflächen, Technik und Dienstleistern",
+          "en": "Coordinating venues, technical requirements and suppliers"
+        },
+        {
+          "de": "Organisation von Anmeldungen und Teilnehmendeninformationen",
+          "en": "Managing registration and attendee communications"
+        },
+        {
+          "de": "Nachbereitung von Veranstaltungen einschließlich Kostenübersicht",
+          "en": "Following up on events and compiling cost summaries"
+        }
+      ]
+    },
+    {
+      "id": "energyconsult",
+      "de": "Energieberatung",
+      "en": "Energy consulting",
+      "sector": "energy",
+      "aliases": [
+        "Energieeffizienz",
+        "Energy Advisor"
+      ],
+      "tasks": [
+        {
+          "de": "Aufnahme von Verbrauchsdaten und technischen Rahmenbedingungen",
+          "en": "Gathering consumption data and technical site information"
+        },
+        {
+          "de": "Ermittlung von Einsparmöglichkeiten anhand typischer Lastverläufe",
+          "en": "Identifying savings opportunities from typical load profiles"
+        },
+        {
+          "de": "Gegenüberstellung von Investitionskosten und erwarteten Einsparungen",
+          "en": "Comparing investment costs with expected savings"
+        },
+        {
+          "de": "Erläuterung der vorgeschlagenen Maßnahmen in Beratungsgesprächen",
+          "en": "Explaining proposed measures in client consultations"
+        }
+      ]
+    },
+    {
+      "id": "gridplanning",
+      "de": "Stromnetzplanung",
+      "en": "Electricity network planning",
+      "sector": "energy",
+      "aliases": [
+        "Netzplanung",
+        "Verteilnetz",
+        "Grid"
+      ],
+      "tasks": [
+        {
+          "de": "Auswertung von Last- und Einspeiseprognosen für Netzgebiete",
+          "en": "Analysing load and generation forecasts for network areas"
+        },
+        {
+          "de": "Planung von Netzverstärkungen und neuen Anschlussmöglichkeiten",
+          "en": "Planning network reinforcement and new connections"
+        },
+        {
+          "de": "Vergleich technischer Ausbauvarianten und zugehöriger Kosten",
+          "en": "Comparing technical expansion options and associated costs"
+        },
+        {
+          "de": "Abstimmung von Planungsunterlagen mit Bau und Netzbetrieb",
+          "en": "Coordinating planning documents with construction and network operations"
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "de": "Netzanschlussmanagement",
+      "en": "Grid connection management",
+      "sector": "energy",
+      "aliases": [
+        "Hausanschluss",
+        "Netzanschluss"
+      ],
+      "tasks": [
+        {
+          "de": "Prüfung eingehender Anschlussanträge auf Vollständigkeit",
+          "en": "Checking applications for grid connections for completeness"
+        },
+        {
+          "de": "Koordination technischer Rückfragen mit der Netzplanung",
+          "en": "Coordinating technical queries with network planners"
+        },
+        {
+          "de": "Erstellung von Anschlussangeboten und Terminübersichten",
+          "en": "Preparing connection offers and schedules"
+        },
+        {
+          "de": "Verfolgung der Aufträge bis zur Übergabe an den Betrieb",
+          "en": "Tracking orders through to handover to operations"
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "de": "Netzleitstelle",
+      "en": "Network control centre",
+      "sector": "energy",
+      "aliases": [
+        "Leitwarte",
+        "Netzführung"
+      ],
+      "tasks": [
+        {
+          "de": "Überwachung der aktuellen Netzsituation anhand von Betriebsanzeigen",
+          "en": "Monitoring current network conditions using operational displays"
+        },
+        {
+          "de": "Koordination geplanter Arbeiten mit den zuständigen Betriebsteams",
+          "en": "Coordinating planned work with operations teams"
+        },
+        {
+          "de": "Weiterleitung von Störungsmeldungen an den Bereitschaftsdienst",
+          "en": "Passing fault reports to the on-call team"
+        },
+        {
+          "de": "Führung des Betriebsjournals und Vorbereitung der Schichtübergabe",
+          "en": "Maintaining the operations log and preparing shift handovers"
+        }
+      ]
+    },
+    {
+      "id": "meters",
+      "de": "Messstellenbetrieb",
+      "en": "Metering operations",
+      "sector": "energy",
+      "aliases": [
+        "Smart Meter",
+        "Zählerwesen"
+      ],
+      "tasks": [
+        {
+          "de": "Planung von Einbau- und Wechselterminen für Messeinrichtungen",
+          "en": "Scheduling meter installations and replacements"
+        },
+        {
+          "de": "Abgleich von Gerätekennungen und Einbauorten",
+          "en": "Reconciling device identifiers and installation locations"
+        },
+        {
+          "de": "Koordination von Aufträgen mit technischen Dienstleistern",
+          "en": "Coordinating work orders with technical service providers"
+        },
+        {
+          "de": "Prüfung der Rückmeldungen zu abgeschlossenen Gerätewechseln",
+          "en": "Reviewing completion reports for meter replacements"
+        }
+      ]
+    },
+    {
+      "id": "meterdata",
+      "de": "Messdatenmanagement",
+      "en": "Meter data management",
+      "sector": "energy",
+      "aliases": [
+        "Energiedaten",
+        "EDM",
+        "Lastgang"
+      ],
+      "tasks": [
+        {
+          "de": "Kontrolle eingehender Messreihen auf Vollständigkeit und Plausibilität",
+          "en": "Checking incoming meter readings for completeness and consistency"
+        },
+        {
+          "de": "Klärung auffälliger Verbrauchswerte mit dem Messstellenbetrieb",
+          "en": "Investigating unusual consumption readings with metering operations"
+        },
+        {
+          "de": "Bereitstellung geprüfter Werte für die Energieabrechnung",
+          "en": "Providing validated readings for energy billing"
+        },
+        {
+          "de": "Dokumentation von Korrekturen und erneuten Datenübermittlungen",
+          "en": "Recording adjustments and data resubmissions"
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "de": "Energieabrechnung",
+      "en": "Energy billing",
+      "sector": "energy",
+      "aliases": [
+        "Stromrechnung",
+        "Gasabrechnung",
+        "Tarifabrechnung"
+      ],
+      "tasks": [
+        {
+          "de": "Prüfung von Verbrauchszeiträumen und abrechnungsrelevanten Tarifdaten",
+          "en": "Checking consumption periods and tariff data for billing"
+        },
+        {
+          "de": "Bearbeitung von Jahres- und Schlussabrechnungen",
+          "en": "Processing annual and final bills"
+        },
+        {
+          "de": "Klärung von Rechnungsabweichungen mit Kundenservice und Messwesen",
+          "en": "Resolving billing discrepancies with customer service and metering teams"
+        },
+        {
+          "de": "Erstellung korrigierter Abrechnungen und Zahlungspläne",
+          "en": "Preparing revised bills and payment schedules"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "de": "Marktkommunikation Energie",
+      "en": "Energy market communications",
+      "sector": "energy",
+      "aliases": [
+        "Lieferantenwechsel",
+        "MaKo"
+      ],
+      "tasks": [
+        {
+          "de": "Bearbeitung von An- und Abmeldungen im Lieferantenwechsel",
+          "en": "Processing supply start and end notifications during supplier changes"
+        },
+        {
+          "de": "Kontrolle der elektronischen Rückmeldungen von Marktpartnern",
+          "en": "Checking electronic responses from market participants"
+        },
+        {
+          "de": "Klärung abgelehnter Vorgänge und widersprüchlicher Stammdaten",
+          "en": "Resolving rejected transactions and inconsistent master data"
+        },
+        {
+          "de": "Überwachung offener Nachrichten und Bearbeitungsfristen",
+          "en": "Monitoring outstanding messages and processing deadlines"
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "de": "Energieportfoliomanagement",
+      "en": "Energy portfolio management",
+      "sector": "energy",
+      "aliases": [
+        "Energiebeschaffung",
+        "Stromhandel"
+      ],
+      "tasks": [
+        {
+          "de": "Zusammenführung von Absatzprognosen und Beschaffungspositionen",
+          "en": "Consolidating sales forecasts and procurement positions"
+        },
+        {
+          "de": "Analyse von Mengenabweichungen im Energieportfolio",
+          "en": "Analysing volume variances in the energy portfolio"
+        },
+        {
+          "de": "Aufbereitung von Marktdaten für Beschaffungsentscheidungen",
+          "en": "Preparing market data for procurement decisions"
+        },
+        {
+          "de": "Berichterstattung zu offenen Positionen und vereinbarten Risikogrenzen",
+          "en": "Reporting on open positions and agreed risk limits"
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "de": "Photovoltaikplanung",
+      "en": "Solar PV planning",
+      "sector": "energy",
+      "aliases": [
+        "PV",
+        "Photovoltaik",
+        "Solaranlagen"
+      ],
+      "tasks": [
+        {
+          "de": "Erfassung verfügbarer Dach- und Freiflächen für Photovoltaikprojekte",
+          "en": "Surveying available roof and ground areas for solar PV projects"
+        },
+        {
+          "de": "Erstellung von Belegungsplänen und Ertragsabschätzungen",
+          "en": "Preparing panel layouts and energy yield estimates"
+        },
+        {
+          "de": "Abstimmung der Anschlussbedingungen mit dem Netzbetreiber",
+          "en": "Agreeing connection requirements with the grid operator"
+        },
+        {
+          "de": "Zusammenstellung der Planungsunterlagen für Montage und Inbetriebnahme",
+          "en": "Compiling planning documents for installation and commissioning"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "de": "Windparkentwicklung",
+      "en": "Wind farm development",
+      "sector": "energy",
+      "aliases": [
+        "Windenergie",
+        "Windkraft"
+      ],
+      "tasks": [
+        {
+          "de": "Vorprüfung potenzieller Projektflächen anhand verfügbarer Standortdaten",
+          "en": "Screening potential project areas using available site data"
+        },
+        {
+          "de": "Koordination externer Gutachten und Planungsleistungen",
+          "en": "Coordinating external assessments and planning services"
+        },
+        {
+          "de": "Abstimmung von Projektständen mit Gemeinden und Flächeneigentümern",
+          "en": "Discussing project progress with municipalities and landowners"
+        },
+        {
+          "de": "Pflege der Unterlagen für Genehmigungsverfahren",
+          "en": "Maintaining documents for permit applications"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "de": "Ladeinfrastruktur",
+      "en": "Electric vehicle charging infrastructure",
+      "sector": "energy",
+      "aliases": [
+        "E-Mobilität",
+        "Ladesäule",
+        "EV"
+      ],
+      "tasks": [
+        {
+          "de": "Bewertung möglicher Standorte für öffentliche Ladepunkte",
+          "en": "Assessing potential sites for public charging points"
+        },
+        {
+          "de": "Koordination von Netzanschluss, Tiefbau und Installation",
+          "en": "Coordinating grid connections, civil works and installation"
+        },
+        {
+          "de": "Organisation der technischen Abnahme neuer Ladepunkte",
+          "en": "Organising technical acceptance of new charging points"
+        },
+        {
+          "de": "Auswertung von Verfügbarkeit und Nutzung der Ladestationen",
+          "en": "Analysing charging station availability and usage"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "de": "Wärmeversorgung",
+      "en": "District heating operations",
+      "sector": "energy",
+      "aliases": [
+        "Fernwärme",
+        "Wärmenetz"
+      ],
+      "tasks": [
+        {
+          "de": "Auswertung von Betriebsdaten der Wärmeerzeugung und Verteilung",
+          "en": "Analysing heat generation and distribution data"
+        },
+        {
+          "de": "Abstimmung geplanter Wartungsarbeiten mit dem Netzbetrieb",
+          "en": "Coordinating planned maintenance with network operations"
+        },
+        {
+          "de": "Erfassung von Versorgungsunterbrechungen und Kundenrückmeldungen",
+          "en": "Recording service interruptions and customer feedback"
+        },
+        {
+          "de": "Pflege der technischen Dokumentation für Wärmeübergabestationen",
+          "en": "Maintaining technical records for heating substations"
+        }
+      ]
+    },
+    {
+      "id": "sustainability",
+      "de": "Nachhaltigkeitsmanagement",
+      "en": "Sustainability management",
+      "sector": "energy",
+      "aliases": [
+        "ESG",
+        "Nachhaltigkeit",
+        "Klimaschutz"
+      ],
+      "tasks": [
+        {
+          "de": "Erhebung von Kennzahlen zu Energie, Emissionen und Ressourceneinsatz",
+          "en": "Collecting metrics on energy, emissions and resource use"
+        },
+        {
+          "de": "Abstimmung von Datengrundlagen mit Standorten und Fachbereichen",
+          "en": "Reconciling source data with sites and departments"
+        },
+        {
+          "de": "Mitwirkung an der Erstellung von Nachhaltigkeitsberichten",
+          "en": "Contributing to sustainability reports"
+        },
+        {
+          "de": "Verfolgung des Fortschritts bei vereinbarten Umweltmaßnahmen",
+          "en": "Tracking progress on agreed environmental actions"
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "de": "Instandhaltungsplanung",
+      "en": "Maintenance planning",
+      "sector": "technical",
+      "aliases": [
+        "Wartung",
+        "Instandhaltung"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung von Wartungsplänen für technische Anlagen",
+          "en": "Preparing maintenance plans for technical equipment"
+        },
+        {
+          "de": "Disposition von Ersatzteilen, Werkzeugen und Servicepersonal",
+          "en": "Scheduling service personnel and arranging spare parts and tools"
+        },
+        {
+          "de": "Abstimmung von Stillstandszeiten mit der Produktion",
+          "en": "Agreeing shutdown periods with production teams"
+        },
+        {
+          "de": "Auswertung von Ausfallzeiten und Rückmeldungen aus der Werkstatt",
+          "en": "Analysing downtime and workshop feedback"
+        }
+      ]
+    },
+    {
+      "id": "fieldservice",
+      "de": "Technischer Außendienst",
+      "en": "Field service",
+      "sector": "technical",
+      "aliases": [
+        "Servicetechnik",
+        "Kundendienst"
+      ],
+      "tasks": [
+        {
+          "de": "Vorbereitung von Serviceeinsätzen anhand technischer Aufträge",
+          "en": "Preparing service visits based on technical work orders"
+        },
+        {
+          "de": "Durchführung vereinbarter Inspektions- und Wartungsarbeiten vor Ort",
+          "en": "Carrying out scheduled inspections and maintenance on site"
+        },
+        {
+          "de": "Erläuterung durchgeführter Arbeiten bei der Übergabe",
+          "en": "Explaining completed work during handover"
+        },
+        {
+          "de": "Erfassung von Materialverbrauch und Folgeaufträgen im Servicebericht",
+          "en": "Recording materials used and follow-up work in service reports"
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "de": "Elektrotechnik",
+      "en": "Electrical engineering",
+      "sector": "technical",
+      "aliases": [
+        "Elektroplanung",
+        "Elektrokonstruktion"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung und Aktualisierung von Stromlaufplänen",
+          "en": "Producing and updating circuit diagrams"
+        },
+        {
+          "de": "Auswahl elektrischer Komponenten nach technischen Vorgaben",
+          "en": "Selecting electrical components to meet technical specifications"
+        },
+        {
+          "de": "Abstimmung von Schnittstellen mit Konstruktion und Fertigung",
+          "en": "Coordinating interfaces with design and manufacturing teams"
+        },
+        {
+          "de": "Zusammenstellung der technischen Unterlagen für Anlagenprüfungen",
+          "en": "Compiling technical documentation for equipment inspections"
+        }
+      ]
+    },
+    {
+      "id": "mechanical",
+      "de": "Maschinenbau und Konstruktion",
+      "en": "Mechanical design",
+      "sector": "technical",
+      "aliases": [
+        "CAD",
+        "Konstruktion",
+        "Maschinenbau"
+      ],
+      "tasks": [
+        {
+          "de": "Erstellung dreidimensionaler Modelle von Bauteilen und Baugruppen",
+          "en": "Creating three-dimensional models of parts and assemblies"
+        },
+        {
+          "de": "Ableitung von Fertigungszeichnungen und Stücklisten",
+          "en": "Producing manufacturing drawings and parts lists"
+        },
+        {
+          "de": "Abstimmung von Toleranzen und Fertigungsmöglichkeiten mit der Werkstatt",
+          "en": "Agreeing tolerances and manufacturing options with the workshop"
+        },
+        {
+          "de": "Einarbeitung freigegebener Konstruktionsänderungen in die Dokumentation",
+          "en": "Incorporating approved design changes into documentation"
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "de": "Bauleitung",
+      "en": "Construction site management",
+      "sector": "technical",
+      "aliases": [
+        "Bauüberwachung",
+        "Baustelle"
+      ],
+      "tasks": [
+        {
+          "de": "Koordination der Gewerke und Baustellentermine",
+          "en": "Coordinating trades and site schedules"
+        },
+        {
+          "de": "Überwachung des Baufortschritts anhand der Ausführungsplanung",
+          "en": "Monitoring construction progress against detailed plans"
+        },
+        {
+          "de": "Führung des Bautagebuchs und Dokumentation von Abweichungen",
+          "en": "Maintaining the site diary and recording deviations"
+        },
+        {
+          "de": "Organisation von Abnahmen und Nachverfolgung offener Mängel",
+          "en": "Organising acceptance inspections and tracking outstanding defects"
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "de": "Gebäudemanagement",
+      "en": "Facilities management",
+      "sector": "technical",
+      "aliases": [
+        "Facility Management",
+        "Haustechnik"
+      ],
+      "tasks": [
+        {
+          "de": "Koordination von Wartungs- und Prüfaufträgen für Gebäudeanlagen",
+          "en": "Coordinating maintenance and inspections for building systems"
+        },
+        {
+          "de": "Bearbeitung von Störungsmeldungen aus den betreuten Gebäuden",
+          "en": "Handling fault reports from managed buildings"
+        },
+        {
+          "de": "Abstimmung von Flächenbedarf und Umzugsplanung",
+          "en": "Coordinating space requirements and relocation plans"
+        },
+        {
+          "de": "Kontrolle erbrachter Leistungen externer Gebäudedienste",
+          "en": "Checking work performed by external facilities providers"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "de": "Fertigungssteuerung",
+      "en": "Production planning and control",
+      "sector": "technical",
+      "aliases": [
+        "Fertigungsplanung",
+        "Produktionsplanung"
+      ],
+      "tasks": [
+        {
+          "de": "Einplanung von Fertigungsaufträgen nach Kapazität und Liefertermin",
+          "en": "Scheduling production orders based on capacity and delivery dates"
+        },
+        {
+          "de": "Abgleich des Materialbedarfs mit Lager und Einkauf",
+          "en": "Checking material requirements with warehousing and purchasing"
+        },
+        {
+          "de": "Anpassung der Produktionsreihenfolge bei Engpässen",
+          "en": "Adjusting the production sequence when bottlenecks occur"
+        },
+        {
+          "de": "Auswertung von Durchlaufzeiten und Auftragsrückständen",
+          "en": "Analysing lead times and order backlogs"
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "de": "Industriemontage",
+      "en": "Industrial assembly",
+      "sector": "technical",
+      "aliases": [
+        "Montage",
+        "Fachkraft Produktion"
+      ],
+      "tasks": [
+        {
+          "de": "Bereitstellung von Komponenten anhand von Stücklisten",
+          "en": "Preparing components from parts lists"
+        },
+        {
+          "de": "Montage von Baugruppen nach Zeichnung und Arbeitsanweisung",
+          "en": "Assembling units from drawings and work instructions"
+        },
+        {
+          "de": "Durchführung von Sicht- und Funktionskontrollen",
+          "en": "Carrying out visual and functional checks"
+        },
+        {
+          "de": "Erfassung fertiggestellter Baugruppen und festgestellter Abweichungen",
+          "en": "Recording completed assemblies and identified discrepancies"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "de": "Lagerlogistik",
+      "en": "Warehouse logistics",
+      "sector": "technical",
+      "aliases": [
+        "Lager",
+        "Logistics",
+        "Kommissionierung"
+      ],
+      "tasks": [
+        {
+          "de": "Annahme und Kontrolle eingehender Waren anhand der Lieferpapiere",
+          "en": "Receiving goods and checking them against delivery documents"
+        },
+        {
+          "de": "Einlagerung und Buchung von Bestandsbewegungen im Warenwirtschaftssystem",
+          "en": "Storing goods and recording stock movements in the inventory system"
+        },
+        {
+          "de": "Zusammenstellung und Verpackung ausgehender Bestellungen",
+          "en": "Picking and packing outgoing orders"
+        },
+        {
+          "de": "Durchführung von Bestandskontrollen und Unterstützung der Inventur",
+          "en": "Checking stock levels and assisting with inventory counts"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "de": "Transportdisposition",
+      "en": "Transport scheduling",
+      "sector": "technical",
+      "aliases": [
+        "Spedition",
+        "Disposition",
+        "Logistik"
+      ],
+      "tasks": [
+        {
+          "de": "Planung von Touren anhand von Lieferfenstern und Fahrzeugkapazitäten",
+          "en": "Planning routes around delivery windows and vehicle capacity"
+        },
+        {
+          "de": "Beauftragung von Transportunternehmen und Übermittlung der Versanddaten",
+          "en": "Booking carriers and transmitting shipment details"
+        },
+        {
+          "de": "Überwachung des Sendungsstatus und Klärung von Lieferverzögerungen",
+          "en": "Monitoring shipment status and resolving delivery delays"
+        },
+        {
+          "de": "Prüfung von Frachtbelegen und Transportkosten",
+          "en": "Checking freight documents and transport charges"
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "de": "Fuhrparkmanagement",
+      "en": "Fleet management",
+      "sector": "technical",
+      "aliases": [
+        "Fuhrpark",
+        "Mobilität"
+      ],
+      "tasks": [
+        {
+          "de": "Koordination von Fahrzeugbestellungen und Rückgaben",
+          "en": "Coordinating vehicle orders and returns"
+        },
+        {
+          "de": "Verwaltung von Fahrzeugakten und Wartungsterminen",
+          "en": "Maintaining vehicle records and service schedules"
+        },
+        {
+          "de": "Organisation von Ersatzfahrzeugen und Reparaturaufträgen",
+          "en": "Arranging replacement vehicles and repair work"
+        },
+        {
+          "de": "Auswertung von Laufleistungen und Betriebskosten",
+          "en": "Analysing mileage and operating costs"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "de": "Arbeitssicherheitskoordination",
+      "en": "Occupational safety coordination",
+      "sector": "technical",
+      "aliases": [
+        "Arbeitsschutz",
+        "HSE"
+      ],
+      "tasks": [
+        {
+          "de": "Organisation von Betriebsbegehungen mit den zuständigen Fachkräften",
+          "en": "Organising workplace inspections with competent specialists"
+        },
+        {
+          "de": "Zusammenstellung von Unterlagen für Gefährdungsbeurteilungen",
+          "en": "Compiling documentation for workplace risk assessments"
+        },
+        {
+          "de": "Koordination und Dokumentation von Sicherheitsunterweisungen",
+          "en": "Coordinating and recording safety briefings"
+        },
+        {
+          "de": "Nachverfolgung der bei Begehungen vereinbarten Maßnahmen",
+          "en": "Following up on actions agreed during inspections"
+        }
+      ]
+    },
+    {
+      "id": "gis",
+      "de": "Geodatenmanagement",
+      "en": "Geospatial data management",
+      "sector": "technical",
+      "aliases": [
+        "GIS",
+        "Geoinformation",
+        "Vermessung"
+      ],
+      "tasks": [
+        {
+          "de": "Übernahme von Vermessungsdaten in das Geoinformationssystem",
+          "en": "Importing survey data into the geographic information system"
+        },
+        {
+          "de": "Prüfung von Lageinformationen und Objektattributen",
+          "en": "Checking spatial information and feature attributes"
+        },
+        {
+          "de": "Erstellung thematischer Karten für Planung und Betrieb",
+          "en": "Producing thematic maps for planning and operations"
+        },
+        {
+          "de": "Pflege von Datenständen und Dokumentation vorgenommener Änderungen",
+          "en": "Maintaining data versions and recording changes"
+        }
+      ]
+    },
+    {
+      "id": "technicalwriting",
+      "de": "Technische Redaktion",
+      "en": "Technical writing",
+      "sector": "technical",
+      "aliases": [
+        "Dokumentation",
+        "Technical Writer"
+      ],
+      "tasks": [
+        {
+          "de": "Recherche technischer Abläufe mit Entwicklung und Service",
+          "en": "Researching technical processes with development and service teams"
+        },
+        {
+          "de": "Erstellung von Bedienungs- und Wartungsanleitungen",
+          "en": "Writing operating and maintenance instructions"
+        },
+        {
+          "de": "Koordination fachlicher Prüfungen und sprachlicher Überarbeitungen",
+          "en": "Coordinating technical reviews and editorial revisions"
+        },
+        {
+          "de": "Pflege von Terminologie und freigegebenen Dokumentversionen",
+          "en": "Maintaining terminology and approved document versions"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "de": "Forschung und Entwicklung",
+      "en": "Research and development",
+      "sector": "technical",
+      "aliases": [
+        "F&E",
+        "R&D",
+        "Versuchsplanung"
+      ],
+      "tasks": [
+        {
+          "de": "Planung von Versuchsreihen zu technischen Fragestellungen",
+          "en": "Planning experimental studies to address engineering questions"
+        },
+        {
+          "de": "Aufbau von Prüfständen und Dokumentation der Messbedingungen",
+          "en": "Setting up test rigs and recording measurement conditions"
+        },
+        {
+          "de": "Vergleich von Messwerten mit vorgegebenen Leistungszielen",
+          "en": "Comparing measurements with specified performance targets"
+        },
+        {
+          "de": "Vorstellung der Ergebnisse in interdisziplinären Projektgruppen",
+          "en": "Presenting findings to multidisciplinary project teams"
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "de": "Einzelhandel",
+      "en": "Retail sales",
+      "sector": "customer",
+      "aliases": [
+        "Einzelhandelskaufmann",
+        "Verkauf",
+        "Shop"
+      ],
+      "tasks": [
+        {
+          "de": "Beratung der Kundschaft zu Sortiment und Produkteigenschaften",
+          "en": "Advising customers on the range and product features"
+        },
+        {
+          "de": "Warenpräsentation und Kontrolle der Preisauszeichnung",
+          "en": "Displaying goods and checking price labels"
+        },
+        {
+          "de": "Abwicklung von Kassiervorgängen und Rückgaben",
+          "en": "Processing sales and returns at the till"
+        },
+        {
+          "de": "Prüfung der Warenverfügbarkeit und Auslösung von Nachbestellungen",
+          "en": "Checking stock availability and placing replenishment orders"
+        }
+      ]
+    },
+    {
+      "id": "reception",
+      "de": "Empfang und Gästebetreuung",
+      "en": "Reception and guest services",
+      "sector": "customer",
+      "aliases": [
+        "Rezeption",
+        "Front Office"
+      ],
+      "tasks": [
+        {
+          "de": "Begrüßung und Anmeldung von Gästen",
+          "en": "Welcoming and registering visitors"
+        },
+        {
+          "de": "Beantwortung telefonischer Anfragen und Gesprächsvermittlung",
+          "en": "Answering telephone enquiries and routing calls"
+        },
+        {
+          "de": "Verwaltung von Raumreservierungen und Besucherausweisen",
+          "en": "Managing room bookings and visitor passes"
+        },
+        {
+          "de": "Abstimmung besonderer Anforderungen mit den gastgebenden Teams",
+          "en": "Coordinating special requirements with host teams"
+        }
+      ]
+    },
+    {
+      "id": "public",
+      "de": "Verwaltung und Bürgerservice",
+      "en": "Public administration and citizen services",
+      "sector": "customer",
+      "aliases": [
+        "Öffentlicher Dienst",
+        "Bürgerbüro"
+      ],
+      "tasks": [
+        {
+          "de": "Entgegennahme von Anträgen und Prüfung der beigefügten Unterlagen",
+          "en": "Receiving applications and checking supporting documents"
+        },
+        {
+          "de": "Auskunft zu Verfahrensabläufen und erforderlichen Nachweisen",
+          "en": "Explaining procedures and required evidence to applicants"
+        },
+        {
+          "de": "Weiterleitung von Vorgängen an die zuständigen Sachgebiete",
+          "en": "Routing cases to the relevant administrative units"
+        },
+        {
+          "de": "Pflege der Vorgangsakten und Überwachung von Bearbeitungsfristen",
+          "en": "Maintaining case files and tracking processing deadlines"
+        }
+      ]
+    },
+    {
+      "id": "medicaladmin",
+      "de": "Praxisorganisation",
+      "en": "Medical practice administration",
+      "sector": "people",
+      "aliases": [
+        "Praxisverwaltung",
+        "Patientenaufnahme"
+      ],
+      "tasks": [
+        {
+          "de": "Koordination von Behandlungsterminen und Sprechstunden",
+          "en": "Coordinating patient appointments and clinic schedules"
+        },
+        {
+          "de": "Erfassung und Aktualisierung administrativer Patientendaten",
+          "en": "Recording and updating administrative patient information"
+        },
+        {
+          "de": "Vorbereitung von Unterlagen für die Leistungsabrechnung",
+          "en": "Preparing documents for billing"
+        },
+        {
+          "de": "Organisation der Korrespondenz mit externen Einrichtungen",
+          "en": "Managing correspondence with external institutions"
+        }
+      ]
+    },
+    {
+      "id": "nursing",
+      "de": "Pflege",
+      "en": "Nursing care",
+      "sector": "people",
+      "aliases": [
+        "Pflegefachkraft",
+        "Krankenpflege"
+      ],
+      "tasks": [
+        {
+          "de": "Erhebung und Dokumentation des individuellen Pflegebedarfs",
+          "en": "Assessing and recording individual nursing care needs"
+        },
+        {
+          "de": "Mitwirkung an der Planung und Durchführung pflegerischer Maßnahmen",
+          "en": "Contributing to the planning and delivery of nursing care"
+        },
+        {
+          "de": "Abstimmung der Versorgung mit dem interdisziplinären Behandlungsteam",
+          "en": "Coordinating care with the multidisciplinary clinical team"
+        },
+        {
+          "de": "Vorbereitung und Durchführung strukturierter Schichtübergaben",
+          "en": "Preparing and conducting structured shift handovers"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "de": "Pädagogische Betreuung",
+      "en": "Educational support",
+      "sector": "people",
+      "aliases": [
+        "Pädagogik",
+        "Erziehung",
+        "Sozialpädagogik"
+      ],
+      "tasks": [
+        {
+          "de": "Planung altersgerechter Lern- und Gruppenangebote",
+          "en": "Planning age-appropriate learning and group activities"
+        },
+        {
+          "de": "Begleitung der Teilnehmenden bei individuellen Lernaufgaben",
+          "en": "Supporting participants with individual learning tasks"
+        },
+        {
+          "de": "Dokumentation von Entwicklungsverläufen und Förderbedarf",
+          "en": "Recording progress and additional support needs"
+        },
+        {
+          "de": "Abstimmung pädagogischer Angebote mit Eltern und Fachkräften",
+          "en": "Coordinating educational activities with parents and professionals"
+        }
+      ]
+    },
+    {
+      "id": "trainingoffice",
+      "de": "Ausbildung im Büromanagement",
+      "en": "Apprenticeship in office administration",
+      "sector": "training",
+      "aliases": [
+        "Kaufleute",
+        "Azubi",
+        "Bürokaufmann"
+      ],
+      "tasks": [
+        {
+          "de": "Bearbeitung der Eingangspost und Zuordnung zu Geschäftsvorgängen unter Anleitung",
+          "en": "Processing incoming mail and assigning it to business cases under supervision"
+        },
+        {
+          "de": "Vorbereitung von Besprechungen und Erstellung von Ergebnisprotokollen",
+          "en": "Preparing meetings and recording outcomes"
+        },
+        {
+          "de": "Unterstützung bei der Prüfung von Bestell- und Rechnungsdaten",
+          "en": "Assisting with checks on purchase orders and invoices"
+        },
+        {
+          "de": "Erstellung einfacher Auswertungen im Rahmen von Ausbildungsaufträgen",
+          "en": "Producing basic reports as part of training assignments"
+        }
+      ]
+    },
+    {
+      "id": "trainingit",
+      "de": "Ausbildung in der Fachinformatik",
+      "en": "IT apprenticeship",
+      "sector": "training",
+      "aliases": [
+        "Fachinformatiker",
+        "Systemintegration",
+        "Azubi"
+      ],
+      "tasks": [
+        {
+          "de": "Einrichtung von Testarbeitsplätzen unter fachlicher Anleitung",
+          "en": "Setting up test workstations under supervision"
+        },
+        {
+          "de": "Mitwirkung an der Umsetzung kleiner Programmänderungen",
+          "en": "Helping to implement minor software changes"
+        },
+        {
+          "de": "Bearbeitung einfacher Supportanfragen mit dem Ausbildungsteam",
+          "en": "Handling routine support requests with the training team"
+        },
+        {
+          "de": "Dokumentation von Lösungswegen im betrieblichen Ausbildungsprojekt",
+          "en": "Documenting approaches used in the workplace training project"
+        }
+      ]
+    },
+    {
+      "id": "trainingtech",
+      "de": "Ausbildung in der Mechatronik",
+      "en": "Mechatronics apprenticeship",
+      "sector": "training",
+      "aliases": [
+        "Mechatroniker",
+        "Ausbildung Werkstatt"
+      ],
+      "tasks": [
+        {
+          "de": "Lesen technischer Zeichnungen und Vorbereitung von Werkstücken",
+          "en": "Reading technical drawings and preparing workpieces"
+        },
+        {
+          "de": "Montage mechanischer und elektrischer Baugruppen unter Anleitung",
+          "en": "Assembling mechanical and electrical units under supervision"
+        },
+        {
+          "de": "Durchführung vorgegebener Messübungen am Ausbildungsplatz",
+          "en": "Carrying out prescribed measurement exercises at the training station"
+        },
+        {
+          "de": "Erfassung der Arbeitsschritte und Prüfergebnisse im Ausbildungsnachweis",
+          "en": "Recording work steps and test results in the training log"
+        }
+      ]
+    },
+    {
+      "id": "intern",
+      "de": "Praktikum im Projektteam",
+      "en": "Project team internship",
+      "sector": "training",
+      "aliases": [
+        "Praktikant",
+        "Praktikum",
+        "Werkstudium"
+      ],
+      "tasks": [
+        {
+          "de": "Recherche von Fachinformationen zu einer abgegrenzten Projektfrage",
+          "en": "Researching specialist information on a defined project question"
+        },
+        {
+          "de": "Unterstützung bei der Vorbereitung von Arbeitsgruppentreffen",
+          "en": "Helping to prepare working group meetings"
+        },
+        {
+          "de": "Aufbereitung von Projektdaten in Tabellen und Diagrammen",
+          "en": "Presenting project data in tables and charts"
+        },
+        {
+          "de": "Vorstellung eigener Arbeitsergebnisse in einer Teambesprechung",
+          "en": "Presenting individual findings at a team meeting"
         }
       ]
     }
-  ]
+  ],
+  "groups": {
+    "core": {
+      "de": "Grundkriterien",
+      "en": "Core criteria"
+    },
+    "expertise": {
+      "de": "Wissen und Urteilsvermögen",
+      "en": "Expertise and judgement"
+    },
+    "delivery": {
+      "de": "Arbeitsorganisation",
+      "en": "Work organisation"
+    },
+    "collaboration": {
+      "de": "Zusammenarbeit",
+      "en": "Working with others"
+    },
+    "resources": {
+      "de": "Wirtschaftlichkeit",
+      "en": "Commercial awareness"
+    },
+    "lead": {
+      "de": "Führung",
+      "en": "Leadership"
+    }
+  },
+  "sectors": {
+    "projects": {
+      "de": "Projekte und Organisation",
+      "en": "Projects and administration"
+    },
+    "digital": {
+      "de": "IT und Daten",
+      "en": "IT and data"
+    },
+    "people": {
+      "de": "Personal, Gesundheit und Bildung",
+      "en": "HR, healthcare and education"
+    },
+    "business": {
+      "de": "Finanzen, Recht und Einkauf",
+      "en": "Finance, legal and purchasing"
+    },
+    "customer": {
+      "de": "Vertrieb und Service",
+      "en": "Sales and service"
+    },
+    "technical": {
+      "de": "Technik, Produktion und Logistik",
+      "en": "Engineering, manufacturing and logistics"
+    },
+    "energy": {
+      "de": "Energie und Netze",
+      "en": "Energy and networks"
+    },
+    "training": {
+      "de": "Ausbildung und Praktikum",
+      "en": "Apprenticeships and internships"
+    }
+  }
 }

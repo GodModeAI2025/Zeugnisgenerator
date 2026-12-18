@@ -13,3 +13,7 @@ private/
 exports/
 test-results/
 playwright-report/
+__pycache__/
+*.pyc
+.venv/
+*.json.gz

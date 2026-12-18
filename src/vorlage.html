@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Zeugnisgenerator · Entwurf</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23613bd6'/%3E%3Cpath d='M9 10h14L9 22h14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <!-- inline style -->
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap top">
+        <div class="identity"><span class="brandmark" data-icon="brand"></span>Zeugnisgenerator</div>
+        <span class="local"><i data-icon="lock"></i>Nur lokal</span>
+        <div class="actions">
+          <button data-do="new" title="Leeren Entwurf beginnen"><i data-icon="plus"></i>Neu</button>
+          <button data-do="files"><i data-icon="folder"></i>Datei</button>
+          <button class="primary" data-do="export"><i data-icon="download"></i>Exportieren</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="workspace" aria-label="Zeugnis bearbeiten">
+        <div class="editor">
+          <nav id="steps" aria-label="Zeugnisabschnitte"></nav>
+          <div id="fields"></div>
+          <div class="stepbar" id="stepbar"></div>
+        </div>
+        <section class="preview" aria-label="Vorschau">
+          <div class="previewbar">
+            <h2>Vorschau</h2>
+            <div class="seg" id="lang" role="group" aria-label="Sprache der Dokumente"></div>
+            <button
+              data-do="expand"
+              class="square"
+              title="Vorschau vergrößern"
+              aria-label="Vorschau vergrößern"
+            >
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+          <div id="papers" tabindex="0" aria-label="Aktueller Wortlaut"></div>
+          <div class="previewbottom">
+            <button data-do="review" id="review"></button><span id="wordcount"></span>
+          </div>
+        </section>
+      </section>
+      <footer class="foot">
+        <span>Entwurf · Texte fachlich prüfen</span>
+        <div class="foot-actions">
+          <button class="link" data-do="about">Datenschutz</button>
+          <button class="link" data-do="credits">Quellen &amp; Lizenzen</button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalHeading"><div id="dialogbody"></div></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Bitte aktiviere JavaScript in deinem Browser. Das Werkzeug arbeitet lokal.</noscript>
+    <!-- inline catalog -->
+    <!-- inline mit -->
+    <!-- inline esco -->
+    <!-- inline model -->
+    <!-- inline files -->
+    <!-- inline app -->
+  </body>
+</html>

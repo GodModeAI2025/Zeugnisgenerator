@@ -5,10 +5,16 @@ import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const raw = html.match(/<script type="application\/json" id="catalog">([\s\S]*?)<\/script>/)[1];
+const rawById = Object.fromEntries(
+  ["catalog", "mit", "esco"].map((id) => [
+    id,
+    html.split('<script type="application/json" id="' + id + '">')[1].split("</script>")[0],
+  ]),
+);
 const document = {
   getElementById(id) {
-    assert.equal(id, "catalog");
-    return { textContent: raw };
+    assert.ok(Object.hasOwn(rawById, id));
+    return { textContent: rawById[id] };
   },
 };
 test("Die HTML-Datei enthält exakt den extern gepflegten Musterkatalog", () => {
@@ -20,7 +26,7 @@ test("Die HTML-Datei enthält exakt den extern gepflegten Musterkatalog", () => 
 const sources = ["model", "files"].map((k) => html.split('<script id="' + k + '">')[1].split("</script>")[0]);
 const api = runInNewContext(
   sources.join("\n") +
-    "\n;({blank,sample,documents,review,parseCSV,seal,unseal,word,fromRole,ROLES,LEVELS,CRITERIA,TYPES,GROUPS,validateDraft})",
+    "\n;({blank,sample,documents,review,parseCSV,seal,unseal,word,fromRole,ROLES,LEVELS,CRITERIA,TYPES,GROUPS,validateDraft,upgradeLegacy,active,applyProfile,asProfile,findProfiles,criterionTerms,usesEsco,wording,esco,mit,catalogue,extraIds})",
   { document, crypto, TextEncoder, TextDecoder, atob, btoa, Blob },
 );
 const { sample, documents, review, parseCSV } = api;
@@ -124,11 +130,11 @@ test("Sprachen und Anschreiben bleiben getrennt", () => {
   assert.equal(docs[3].blocks[0].text, "Employment reference");
   assert.ok(!JSON.stringify(docs[3]).includes("Projektmanagerin"));
   assert.ok(!JSON.stringify(docs[1]).includes("Adresse"));
-  assert.equal(api.ROLES.length, 10);
+  assert.equal(api.ROLES.length, 100);
   for (const role of api.ROLES) {
     const job = api.fromRole(role);
-    assert.equal(job.tasks.split("\n").length, 3);
-    assert.equal(job.tasksEn.split("\n").length, 3);
+    assert.equal(job.tasks.split("\n").length, 4);
+    assert.equal(job.tasksEn.split("\n").length, 4);
   }
 });
 test("CSV unterstützt BOM, CRLF, Anführungszeichen und Zeilenumbrüche", () => {
@@ -178,7 +184,7 @@ test("Word-Paket hat XML-Inhalt, getrennte Sprachseiten und maskiert Sonderzeich
 });
 test("Keine aktiven Netzwerkressourcen und keine Browserdatenbank im Generator", () => {
   assert.doesNotMatch(
-    html,
+    html.replace(/<script type="application\/json"[^>]+>[\s\S]*?<\/script>/g, ""),
     /<script[^>]+src=|\bfetch\s*\(|XMLHttpRequest|navigator.sendBeacon|localStorage|indexedDB|sessionStorage|WebSocket/,
   );
   assert.match(html, /connect-src 'none'/);
@@ -215,13 +221,232 @@ test("Katalogänderungen ersetzen gespeicherte Formulierungen nur nach Bestätig
   const pw = "Test-Entwurf mit Umlauten äöü";
   const encrypted = await api.seal(sample(), pw);
   const updated = JSON.parse(raw);
-  updated.criteria.find(c => c.id === "total").variants[1].de = "mit guten Ergebnissen";
+  updated.criteria.find((c) => c.id === "total").variants[1].de = "mit guten Ergebnissen";
   const revision = runInNewContext(sources.join("\n") + "\n;({unseal,documents})", {
-    document: { getElementById: () => ({textContent: JSON.stringify(updated)}) },
-    crypto, TextEncoder, TextDecoder, atob, btoa, Blob,
+    document: {
+      getElementById: (id) =>
+        id === "catalog" ? { textContent: JSON.stringify(updated) } : document.getElementById(id),
+    },
+    crypto,
+    TextEncoder,
+    TextDecoder,
+    atob,
+    btoa,
+    Blob,
   });
   await assert.rejects(revision.unseal(encrypted, pw), /Wortlaut/);
   const result = await revision.unseal(encrypted, pw, () => true);
   assert.match(JSON.stringify(revision.documents(result)), /mit guten Ergebnissen/);
   assert.match(txt(await api.unseal(encrypted, pw)), /vollen Zufriedenheit/);
+});
+
+test("Daten und Lizenztexte sind auch ohne Netz vollständig vorhanden", () => {
+  for (const id of ["mit", "esco"])
+    assert.deepEqual(
+      JSON.parse(rawById[id]),
+      JSON.parse(readFileSync(new URL("../daten/" + id + ".json", import.meta.url), "utf8")),
+    );
+  const md = readFileSync(new URL("../THIRD_PARTY_NOTICES.md", import.meta.url), "utf8");
+  assert.equal(api.mit.projects.length, 6);
+  for (const p of api.mit.projects) {
+    assert.ok(md.includes(p.ref) && md.includes(p.repo));
+    const normalize = (s) => s.replace(/\s+/g, " ").trim();
+    assert.ok(normalize(md).includes(normalize(p.licenseText)), p.repo);
+  }
+  assert.ok(md.includes(api.esco.meta.credit) && md.includes(api.esco.meta.publication));
+  assert.equal(Object.values(api.mit.topics).flat().length, 59);
+  assert.match(api.criterionTerms("resilience"), /belastbarkeit/);
+  assert.match(api.criterionTerms("learning"), /weiterbildung/);
+});
+test("Alle 300 Paare sind über Stufen, Varianten und Zeitformen tatsächlich erreichbar", () => {
+  const d = sample();
+  d.lang = "both";
+  d.lead = true;
+  d.extra = [...api.extraIds];
+  assert.equal(api.active(d).length, 30);
+  const seen = new Set();
+  for (const kind of ["interim", "end"])
+    for (const pronoun of ["name", "he", "she"])
+      for (const grade of [1, 2, 3, 4, 5])
+        for (const alt of [false, true]) {
+          Object.assign(d, { kind, pronoun, alternatives: alt ? Object.keys(api.CRITERIA) : [] });
+          for (const k of Object.keys(api.CRITERIA)) d.grades[k] = grade;
+          const pages = documents(d);
+          for (const en of [0, 1]) {
+            const content = pages[en].blocks.map((x) => x.text).join(" ");
+            assert.doesNotMatch(content, /~|undefined|null|[\[\]{}]|\.\./u);
+            for (const k of api.active(d)) {
+              const phrase = api.wording(d, k, en);
+              assert.ok(phrase && content.includes(phrase), [k, grade, alt, kind, en, phrase].join(" "));
+              seen.add([k, grade, alt].join("/"));
+            }
+          }
+        }
+  assert.equal(seen.size, 300);
+});
+test("Zusatzbewertungen bleiben optional, Führungsmerkmale an Führungsaufgaben gebunden", () => {
+  const d = sample();
+  assert.equal(api.active(d).length, 5);
+  d.extra = ["delegation", "development", "communication"];
+  assert.ok(review(d).errors.some((x) => x.includes("Kommunikation") && !x.includes("Delegation")));
+  d.grades.communication = 2;
+  d.grades.delegation = 1;
+  assert.equal(review(d).errors.length, 0);
+  assert.doesNotMatch(txt(d), /Entscheidungsspielraum/);
+  d.lead = true;
+  assert.match(txt(d), /Entscheidungsspielraum/);
+  assert.ok(review(d).errors.some((x) => x.includes("Personalentwicklung")));
+  d.qualified = false;
+  assert.doesNotMatch(txt(d), /Entscheidungsspielraum|Informationen rechtzeitig/);
+});
+test("Deutsche, englische und negative Freitextsignale verändern keine Noten", () => {
+  const d = sample();
+  d.grades.total = 4;
+  const original = JSON.stringify(d.grades);
+  for (const cue of api.mit.cues.phrases) {
+    d.notes = "Alex erledigte die Aufgaben " + cue.phrase + ".";
+    if (cue.grade !== 4)
+      assert.match(review(d).warnings.join(), new RegExp("Formulierung für Stufe " + cue.grade));
+  }
+  d.notes = "Alex erfüllte die Aufgaben durchweg zur vollsten Zufriedenheit.";
+  assert.match(review(d).warnings.join(), /Formulierung für Stufe 1/);
+  d.notes = "Alex arbeitete keineswegs stets zur vollsten Zufriedenheit.";
+  assert.match(review(d).warnings.join(), /verneinte/);
+  d.lang = "en";
+  d.notesEn = "Alex performed the assigned duties consistently to an exceptionally high standard.";
+  assert.match(review(d).warnings.join(), /Formulierung für Stufe 1/);
+  d.notesEn = "Alex did not perform the assigned duties consistently to an exceptionally high standard.";
+  assert.doesNotMatch(review(d).warnings.join(), /Formulierung für Stufe/);
+  assert.equal(JSON.stringify(d.grades), original);
+});
+test("Suche findet Berufsbezeichnung, deutsche Umschrift, englisches Synonym, Bereich und Aufgaben", () => {
+  const d = sample();
+  const search = (q, scope = "all", tasks = false) => api.findProfiles(d, q, scope, tasks);
+  assert.equal(search("", "all").length, 3139);
+  assert.equal(search("", "esco").length, 3039);
+  assert.equal(search("", "curated").length, 100);
+  assert.equal(search("Data scientist", "esco")[0].row.de, "Datenwissenschaftler/Datenwissenschaftlerin");
+  assert.equal(search("Datenwissenschaftler", "esco")[0].row.en, "data scientist");
+  assert.equal(search("3D animator", "esco")[0].row.code, "2166.3.1");
+  assert.equal(search("IT-Projektmanager", "esco")[0].row.en, "ICT project manager");
+  assert.equal(search("künstliche erfundene Rolle xxxxxx").length, 0);
+  assert.equal(search("Bueromanagement", "sector-training")[0].row.id, "trainingoffice");
+  assert.equal(search("ERP", "curated")[0].row.id, "erp");
+  assert.equal(search("Lieferantenstammdaten", "curated", true)[0].row.id, "procurement");
+  const role = api.esco.roles.find((x) => x.code === "2166.3.1");
+  assert.ok(search(role.aliasesEn[0], "esco").some((x) => x.row.id === role.id));
+  const task = api.esco.skills[role.essential[0]];
+  assert.ok(search(task.de, "esco", true).some((x) => x.row.id === role.id));
+  d.library.push(api.fromRole(api.ROLES[0]));
+  assert.equal(search("", "saved").length, 1);
+  d.library = [];
+  assert.equal(search("", "saved").length, 0);
+});
+test("Jedes ESCO-Profil hat eine einzeln übernehmbare DE/EN-Tätigkeit und eine stabile Quelle", () => {
+  const d = api.blank();
+  d.lang = "both";
+  const grades = JSON.stringify(d.grades);
+  for (const row of api.esco.roles) {
+    const profile = api.asProfile(row, "esco");
+    const index = profile.tasks.findIndex((t) => t.kind === "skill");
+    assert.ok(index >= 0, row.code);
+    api.applyProfile(d, 0, profile, [index], { title: true, replace: true });
+    const job = d.jobs[0];
+    assert.equal(job.role, row.de);
+    assert.equal(job.roleEn, row.en);
+    assert.equal(job.tasks, profile.tasks[index].de);
+    assert.equal(job.tasksEn, profile.tasks[index].en);
+    assert.deepEqual([...job.esco], ["occupation/" + row.id, profile.tasks[index].ref]);
+  }
+  assert.equal(JSON.stringify(d.grades), grades);
+  assert.equal(d.skills, "");
+});
+test("ESCO-Nachweis bleibt bei Änderungen, eigener Bibliothek, verschlüsseltem Entwurf und Export erhalten", async () => {
+  const d = sample();
+  d.lang = "both";
+  d.cover = true;
+  const j = d.jobs[0],
+    saved = { ...j },
+    m = api.esco.meta;
+  assert.doesNotMatch(txt(d), /ESCO/);
+  const profile = api.asProfile(
+    api.esco.roles.find((x) => x.code === "2166.3.1"),
+    "esco",
+  );
+  const id = profile.tasks.findIndex((x) => x.kind === "skill");
+  api.applyProfile(d, 0, profile, [id]);
+  assert.equal(j.role, saved.role);
+  assert.equal(j.tasks, saved.tasks + "\n" + profile.tasks[id].de);
+  const first = j.tasks;
+  api.applyProfile(d, 0, profile, [id]);
+  assert.equal(j.tasks, first);
+  assert.equal(j.esco.length, 1);
+  j.tasks += " (bearbeitet)";
+  const docs = documents(d);
+  for (const index of [0, 2]) assert.ok(!JSON.stringify(docs[index]).includes(m.publication));
+  for (const index of [1, 3]) assert.ok(JSON.stringify(docs[index]).includes(m.publication));
+  const { from, to, ...item } = j;
+  d.library = [item];
+  d.extra = ["communication"];
+  d.alternatives = ["communication"];
+  d.grades.communication = 2;
+  const pw = "Entwurf Prüfung 2026";
+  const copy = await api.unseal(await api.seal(d, pw), pw);
+  assert.ok(api.usesEsco(copy));
+  assert.equal(JSON.stringify(copy), JSON.stringify(d));
+  assert.equal(
+    Buffer.from(await api.word(copy).arrayBuffer())
+      .toString("utf8")
+      .split(m.publication).length - 1,
+    2,
+  );
+  const empty = api.blank();
+  api.applyProfile(empty, 0, api.asProfile(copy.library[0], "saved"), [0], { title: true });
+  assert.ok(api.usesEsco(empty));
+  api.applyProfile(empty, 0, api.asProfile(api.catalogue.roles[1], "curated"), [0], {
+    title: true,
+    replace: true,
+  });
+  assert.equal(api.usesEsco(empty), false);
+  empty.manualCredit = true;
+  assert.ok(api.usesEsco(empty));
+});
+test("Wissen bleibt von Tätigkeiten getrennt und wird nur für Ausbildung angeboten", () => {
+  const d = sample();
+  d.lang = "both";
+  const role = api.esco.roles.find((x) => x.code === "2166.3.1");
+  const profile = api.asProfile(role, "esco");
+  const k = profile.tasks.findIndex((t) => t.kind === "knowledge");
+  assert.ok(k >= 0);
+  const old = JSON.stringify(d.jobs);
+  assert.throws(() => api.applyProfile(d, 0, profile, [k]));
+  d.kind = "training";
+  api.applyProfile(d, 0, profile, [k]);
+  assert.equal(JSON.stringify(d.jobs), old);
+  assert.equal(d.skills, profile.tasks[k].de);
+  assert.equal(d.skillsEn, profile.tasks[k].en);
+  assert.ok(txt(d).includes(api.esco.meta.publication));
+  d.kind = "interim";
+  assert.doesNotMatch(txt(d), /ESCO/);
+});
+test("Alte Entwürfe behalten ihre Noten. Fremde Felder und manipulierte Kennungen werden abgelehnt", () => {
+  const old = JSON.parse(JSON.stringify(sample()));
+  for (const key of ["schema", "extra", "alternatives", "manualCredit", "trainingSources"]) delete old[key];
+  delete old.jobs[0].esco;
+  for (const id of api.extraIds) delete old.grades[id];
+  const d = api.validateDraft(api.upgradeLegacy(old));
+  assert.equal(d.grades.total, 2);
+  assert.equal(d.extra.length, 0);
+  assert.equal(txt(d), txt(sample()));
+  for (const patch of [
+    { extra: ["__proto__"] },
+    { alternatives: ["constructor"] },
+    { schema: 17 },
+    { trainingSources: ["unapproved"] },
+    { extra: ["planning", "planning"] },
+    { extra: ["total"] },
+  ])
+    assert.throws(() => api.validateDraft({ ...d, ...patch }));
+  d.jobs[0].esco = ["https://example.com"];
+  assert.throws(() => api.validateDraft(d));
 });

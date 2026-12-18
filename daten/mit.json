@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "repo": "akleemans/zeugnisanalyse",
+      "ref": "44cd533d00bb50e48626606e369a29c7781d833f",
+      "files": {
+        "LICENSE": "dd65d2efd605fd65ccba794620f46147e3648a3f",
+        "zeugnissprache.csv": "a0c362b35c9e51123e44cc89cc31cd69d2b74b6d"
+      },
+      "license": "MIT",
+      "licenseText": "The MIT License (MIT)\n\nCopyright (c) 2015 Adrianus Kleemans\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n",
+      "de": "Rubriken der ersten CSV-Spalte, zusammengeführt und Themen zugeordnet. Keine Beispielsätze oder Noten.",
+      "en": "First-column headings only, grouped and mapped to topics. No sample sentences or grades."
+    },
+    {
+      "repo": "purnama/recommendation-letter",
+      "ref": "fc37af4ec46be5a9a760903c25af9619b30cc4e0",
+      "files": {
+        "LICENSE": "456ca6f03c5f3c1085f4681b00f7549f4fb6fa42",
+        "i18n/de.json": "80785501e37ebeeb55f3ba3f5b3ee9cf72dff2fd",
+        "i18n/en.json": "919e9af4a61e5ebe5fffd7880cc89ce9493b69bc"
+      },
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2025 Arthur Purnama\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "de": "Gemeinsame deutsche und englische Bereichsschlüssel als Zuordnung zu den Abschnitten. Keine Vorlagentexte.",
+      "en": "Shared German and English section keys mapped to document sections. No template text."
+    },
+    {
+      "repo": "verfriemelt-dot-org/arbeitszeugnisgenerator",
+      "ref": "3b768272b349f8feaeda0b1ba75616e8bab86846",
+      "files": {
+        "LICENSE": "a9c470dc5b45f408cedb93b05f22c1a5f59c394b",
+        "config/texts.php": "f585d88f289f22d55f88d2ba873241b6e9f6e030"
+      },
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2023 Jesper Beisner\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "de": "Themenbezeichnungen und Feldnamen aus der PHP-Konfiguration. Keine vorgegebenen Bewertungen oder Austrittsgründe.",
+      "en": "Topic labels and field names from the PHP configuration. No preset assessments or reasons for leaving."
+    },
+    {
+      "repo": "DACHDigitalwerk/arbeitszeugnis-geheimcode-decoder-dach",
+      "ref": "56183ec2c257af06eea45cfaa2332adfba5c3336",
+      "files": {
+        "LICENSE": "8d39affd8665c331acfe1b52752a4cafe0ac0a98",
+        "codes.json": "bf5f2d8ffc5954ebecdf105113c035af1430b29c"
+      },
+      "license": "MIT",
+      "licenseText": "MIT License\r\n\r\nCopyright (c) 2026 DACH Digitalwerk (https://dach-digitalwerk.netlify.app)\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all\r\ncopies or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\r\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\r\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\r\nSOFTWARE.\r\n",
+      "de": "Sieben kurze deutsche Wendungen zum Abgleich mit dem Freitext, ohne Interpretationen, Warnflags oder Ersatztexte.",
+      "en": "Seven short German phrases for checking free text. No interpretations, flags or replacement texts."
+    },
+    {
+      "repo": "haZiinstinct/DoZii",
+      "ref": "c6142ddba93ebdf39c8aea4b7e7d79a249f79f0f",
+      "files": {
+        "LICENSE": "1a39b2f77682f499b3d7ac5d886cf0ae698d5f53",
+        "src/shared/zeugnis-formel.ts": "c6c0cfc176322ae8b21e94f1630a899e9c2044e5"
+      },
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2026 haZii\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "de": "Zeitadverbien und Verneinungen für die deutsche Prüfhilfe, im Kontext ausgewertet. Keine automatische Notenvergabe.",
+      "en": "Frequency adverbs and negations for contextual checks in German. No automatic grading."
+    },
+    {
+      "repo": "GodModeAI2025/WorkMCP",
+      "ref": "84f463dbf72d61da1e6f80b5194d84e32f8e2a35",
+      "files": {
+        "LICENSE": "2f6e45e986fd918ea8d844c225c57b74194bb111",
+        "src/workmcp/sources/esco.py": "00494845bc7ca26471fa49158025b4269f197e57"
+      },
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2026 GodModeAI2025 und Mitwirkende\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "de": "ESCO-Abruf und Normalisierung beim Katalogaufbau. WorkMCP läuft nicht im Browser. Für die Klassifikation gelten die eigenen EU-Bedingungen.",
+      "en": "ESCO retrieval and normalisation at build time. WorkMCP does not run in the browser. Separate EU terms cover the classification."
+    }
+  ],
+  "topics": {
+    "akleemans/zeugnisanalyse": [
+      {
+        "label": "Fachwissen",
+        "to": "knowledge"
+      },
+      {
+        "label": "Erfahrung",
+        "to": "experience"
+      },
+      {
+        "label": "Anwendung & Umsetzung",
+        "to": "transfer"
+      },
+      {
+        "label": "Anwendung & Umsetzung II",
+        "to": "transfer"
+      },
+      {
+        "label": "Lernbereitschaft",
+        "to": "learning"
+      },
+      {
+        "label": "Organisation & Planung",
+        "to": "planning"
+      },
+      {
+        "label": "Qualitätsbewusstes Handeln",
+        "to": "accuracy"
+      },
+      {
+        "label": "Qualitätsbewusstes Handeln II",
+        "to": "accuracy"
+      },
+      {
+        "label": "Produktivität",
+        "to": "productivity"
+      },
+      {
+        "label": "Wirtschaftliches Denken",
+        "to": "business"
+      },
+      {
+        "label": "Kostenbewusstsein",
+        "to": "cost"
+      },
+      {
+        "label": "Kundenorientierung",
+        "to": "customer"
+      },
+      {
+        "label": "Kundenorientierung II",
+        "to": "customer"
+      },
+      {
+        "label": "Problemlösung",
+        "to": "solving"
+      },
+      {
+        "label": "Innovation & Kreativität",
+        "to": "innovation"
+      },
+      {
+        "label": "Innovation & Kreativität II",
+        "to": "innovation"
+      },
+      {
+        "label": "Leistungsvermögen",
+        "to": "resilience"
+      },
+      {
+        "label": "Engagement & Initiative",
+        "to": "initiative"
+      },
+      {
+        "label": "Engagement & Initiative II",
+        "to": "initiative"
+      },
+      {
+        "label": "Verantwortungsbewusstsein",
+        "to": "responsibility"
+      },
+      {
+        "label": "Entscheidungsfähigkeit & Selbständigkeit",
+        "to": "judgement"
+      },
+      {
+        "label": "Flexibilität",
+        "to": "flexibility"
+      },
+      {
+        "label": "Flexibilität II",
+        "to": "flexibility"
+      },
+      {
+        "label": "Information & Kommunikation I",
+        "to": "communication"
+      },
+      {
+        "label": "Information & Kommunikation II",
+        "to": "communication"
+      },
+      {
+        "label": "Information & Kommunikation III",
+        "to": "communication"
+      },
+      {
+        "label": "Information & Kommunikation IV",
+        "to": "communication"
+      },
+      {
+        "label": "Kooperation & Teamwork",
+        "to": "teamwork"
+      },
+      {
+        "label": "Kooperation & Teamwork II",
+        "to": "teamwork"
+      },
+      {
+        "label": "Kooperation & Teamwork III",
+        "to": "teamwork"
+      },
+      {
+        "label": "Auftreten",
+        "to": "representation"
+      },
+      {
+        "label": "Sozialverhalten",
+        "to": "conduct"
+      },
+      {
+        "label": "Führungsverhalten",
+        "to": "leadership"
+      },
+      {
+        "label": "Führungsverhalten II",
+        "to": "leadership"
+      },
+      {
+        "label": "Betreuung von Mitarbeitenden",
+        "to": "mentoring"
+      }
+    ],
+    "verfriemelt-dot-org/arbeitszeugnisgenerator": [
+      {
+        "label": "Fachwissen",
+        "key": "fachwissen",
+        "to": "knowledge"
+      },
+      {
+        "label": "Weiterbildung",
+        "key": "weiterbildung",
+        "to": "learning"
+      },
+      {
+        "label": "Auffassungsgabe",
+        "key": "auffassungsgabe",
+        "to": "comprehension"
+      },
+      {
+        "label": "Denk- und Urteilsvermögen",
+        "key": "denk_und_urteilsvermoegen",
+        "to": "judgement"
+      },
+      {
+        "label": "Leistungsbereitschaft",
+        "key": "leistungsbereitschaft",
+        "to": "initiative"
+      },
+      {
+        "label": "Belastbarkeit",
+        "key": "belastbarkeit",
+        "to": "resilience"
+      },
+      {
+        "label": "Arbeitsweise",
+        "key": "arbeitsweise",
+        "to": "method"
+      },
+      {
+        "label": "Arbeitsergebnis",
+        "key": "arbeitsergebnis",
+        "to": "quality"
+      },
+      {
+        "label": "Führungsverhalten (Nur bei Führungskräften)",
+        "key": "fuehrungsverhalten",
+        "to": "leadership"
+      },
+      {
+        "label": "Zuverlässigkeit",
+        "key": "zuverlaessigkeit",
+        "to": "reliability"
+      },
+      {
+        "label": "Sozialverhalten",
+        "key": "sozialverhalten",
+        "to": "conduct"
+      },
+      {
+        "label": "Gesamtbeurteilung",
+        "key": "gesamtbeurteilung",
+        "to": "total"
+      },
+      {
+        "label": "Schlussformulierungen",
+        "key": "schlussformulierungen",
+        "to": "closing"
+      }
+    ],
+    "purnama/recommendation-letter": [
+      {
+        "key": "introductionVariants",
+        "to": "introduction"
+      },
+      {
+        "key": "dutiesVariants",
+        "to": "tasks"
+      },
+      {
+        "key": "knowledgeVariants",
+        "to": "knowledge"
+      },
+      {
+        "key": "willingnessVariants",
+        "to": "initiative"
+      },
+      {
+        "key": "workstyleVariants",
+        "to": "method"
+      },
+      {
+        "key": "qualityVariants",
+        "to": "quality"
+      },
+      {
+        "key": "resilienceVariants",
+        "to": "resilience"
+      },
+      {
+        "key": "leadershipVariants",
+        "to": "leadership"
+      },
+      {
+        "key": "overallVariants",
+        "to": "total"
+      },
+      {
+        "key": "socialVariants",
+        "to": "conduct"
+      },
+      {
+        "key": "farewellVariants",
+        "to": "closing"
+      }
+    ]
+  },
+  "cues": {
+    "phrases": [
+      {
+        "id": "ges_1",
+        "phrase": "stets zu unserer vollsten Zufriedenheit",
+        "grade": 1
+      },
+      {
+        "id": "ges_1b",
+        "phrase": "jederzeit zu unserer vollsten Zufriedenheit",
+        "grade": 1
+      },
+      {
+        "id": "ges_2",
+        "phrase": "stets zu unserer vollen Zufriedenheit",
+        "grade": 2
+      },
+      {
+        "id": "ges_2b",
+        "phrase": "jederzeit zu unserer vollen Zufriedenheit",
+        "grade": 2
+      },
+      {
+        "id": "ges_3",
+        "phrase": "zu unserer vollen Zufriedenheit",
+        "grade": 3
+      },
+      {
+        "id": "ges_3b",
+        "phrase": "stets zu unserer Zufriedenheit",
+        "grade": 3
+      },
+      {
+        "id": "ges_4",
+        "phrase": "zu unserer Zufriedenheit",
+        "grade": 4
+      }
+    ],
+    "frequency": [
+      "stets",
+      "immer",
+      "jederzeit",
+      "durchweg",
+      "durchgehend"
+    ],
+    "negative": [
+      "nicht",
+      "keineswegs",
+      "kaum",
+      "selten",
+      "nie",
+      "niemals"
+    ]
+  }
+}

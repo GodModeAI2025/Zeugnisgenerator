@@ -1,25 +1,48 @@
 # Zeugnisgenerator
 
-**Arbeitszeugnisse lokal im Browser entwerfen.** Lade [index.html](index.html) über die Download-Schaltfläche von GitHub herunter und öffne die Datei im Browser. Wie bei [Echo](https://github.com/GodModeAI2025/Echo) genügt eine HTML-Datei. Der Generator braucht keine Installation, keinen Server und keinen KI-Dienst.
+**Arbeitszeugnisse auf Deutsch und Englisch im Browser entwerfen.** [index.html](index.html) über die Download-Schaltfläche herunterladen und lokal öffnen. Wie bei [Echo](https://github.com/GodModeAI2025/Echo) genügt eine HTML-Datei. Sie enthält Kataloge, Suchfunktion und Lizenzhinweise. Keine Installation, kein Server, kein KI-Dienst.
 
-[MIT-Recherche](docs/MIT-QUELLEN.md) · [Praxistest mit 25 fiktiven Zeugnissen](docs/PRAXISTEST.md) · [Eigener Musterkatalog](daten/katalog.json) · [Projektauftrag](docs/AUFTRAG.md) · [Tests](docs/TESTS.md)
+[Datenbasis und Nachbau](docs/DATENBASIS.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md) · [Prüfergebnisse](docs/TESTS.md) · [Projektauftrag](docs/AUFTRAG.md) · [MIT-Recherche](docs/MIT-QUELLEN.md) · [Vergleich von Prüfern](docs/PRAXISTEST.md)
 
-**Erprobungsstand.** Die Texte sind eigene Formulierungsvorschläge ohne arbeitsrechtliche Freigabe. Bitte zunächst mit fiktiven Angaben arbeiten. Die Hinweise im Generator prüfen ausgewählte Merkmale und ersetzen keine fachliche Prüfung des Einzelfalls.
+**Erprobungsstand.** Die Texte sind Vorschläge ohne arbeitsrechtliche Freigabe. Zunächst mit fiktiven Angaben arbeiten. Vor der Weitergabe Tätigkeiten, Aussage der Bewertung, Übersetzungen, Berechtigung und Seitenumbrüche prüfen.
 
 ![Entwurf und Vorschau eines fiktiven Arbeitszeugnisses](docs/Vorschau.png)
 
+## Was in der Datei steckt
+
+| Datenbestand | Umfang | Verwendung |
+| --- | ---: | --- |
+| [Redaktionelle Berufsbilder](daten/katalog.json) | 100 Profile mit 400 Aufgabenpaaren | Je vier einzeln auswählbare Aufgaben in acht Bereichen |
+| [Redaktionelle Bewertungen](daten/katalog.json) | 300 Formulierungspaare | 30 Kriterien × 5 Stufen × 2 Varianten, mit Zeitformen für laufende und beendete Beschäftigung |
+| [ESCO über WorkMCP](daten/esco.json) | 3.039 Berufe | Gemeinsame ESCO-Kennungen für DE und EN, zusätzlich 15.782 deutsche und 29.820 englische Suchbezeichnungen |
+| Praktische Fähigkeiten aus ESCO | 10.181 Paare | Als bearbeitete Tätigkeitsvorschläge in 89.260 Zuordnungen zu Berufen |
+| Wissensgebiete aus ESCO | 3.147 Paare | Gesonderte Auswahl für Ausbildungszeugnisse |
+| [MIT-Projekte](daten/mit.json) | 6 | Rubriken, Suchbegriffe, Hinweise auf Formeln und Datenaufbereitung mit WorkMCP |
+
+Ein Paar umfasst jeweils Deutsch und Englisch. Die eigenen Profile können dieselben Berufsfelder betreffen wie ESCO. Die Zuordnungen zählen Verbindungen zwischen Berufen und Kompetenzen. Ein Text kann bei mehreren Berufen vorgeschlagen werden.
+
 ## In vier Schritten zum Entwurf
 
-1. **Person.** Starte mit dem Beispiel oder wähle **Neu** für leere Felder. Erfasse Person und Unternehmen oder wähle über **Datei → Person aus CSV übernehmen** einen Datensatz aus. Für ein einfaches Zeugnis schalte **Leistung und Verhalten beurteilen** aus.
-2. **Werdegang.** Lege die Stationen in zeitlicher Reihenfolge an. Pro Zeile steht eine Aufgabe. **Berufsbild auswählen** bietet zehn Muster und die im Entwurf gemerkten eigenen Berufsbilder. Bei der Übernahme werden Funktion und Aufgaben dieser Station in beiden Sprachen ersetzt. Entferne alle Tätigkeiten, die die Person nicht ausgeübt hat.
-3. **Beurteilung.** Wähle die Noten je Kriterium. Führung ist optional. Das Gesamturteil wählst du selbst. Ein zweiter Klick hebt eine Auswahl auf. Die Hinweise unter der Vorschau machen beispielsweise auf fehlende Bewertungen oder größere Notenabstände aufmerksam.
-4. **Brief.** Ergänze Ort, Datum, Unterschrift, Logo und Fußzeile. Dank und Wünsche sowie ein Anschreiben sind optional. Über **DE**, **EN** oder **Beide** legst du fest, welche Fassungen du siehst und exportierst. Freitexte, Funktionsbezeichnungen und eigene Aufgaben bitte je Sprache pflegen.
+1. **Person.** Starte mit dem Beispiel oder wähle **Neu** für leere Felder. Erfasse Person und Unternehmen oder wähle über **Datei → Person aus CSV übernehmen** einen Datensatz. Für ein einfaches Zeugnis schalte **Leistung und Verhalten beurteilen** aus.
+2. **Werdegang.** Lege die Stationen chronologisch an. Öffne **Berufsbild auswählen** und suche etwa nach „Projektmanagement“, „ICT project manager“ oder „Energieabrechnung“. Grenze die Suche nach Quelle oder Bereich ein. Wähle ausschließlich belegte Aufgaben. Bei bestehenden Stationen ergänzt die App standardmäßig die Auswahl. Das Ersetzen von Tätigkeiten oder Funktion erfordert eine Bestätigung. Aufgaben stehen zeilenweise in den Textfeldern. Eigene Profile lassen sich im Entwurf merken.
+3. **Beurteilung.** Wähle bei Bedarf **Kriterien auswählen**. 24 Themen ergänzen die sechs Grundkriterien einschließlich optionaler Führung. Führungsverantwortung aktiviert auch die Auswahl von Delegation und Personalentwicklung. Vergib jede Note selbst. Ein zweiter Klick hebt sie auf. Über **Wortlaut A** oder **Wortlaut B** lassen sich die Varianten direkt im Dialog vergleichen. Ein Wechsel gilt für beide Sprachen und behält die Stufe bei.
+4. **Brief.** Ergänze Ort, Datum, Unterschrift, Logo und Fußzeile. Dank und Wünsche sowie ein Anschreiben sind optional. Über **DE**, **EN** oder **Beide** legst du fest, welche Fassungen du siehst und exportierst. Freitexte, Funktionsbezeichnungen und eigene Aufgaben je Sprache pflegen.
+
+![Zweisprachige Profilsuche mit ESCO-Kennungen](docs/Berufssuche.png)
 
 **Exportieren** erzeugt ein bearbeitbares Word-Dokument oder öffnet den Druckdialog. Für ein PDF dort „Als PDF speichern“ wählen. Vor dem Speichern die Seitenumbrüche kontrollieren und bei Bedarf die zusätzlichen Kopf- und Fußzeilen des Browsers ausschalten. Der Druck stellt die Fußzeile am Ende des jeweiligen Dokuments dar. Word verwendet eine Seitenfußzeile. Das Werkzeug signiert oder versendet nichts.
 
+## Herkunft und Weitergabe
+
+This service uses the ESCO classification of the European Commission.
+
+Der bearbeitete ESCO-Auszug in Version 1.2.1 stammt aus dem öffentlichen Dienst der Europäischen Kommission. Die Anwendung zeigt die Kernaussagen der [besonderen Bedingungen in Abschnitt B](https://esco.ec.europa.eu/en/use-esco/download/privacy-statement) über **Quellen & Lizenzen** an. Bei einer Übernahme aus ESCO enthält die jeweilige Zeugnisfassung automatisch einen Quellen- und Bearbeitungshinweis. Er bleibt auch nach Textänderungen erhalten. Bei selbst eingefügten ESCO-Texten unter **Brief** die manuelle Quellenangabe aktivieren. Den Vermerk bei späterer Bearbeitung in Word erhalten.
+
+Die [vollständigen MIT-Hinweise](THIRD_PARTY_NOTICES.md) sind in der Offline-Datei enthalten. Für die eigenen Sätze und Aufgaben wurden keine kommerziellen Textsammlungen, Kundenzeugnisse oder Stellenanzeigen importiert. Für persönliche Ergänzungen, Logos und CSV-Dateien die nötigen Nutzungsrechte selbst prüfen.
+
 ## Entwürfe und Datenschutz
 
-- Die Anwendung speichert im Browser keine Entwürfe. **Datei → Entwurf verschlüsselt sichern** erstellt eine passwortgeschützte `.zgn`-Datei mit den Eingaben einschließlich ausgeblendeter Felder, eigener Berufsbilder und des erzeugten Wortlauts. Ein starkes, eigenständiges Passwort verwenden. Es gibt keine Wiederherstellung.
+- Die Anwendung speichert im Browser keine Entwürfe. **Datei → Entwurf verschlüsselt sichern** erstellt eine passwortgeschützte `.zgn`-Datei mit den Eingaben einschließlich ausgeblendeter Felder, eigener Berufsbilder, ESCO-Kennungen der Auswahl und des erzeugten Wortlauts. Ein starkes, eigenständiges Passwort verwenden. Es gibt keine Wiederherstellung.
 - Zum Öffnen die Datei unter **Datei → Entwurf öffnen** wählen. Falls eine neue Version andere Formulierungen erzeugt, fragt die Anwendung vor der Übernahme. Zum Wiederherstellen des alten Wortlauts die ursprüngliche HTML-Version behalten.
 - **Arbeitsdaten leeren** entfernt die aktuelle Bearbeitung aus dem Tab. Heruntergeladene Entwürfe, CSV-Dateien, unverschlüsselte Word- und PDF-Exporte und Sicherungen bleiben erhalten. Aufbewahrung und Löschung dieser Dateien liegen außerhalb der App.
 - Vor einer betrieblichen Nutzung sind Freigaben für die Inhalte, Prüfung der Datenverarbeitung und ein Löschkonzept erforderlich. Es gibt keine Zugriffsrollen, keinen verbindlichen Freigabeprozess und keine automatische Fristenverwaltung.
@@ -28,14 +51,13 @@
 
 Der Import liest UTF-8 mit Semikolon, Komma oder Tabulator. Unter **CSV importieren** gibt es eine fiktive Beispieldatei. Pflichtspalte ist `Name`, alternativ `Vorname` und `Nachname`. Weitere Felder sind `Unternehmen`, `Beginn`, `Ende`, `Funktion`, `Aufgaben`, `Funktion_EN` und `Aufgaben_EN`. Datumsformate sind `TT.MM.JJJJ` und `JJJJ-MM-TT`. Eine Auswahl beginnt ohne Bewertungen der vorherigen Person.
 
-Der [Katalog](daten/katalog.json) enthält **30 DE/EN-Bewertungspaare** für sechs Kriterien mit je fünf Stufen und **30 DE/EN-Aufgabenpaare** für zehn Berufsbilder. In Verben kennzeichnet `[plant/plante]` die aktuelle und die vergangene Zeitform. Die Vorlagen verwenden eigene Texte und gebräuchliche Zufriedenheitsformeln. Die externen Kataloge aus der [Recherche](docs/MIT-QUELLEN.md) sind nicht eingebunden. Für die Textübernahme aus anderen Quellen sind Rechte und fachliche Eignung separat zu prüfen.
-
-Nach Änderungen an `daten/katalog.json` den Datenblock der HTML-Datei aktualisieren und die [Tests](docs/TESTS.md) ausführen.
+Quellen in [src](src) und [daten](daten) bearbeiten. Die fertige HTML-Datei und die Hinweisseite werden daraus erzeugt. Ein lokaler Build benötigt keine Netzwerkverbindung.
 
 ```sh
 node tools/katalog.mjs --write
 node tools/katalog.mjs
 node --test tests/model.test.mjs
+python3 -B tests/test_esco.py
 ```
 
-Der optionale Forschungsaufruf `node tools/audit.mjs --github` liest die festgelegten öffentlichen GitHub-Dateien. Der Aufruf gehört nicht zum Betrieb des Generators.
+Die [Datenbeschreibung](docs/DATENBASIS.md) dokumentiert die Herkunft, Auswahl, Grenzen und den optionalen Neuaufbau mit WorkMCP. Die früheren [Rechercheergebnisse](docs/bestand.json) zählen untersuchte Fremddateien und sind vom aktuellen Produktbestand getrennt.

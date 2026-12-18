@@ -1,37 +1,15 @@
 // Compare the pinned catalogues without running third-party code or redistributing it.
 import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
-import { join } from "node:path";
 import assert from "node:assert/strict";
-
+import { get } from "./github-blob.mjs";
 const refs = JSON.parse(await readFile(new URL("sources.json", import.meta.url), "utf8"));
 const offline = process.argv[2];
 if (!offline)
   throw Error("Aufruf: node tools/audit.mjs --github oder node tools/audit.mjs <Ordner mit Git-Blobs>");
-async function get(repo, path) {
-  const { ref, files } = refs[repo];
-  const hash = files[path];
-  assert.match(hash, /^[a-f0-9]{40}$/);
-  let bytes;
-  if (offline === "--github") {
-    const url = "https://raw.githubusercontent.com/" + repo + "/" + ref + "/" + path;
-    const r = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: "error" });
-    if (!r.ok) throw Error(url + " HTTP " + r.status);
-    bytes = Buffer.from(await r.arrayBuffer());
-  } else {
-    bytes = await readFile(join(offline, hash));
-  }
-  const digest = createHash("sha1")
-    .update("blob " + bytes.length + "\0")
-    .update(bytes)
-    .digest("hex");
-  assert.equal(digest, hash, "Datei weicht ab: " + repo + "/" + path);
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-}
 const data = {};
 for (const repo of Object.keys(refs)) {
   for (const path of Object.keys(refs[repo].files)) {
-    const content = await get(repo, path);
+    const content = await get(refs, offline, repo, path);
     if (path.startsWith("LICENSE")) {
       assert.match(content, /MIT License/i);
       assert.match(content.replace(/\s+/g, " "), /permission notice shall be included/i);
