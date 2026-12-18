@@ -1,6 +1,6 @@
 # Welche GitHub-Projekte helfen beim Zeugnisgenerator?
 
-Stand 18. Dezember 2026 · [Zählung und Doppelungen](bestand.json) · [Prüfskript](../tools/audit.mjs) · [Projektumfang](AUFTRAG.md)
+Stand 18. Dezember 2026 · [Zählung und Doppelungen](bestand.json) · [Prüfskript](../tools/audit.mjs) · [Projektumfang](AUFTRAG.md) · [Praxistest mit 25 fiktiven Zeugnissen](PRAXISTEST.md)
 
 **Empfehlung.** Die deutsch-englische Struktur von Purnama eignet sich als Vorlage für das Datenmodell. Das Kategoriensystem von Kleemans hilft bei der Auswahl der Kriterien. Den größten unmittelbaren Wert für die Qualitätssicherung haben die 25 fiktiven Fälle von Klotzkette. Für Berufsbilder können wir WorkMCP als Recherchewerkzeug außerhalb der Anwendung verwenden. Die geprüften Projekte ergeben zusammen keinen fachlich und rechtlich freigegebenen deutschen Textkatalog.
 

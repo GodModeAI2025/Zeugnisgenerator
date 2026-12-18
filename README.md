@@ -2,7 +2,7 @@
 
 **Arbeitszeugnisse im Browser entwerfen.** Personalverantwortliche erfassen Stationen und Tätigkeiten, beurteilen die Leistung und prüfen den Wortlaut auf Deutsch und Englisch. Das Projekt orientiert sich am lokalen Einstieg über eine HTML-Datei in [Echo](https://github.com/GodModeAI2025/Echo).
 
-[Auftrag und Abnahmekriterien](docs/AUFTRAG.md) · [MIT-Projekte und Datenquellen](docs/MIT-QUELLEN.md) · [Geprüfte Bestände](docs/bestand.json)
+[Auftrag und Abnahmekriterien](docs/AUFTRAG.md) · [MIT-Projekte und Datenquellen](docs/MIT-QUELLEN.md) · [Geprüfte Bestände](docs/bestand.json) · [Praxistest mit 25 fiktiven Zeugnissen](docs/PRAXISTEST.md)
 
 ## Fachliche Grundlage
 
