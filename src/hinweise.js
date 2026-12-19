@@ -1,10 +1,12 @@
 "use strict";
 
 // Only fixed links and pinned catalogue metadata belong here. Never use draft data in URLs.
+const projectPurpose = (t) => t("Privates, nicht kommerzielles Projekt", "Private, non-commercial project");
+
 function projectInfo() {
   const local = location.protocol === "file:";
   $(".web-intro").hidden = local;
-  $("#purpose").textContent = tr("Privates, nicht kommerzielles Projekt", "Private, non-commercial project");
+  $("#purpose").textContent = projectPurpose(tr);
   $("#mode").textContent = local ? "Offline" : tr("Eingaben lokal", "Local editing");
   $("#introTitle").textContent = tr(
     "Arbeitszeugnisse auf Deutsch und Englisch",
@@ -20,7 +22,10 @@ function projectInfo() {
     "GitHub Pages logs your IP address when you visit. Your browser processes your entries.",
   );
   $("#offlineLabel").textContent = tr("Offline-Datei herunterladen", "Download offline file");
-  $("#reviewNote").textContent = tr("Entwurf · Texte fachlich prüfen", "Draft · Review before use");
+  $("#reviewNote").textContent = tr(
+    "Privates Projekt · Entwurf vor Verwendung prüfen",
+    "Private project · Review the draft before use",
+  );
   $('.foot [data-do="about"]').textContent = tr("Datenschutz", "Privacy");
   $('.foot [data-do="credits"]').textContent = tr("Quellen & Lizenzen", "Sources & licences");
   $("#imprint").textContent = tr("Impressum", "Legal notice");
@@ -37,7 +42,7 @@ function openNotice(key, english = draft.lang === "en") {
   const language = english ? "en" : "de";
   const switcher = `<button class="link" data-do="noticeLanguage" data-k="${key}" data-lang="${english ? "de" : "en"}" lang="${english ? "de" : "en"}">${t("English", "Deutsch")}</button>`;
   const intro = `<div class="notice-head">
-    <strong>${t("Privates, nicht kommerzielles Projekt", "Private, non-commercial project")}</strong>${switcher}
+    <strong>${projectPurpose(t)}</strong>${switcher}
   </div>`;
   const links = `<p class="small">${t("Externe Links öffnen eine andere Seite in einem neuen Tab.", "External links open another site in a new tab.")}</p>`;
   const footer = `<div class="notice-foot"><button class="link" data-do="close">${t("Schließen", "Close")}</button>
@@ -67,17 +72,14 @@ function privacyText(t) {
     "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     t("Datenschutz bei GitHub", "GitHub Privacy Statement"),
   );
-  const contact = outside(
-    $("#imprint").href,
-    t("Impressum mit Kontaktdaten", "Legal notice and contact details"),
-  );
+  const contact = outside($("#imprint").href, t("Impressum", "legal notice"));
   const gdpr = outside(
     "https://eur-lex.europa.eu/eli/reg/2016/679/oj/" + t("deu", "eng"),
     t("DSGVO", "GDPR"),
   );
   return `<p>${t(
-    "Der Generator verarbeitet deine Eingaben im aktuellen Tab. Er sendet weder Zeugnisdaten noch Dateien oder Passwörter an den Anbieter, GitHub, WorkMCP oder einen KI-Dienst.",
-    "The generator processes entries in the current tab. It sends no reference data, files or passwords to the operator, GitHub, WorkMCP or an AI service.",
+    "Du kannst den Zeugnisgenerator kostenlos und ohne Anmeldung ausprobieren. Dein Browser verarbeitet deine Eingaben im aktuellen Tab. Der Generator sendet weder Zeugnisdaten noch Dateien oder Passwörter an die für das Projekt verantwortliche Person, an GitHub, WorkMCP oder einen KI-Dienst.",
+    "You can try the generator free of charge without signing in. Your browser processes your entries in the current tab. The generator sends no reference data, files or passwords to the person running this project, GitHub, WorkMCP or an AI service.",
   )}</p>
   <h3>${t("Online aufrufen oder offline öffnen", "Opening the website or the offline file")}</h3>
   <p>${t(
@@ -96,11 +98,11 @@ function privacyText(t) {
     <li>${t("Die App speichert Entwürfe nicht automatisch. „Datei → Arbeitsdaten leeren“ verwirft die aktuelle Bearbeitung. Downloads, Druckaufträge, Browserwiederherstellung, Erweiterungen und Sicherungen separat prüfen.", "The app does not autosave drafts. “Datei → Arbeitsdaten leeren” clears the current work. Manage downloads, print jobs, browser recovery, extensions and backups separately.")}</li>
   </ul>
   <h3>${t("Verantwortung und Kontakt", "Responsibility and contact")}</h3>
-  <p>${t("Für das veröffentlichte Projekt ist die im Impressum genannte Person verantwortlich.", "The person identified in the legal notice is responsible for this published project.")} ${contact}. ${t("Bitte sende keine Personaldaten oder Zeugnisse per E-Mail und veröffentliche sie auch nicht auf GitHub.", "Please do not send personnel data or references by email or post them on GitHub.")}</p>
+  <p>${t("Die Kontaktdaten der für dieses private Projekt verantwortlichen Person findest du im", "You can contact the person responsible for this private project using the details in the")} ${contact}. ${t("Bitte sende keine Personaldaten oder Zeugnisse per E-Mail und veröffentliche sie auch nicht auf GitHub.", "Please do not send personnel data or references by email or post them on GitHub.")}</p>
   <details><summary>${t("Hosting, Rechtsgrundlage und deine Rechte", "Hosting, legal basis and your rights")}</summary>
     <p>${t(
-      "Die technisch erforderliche Auslieferung und Absicherung der Seite liegt im berechtigten Interesse des Anbieters (Art. 6 Abs. 1 Buchst. f DSGVO). Ohne Verbindungsdaten ist der Online-Abruf nicht möglich. Der Anbieter führt kein eigenes Zugriffsprotokoll. GitHub verarbeitet technische Daten nach seinen Hinweisen, auch in den USA. Die Dauer hängt von Zweck und gesetzlichen Pflichten ab. Einzelheiten zu Fristen, internationalen Übermittlungen, Garantien und Kontakt stehen bei GitHub.",
-      "Serving and securing the website is in the operator’s legitimate interest (Art. 6(1)(f) GDPR). Online access requires connection data. The operator keeps no separate access logs. GitHub handles technical data according to its statement, including in the US. Retention depends on purpose and legal obligations. GitHub explains retention, international transfers, safeguards and contact options.",
+      "Die verantwortliche Person hat ein berechtigtes Interesse daran, die private Projektseite zuverlässig bereitzustellen und vor Missbrauch zu schützen (Art. 6 Abs. 1 Buchst. f DSGVO). Der Online-Abruf erfordert Verbindungsdaten. Das Projekt führt kein eigenes Zugriffsprotokoll. GitHub verarbeitet technische Daten auch in den USA. Die Speicherdauer hängt vom Zweck und von gesetzlichen Pflichten ab. Einzelheiten zu Fristen, internationalen Übermittlungen, Garantien und Kontakt stehen bei GitHub.",
+      "The person running this private project has a legitimate interest in making the site available and preventing abuse (Art. 6(1)(f) GDPR). Online access requires connection data. The project keeps no separate access logs. GitHub processes technical data in several countries, including the US. Retention depends on purpose and legal obligations. GitHub explains retention, international transfers, safeguards and contact options.",
     )} ${privacy}</p>
     <p>${t(
       "Je nach Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit sowie auf Beschwerde bei einer Aufsichtsbehörde. Bei berechtigten Interessen kannst du aus Gründen deiner besonderen Situation widersprechen. Wende dich an den jeweils Verantwortlichen.",

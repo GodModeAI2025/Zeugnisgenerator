@@ -384,8 +384,10 @@ function report(exporting) {
       option("word", "doc", "Word herunterladen", "Bearbeitbares Dokument im Format .docx") +
       option("print", "print", "Drucken / PDF", "Im Druckdialog als PDF speichern");
   }
-  body +=
-    '<p class="small">Vor Weitergabe Wortlaut, Tatsachen und Unterschrift prüfen. Die Hinweise ersetzen keine rechtliche Prüfung.</p>';
+  body += `<p class="small"><strong>${projectPurpose(tr)}</strong><br>${tr(
+    "Bitte prüfe vor der Weitergabe alle Angaben, den Wortlaut und die Unterschrift. Die Hinweise ersetzen keine rechtliche Prüfung.",
+    "Check the facts, wording and signature before sharing your draft. These notes do not replace legal review.",
+  )}</p>`;
   if (errors.length)
     body += '<div class="actions"><button class="primary" data-do="close">Weiter bearbeiten</button></div>';
   show(

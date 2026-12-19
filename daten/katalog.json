@@ -1,7 +1,7 @@
 {
   "version": 2,
   "status": "Entwurf ohne fachliche und rechtliche Freigabe",
-  "origin": "Für dieses Projekt mit KI-Unterstützung formulierte DE/EN-Entwürfe einschließlich gebräuchlicher Zeugnisformeln. Kategorien mit MIT-Quellen abgeglichen. Rechte, Überschneidungen und separate ESCO-Auswahl siehe docs/NUTZUNG.md, mit.json, esco.json und THIRD_PARTY_NOTICES.md.",
+  "origin": "Für dieses private Projekt mit KI-Unterstützung formulierte DE/EN-Entwürfe einschließlich gebräuchlicher Zeugnisformeln. Kategorien mit MIT-Quellen abgeglichen. Herkunft, Überschneidungen und separate ESCO-Auswahl siehe docs/NUTZUNG.md, mit.json, esco.json und THIRD_PARTY_NOTICES.md.",
   "grades": [
     {
       "grade": 1,

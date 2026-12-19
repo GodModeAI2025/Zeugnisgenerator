@@ -1,12 +1,12 @@
 # Zeugnisgenerator
 
-**Privates, nicht kommerzielles Projekt von GodModeAI2025.** Arbeitszeugnisse auf Deutsch und Englisch im Browser entwerfen.
+**Privates, nicht kommerzielles Projekt von GodModeAI2025.** Mit dem Zeugnisgenerator kannst du Arbeitszeugnisse auf Deutsch und Englisch entwerfen. Du kannst ihn kostenlos und ohne Anmeldung ausprobieren.
 
-[**Generator öffnen**](https://godmodeai2025.github.io/Zeugnisgenerator/) · [Offline-Datei herunterladen](https://github.com/GodModeAI2025/Zeugnisgenerator/raw/refs/heads/main/index.html) · [Datenschutz](docs/DATENSCHUTZ.md) · [Hinweise zum Projekt](docs/NUTZUNG.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md) · [Impressum](https://godmodeai2025.github.io/MarkZimmermann/)
+[**Generator öffnen**](https://godmodeai2025.github.io/Zeugnisgenerator/) · [Offline-Datei herunterladen](https://github.com/GodModeAI2025/Zeugnisgenerator/raw/refs/heads/main/index.html) · [Hinweise zum Projekt](docs/NUTZUNG.md) · [Datenschutz](docs/DATENSCHUTZ.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md) · [Impressum](https://godmodeai2025.github.io/MarkZimmermann/)
 
 **Online mit fiktiven Daten testen.** Die Startseite öffnet direkt den Generator. GitHub Pages [protokolliert beim Abruf die IP-Adresse](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Deine Eingaben, Dateien und Passwörter verarbeitet das Werkzeug im Browser. Es übermittelt sie weder an GitHub noch an einen KI-Dienst. Für die berechtigte Arbeit mit echten Angaben die unveränderte HTML-Datei herunterladen und lokal öffnen. Sie enthält die Anwendung, die Kataloge und alle Lizenztexte. Eine Installation ist nicht erforderlich.
 
-**English.** A private, non-commercial project for drafting German and English employment references. Try the website with fictional data. GitHub Pages logs IP addresses. Download and open the HTML file locally to work offline. The generator processes entries in the browser. Review all wording before use. [Privacy](https://godmodeai2025.github.io/Zeugnisgenerator/#privacy) · [Sources and licences](https://godmodeai2025.github.io/Zeugnisgenerator/#licences) · [Legal notice](https://godmodeai2025.github.io/MarkZimmermann/)
+**English.** A private, non-commercial project by GodModeAI2025 for drafting German and English employment references. You can try it free of charge without signing in. Use fictional data online. GitHub Pages logs IP addresses. Download and open the HTML file locally to work offline. The generator processes entries in the browser. Review all wording before use. [Privacy](https://godmodeai2025.github.io/Zeugnisgenerator/#privacy) · [Sources and licences](https://godmodeai2025.github.io/Zeugnisgenerator/#licences) · [Legal notice](https://godmodeai2025.github.io/MarkZimmermann/)
 
 **Erprobungsstand.** Die Texte sind Vorschläge ohne arbeitsrechtliche Freigabe. Zunächst mit fiktiven Angaben arbeiten. Vor der Weitergabe Tätigkeiten, Aussage der Bewertung, Übersetzungen, Berechtigung und Seitenumbrüche prüfen.
 
@@ -36,15 +36,15 @@ Ein Paar umfasst jeweils Deutsch und Englisch. Die eigenen Profile können diese
 
 **Exportieren** erzeugt ein bearbeitbares Word-Dokument oder öffnet den Druckdialog. Für ein PDF dort „Als PDF speichern“ wählen. Vor dem Speichern die Seitenumbrüche kontrollieren und bei Bedarf die zusätzlichen Kopf- und Fußzeilen des Browsers ausschalten. Der Druck stellt die Fußzeile am Ende des jeweiligen Dokuments dar. Word verwendet eine Seitenfußzeile. Das Werkzeug signiert oder versendet nichts.
 
-## Herkunft und Weitergabe
+## Woher kommen die Vorschläge?
 
-Der private Projektzweck lässt die Rechte an den einzelnen Bestandteilen unberührt. Für das Gesamtprojekt wird hier keine pauschale Lizenz erteilt. [Hinweise zum Projekt](docs/NUTZUNG.md)
+Die deutschen und englischen Vorschläge wurden für dieses private Projekt mit KI-Unterstützung formuliert. Sie enthalten auch gebräuchliche Zeugnisformeln. Der Generator setzt die Texte nach deiner Auswahl zusammen und vergibt keine Noten. Echte Zeugnisse, Stellenanzeigen und fremde Vorlagensammlungen wurden nicht importiert.
 
 This service uses the ESCO classification of the European Commission.
 
 Der bearbeitete ESCO-Auszug in Version 1.2.1 stammt aus dem öffentlichen Dienst der Europäischen Kommission. Die Anwendung zeigt die Kernaussagen der [besonderen Bedingungen in Abschnitt B](https://esco.ec.europa.eu/en/use-esco/download/privacy-statement) über **Quellen & Lizenzen** an. Bei einer Übernahme aus ESCO enthält die jeweilige Zeugnisfassung automatisch einen Quellen- und Bearbeitungshinweis. Er bleibt auch nach Textänderungen erhalten. Bei selbst eingefügten ESCO-Texten unter **Brief** die manuelle Quellenangabe aktivieren. Den Vermerk bei späterer Bearbeitung in Word erhalten.
 
-Die [vollständigen MIT-Hinweise](THIRD_PARTY_NOTICES.md) sind in der Offline-Datei enthalten. Die deutschen und englischen Vorschläge wurden für dieses Projekt mit KI-Unterstützung formuliert und enthalten gebräuchliche Zeugnisformeln. Fremde Vorlagensammlungen, reale Zeugnisse und Stellenanzeigen wurden nicht importiert. Für persönliche Ergänzungen, Logos und CSV-Dateien die nötigen Nutzungsrechte selbst prüfen.
+Die [vollständigen Lizenzhinweise](THIRD_PARTY_NOTICES.md) sind auch in der Offline-Datei enthalten. Die jeweiligen Bedingungen gelten für die genannten Bestandteile. Sie erteilen keine pauschale Lizenz für das Gesamtprojekt. Bitte verwende eigene Ergänzungen, Logos und CSV-Dateien nur, wenn du dazu berechtigt bist.
 
 ## Entwürfe und Datenschutz
 
@@ -53,7 +53,7 @@ Die [vollständigen MIT-Hinweise](THIRD_PARTY_NOTICES.md) sind in der Offline-Da
 - Die Anwendung speichert im Browser keine Entwürfe. **Datei → Entwurf verschlüsselt sichern** erstellt eine passwortgeschützte `.zgn`-Datei mit den Eingaben einschließlich ausgeblendeter Felder, eigener Berufsbilder, ESCO-Kennungen der Auswahl und des erzeugten Wortlauts. Ein starkes, eigenständiges Passwort verwenden. Es gibt keine Wiederherstellung.
 - Zum Öffnen die Datei unter **Datei → Entwurf öffnen** wählen. Falls eine neue Version andere Formulierungen erzeugt, fragt die Anwendung vor der Übernahme. Zum Wiederherstellen des alten Wortlauts die ursprüngliche HTML-Version behalten.
 - **Arbeitsdaten leeren** entfernt die aktuelle Bearbeitung aus dem Tab. Heruntergeladene Entwürfe, CSV-Dateien, unverschlüsselte Word- und PDF-Exporte und Sicherungen bleiben erhalten. Aufbewahrung und Löschung dieser Dateien liegen außerhalb der App.
-- Vor einer betrieblichen Nutzung sind Freigaben für die Inhalte, Prüfung der Datenverarbeitung und ein Löschkonzept erforderlich. Es gibt keine Zugriffsrollen, keinen verbindlichen Freigabeprozess und keine automatische Fristenverwaltung.
+- Kläre vor der Arbeit mit persönlichen Daten, welche Angaben du verwenden darfst, wer Zugriff auf deine Dateien hat und wann du sie löschst. Die App verwaltet keine Zugriffsrechte oder Löschfristen.
 
 ## CSV und Katalogpflege
 
@@ -68,12 +68,12 @@ node --test tests/model.test.mjs
 python3 -B tests/test_esco.py
 ```
 
-Die [Datenbeschreibung](docs/DATENBASIS.md) dokumentiert die Herkunft, Auswahl, Grenzen und den optionalen Neuaufbau mit WorkMCP. Die früheren [Rechercheergebnisse](docs/bestand.json) zählen untersuchte Fremddateien und sind vom aktuellen Produktbestand getrennt.
+Die [Datenbeschreibung](docs/DATENBASIS.md) dokumentiert Herkunft, Auswahl, Grenzen und den optionalen Neuaufbau mit WorkMCP. Die früheren [Rechercheergebnisse](docs/bestand.json) zählen die untersuchten Fremddateien. Welche Inhalte im Generator stecken, zeigt die Tabelle oben.
 
 ## Dokumentation und Betrieb
 
 [Datenbasis und Nachbau](docs/DATENBASIS.md) · [Prüfergebnisse](docs/TESTS.md) · [Funktionsumfang](docs/AUFTRAG.md) · [MIT-Recherche](docs/MIT-QUELLEN.md) · [Vergleich von Prüfern](docs/PRAXISTEST.md)
 
-Die Projektseite nutzt den Stamm von `main` auf GitHub Pages. `.nojekyll` sorgt für die statische Auslieferung der gebauten Datei. Bei eigenen Veröffentlichungen die Anbieterangaben, Projektlinks und Datenschutzhinweise an die tatsächlichen Verhältnisse anpassen.
+GitHub Pages stellt die öffentliche Seite dieses privaten Projekts aus dem Stamm von `main` bereit. `.nojekyll` sorgt für die statische Auslieferung der gebauten Datei.
 
 **Bitte keine Personaldaten oder echten Dateien in Issues, Pull Requests und Screenshots veröffentlichen.** Für Fehlermeldungen die Funktion „Beispiel laden“ oder frei erfundene Daten verwenden.

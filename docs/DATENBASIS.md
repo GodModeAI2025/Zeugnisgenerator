@@ -1,6 +1,6 @@
 # Datenbasis · Deutsch und Englisch
 
-Datenstand 18. Dezember 2026 · [Hinweise zum Projekt](NUTZUNG.md) · [Lizenztexte und Quellen](../THIRD_PARTY_NOTICES.md) · [Prüfergebnisse](TESTS.md) · [Benutzung](../README.md)
+**Privates, nicht kommerzielles Projekt** · Datenstand 18. Dezember 2026 · [Hinweise zum Projekt](NUTZUNG.md) · [Lizenztexte und Quellen](../THIRD_PARTY_NOTICES.md) · [Prüfergebnisse](TESTS.md) · [Benutzung](../README.md)
 
 ## Herkunft je Bestandteil
 

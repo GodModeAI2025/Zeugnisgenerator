@@ -1,5 +1,7 @@
 # Praxistest der Datenquellen
 
+**Privates, nicht kommerzielles Projekt** · [Hinweise zum Projekt](NUTZUNG.md) · [Quellen und Lizenzen](../THIRD_PARTY_NOTICES.md)
+
 **Eine feste Textliste reicht für die Konsistenzprüfung nicht aus.** Ein Treffer kann eine Tätigkeit beschreiben, eine Bewertung wiederholen oder nur Teil einer längeren Formel sein. Der Generator muss die ausgewählte Bewertung unabhängig vom Wortlaut speichern. Bei einem Widerspruch zeigt er die Stelle zur Überprüfung an.
 
 ## Was die Suche in 25 fiktiven Zeugnissen findet

@@ -1,6 +1,6 @@
 # Welche GitHub-Projekte helfen beim Zeugnisgenerator?
 
-Stand 18. Dezember 2026 · [Zählung und Doppelungen](bestand.json) · [Prüfskript](../tools/audit.mjs) · [Projektumfang](AUFTRAG.md) · [Praxistest mit 25 fiktiven Zeugnissen](PRAXISTEST.md)
+**Privates, nicht kommerzielles Projekt** · Stand 18. Dezember 2026 · [Zählung und Doppelungen](bestand.json) · [Prüfskript](../tools/audit.mjs) · [Projektumfang](AUFTRAG.md) · [Praxistest mit 25 fiktiven Zeugnissen](PRAXISTEST.md)
 
 **Von der Recherche zur Anwendung.** Die aktuelle [Datenbasis](DATENBASIS.md) nutzt ausgewählte Rubriken, Strukturangaben und Prüfmerkmale aus fünf MIT-Projekten sowie WorkMCP als Werkzeug für ESCO. Die [vollständigen Hinweise](../THIRD_PARTY_NOTICES.md) dokumentieren die tatsächlich verwendeten Bestandteile. Diese Recherche betrachtet darüber hinaus weitere Kandidaten und frühere Vergleichstests.
 

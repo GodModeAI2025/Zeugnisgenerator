@@ -1,6 +1,6 @@
 # Prüfungen des Zeugnisgenerators
 
-Stand 19. Dezember 2026. Nur erfundene Personendaten. [Datenbasis](DATENBASIS.md) · [Lizenztexte](../THIRD_PARTY_NOTICES.md) · [Untersuchung fremder Prüfer](PRAXISTEST.md)
+**Privates, nicht kommerzielles Projekt** · Stand 19. Dezember 2026 · Nur erfundene Personendaten. [Datenbasis](DATENBASIS.md) · [Lizenztexte](../THIRD_PARTY_NOTICES.md) · [Untersuchung fremder Prüfer](PRAXISTEST.md)
 
 ## Katalog, Modell und Import
 

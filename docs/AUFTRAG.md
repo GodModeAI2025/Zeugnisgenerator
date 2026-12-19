@@ -1,10 +1,10 @@
 # Funktionsumfang des Zeugnisgenerators
 
-Privates, nicht kommerzielles Projekt. [Datenschutz](DATENSCHUTZ.md) · [Nutzung und Quellen](NUTZUNG.md)
+**Privates, nicht kommerzielles Projekt** · [Datenschutz](DATENSCHUTZ.md) · [Hinweise zum Projekt](NUTZUNG.md)
 
 ## Arbeitsablauf
 
-Eine Person in HR erfasst das Beschäftigungsverhältnis manuell oder wählt einen Datensatz aus einer lokalen CSV-Datei. Sie dokumentiert die Stationen, wählt belegbare Aufgaben und trifft die Bewertung selbst. Der Generator setzt daraus einen Entwurf zusammen. Änderungen werden in der Vorschau sichtbar. Vor der Weitergabe prüft HR Inhalt, Aufbau und Ausgabedatei.
+Du kannst mit dem fiktiven Beispiel beginnen, eigene Angaben eintragen oder eine Zeile aus einer lokalen CSV-Datei wählen. Du legst die Stationen an, wählst belegbare Aufgaben aus und entscheidest selbst über die Bewertung. Der Generator zeigt den Entwurf in der Vorschau. Prüfe Inhalt, Aufbau und Ausgabedatei vor der Weitergabe.
 
 Dieses Dokument beschreibt den **Sollumfang**. Die Umsetzung und die Grenzen der jeweiligen Version stehen in der [Projektübersicht](../README.md).
 
@@ -26,9 +26,9 @@ Dieses Dokument beschreibt den **Sollumfang**. Die Umsetzung und die Grenzen der
 
 - [§ 109 GewO](https://www.gesetze-im-internet.de/gewo/__109.html) unterscheidet Angaben zu Tätigkeit und Dauer von der zusätzlichen Beurteilung. Die Formulierung muss klar sein. Eine Software kann die Wahrheit und die Wirkung des konkreten Gesamttexts nicht bescheinigen.
 - Für Ausbildung berücksichtigt das Datenmodell zusätzlich Ziel, vermittelte Fertigkeiten, Kenntnisse und Fähigkeiten nach [§ 16 BBiG](https://www.gesetze-im-internet.de/bbig_2005/__16.html).
-- Die Zufriedenheitsskala ist eine sprachliche Orientierung. Das [BAG-Urteil vom 18. November 2014, 9 AZR 584/13](https://www.bundesarbeitsgericht.de/entscheidung/9-azr-584-13/) behandelt die Bewertung im Einzelfall. Ein festes Fünferschema ist eine Produktentscheidung. Aus einzelnen Wörtern folgt keine verbindliche Note.
+- Die Zufriedenheitsskala ist eine sprachliche Orientierung. Das [BAG-Urteil vom 18. November 2014, 9 AZR 584/13](https://www.bundesarbeitsgericht.de/entscheidung/9-azr-584-13/) behandelt die Bewertung im Einzelfall. Der Generator verwendet zur Orientierung fünf Stufen. Aus einzelnen Wörtern folgt keine verbindliche Note.
 - Für automatisierte Formulierungsvorschläge sind eigene Texte mit dokumentierter Prüfung vorgesehen. [Externe Datenkandidaten](MIT-QUELLEN.md) sind getrennt zu bewerten. Exportierte Entwürfe benötigen Kontrolle und gegebenenfalls eine separate Unterzeichnung.
 
-## Später oder außerhalb des Browserkerns
+## Grenzen des privaten Projekts
 
-Eine Dateiübergabe, eine optionale gemeinsame Sitzung und ein lokaler Änderungsverlauf sind mögliche Erweiterungen. Direkte HR-Systemanbindungen, verbindliche Prozessstatus, SSO, Rechteverwaltung, automatische Erinnerungen, elektronische Unterschriften und externe KI-Dienste sind nicht Teil des Browserkerns.
+Der Entwurf bleibt in deinem Browser. Das Werkzeug ist an kein Personalsystem angeschlossen und bietet keine gemeinsame Bearbeitung, automatische Freigabe, elektronische Unterschrift oder Übermittlung an einen KI-Dienst.
