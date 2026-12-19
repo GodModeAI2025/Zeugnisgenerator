@@ -1,4 +1,6 @@
-# Paket 9 · Zeugnisgenerator
+# Funktionsumfang des Zeugnisgenerators
+
+Privates, nicht kommerzielles Projekt. [Datenschutz](DATENSCHUTZ.md) · [Nutzung und Quellen](NUTZUNG.md)
 
 ## Arbeitsablauf
 

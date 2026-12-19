@@ -1,8 +1,12 @@
 # Quellen und Lizenzhinweise · Third-party notices
 
-Diese Hinweise betreffen die genannten Bestandteile des privaten Zeugnisgenerators. Sie erteilen keine Lizenz für das Gesamtprojekt. Die redaktionellen Bewertungssätze und Musteraufgaben sind eigene Entwürfe. Änderungen an fremden Bestandteilen sind unten beschrieben. Bei Weitergabe der App oder der enthaltenen Daten die zugehörigen Hinweise beibehalten.
+**Privates, nicht kommerzielles Projekt von GodModeAI2025.** Der Zeugnisgenerator steht kostenlos zum Ausprobieren bereit. Die Bewertungssätze und Musteraufgaben wurden für dieses Projekt mit KI-Unterstützung formuliert und enthalten gebräuchliche Zeugnisformeln. Unten steht, welche Daten und Werkzeuge zum Einsatz kommen. Die jeweiligen Lizenzen gelten für die genannten Bestandteile. Diese Hinweise erteilen keine pauschale Lizenz für das Gesamtprojekt.
 
-These notices cover the identified components. They do not license the project as a whole. Assessment wording and curated duties are original drafts. Changes to third-party material are described below. Keep the corresponding notices when redistributing this application or its data.
+[Hinweise zum Projekt](docs/NUTZUNG.md) · [Datenschutz](docs/DATENSCHUTZ.md) · [Impressum](https://godmodeai2025.github.io/MarkZimmermann/)
+
+**Private, non-commercial project by GodModeAI2025.** You can try the generator free of charge. The assessment wording and sample duties were written for this project with AI assistance and include conventional phrases. The entries below describe the data, tools and adaptations. Each licence covers the component it identifies. These notices do not license the project as a whole.
+
+[Privacy](https://godmodeai2025.github.io/Zeugnisgenerator/#privacy) · [Legal notice](https://godmodeai2025.github.io/MarkZimmermann/)
 
 ## ESCO v1.2.1 · © European Union
 
@@ -14,15 +18,17 @@ Bearbeiteter Auszug der europäischen Klassifikation. DE und EN über ESCO-Kennu
 
 Stand / Snapshot 2026-12-18 · [Original](https://esco.ec.europa.eu/) · [Bedingungen, Abschnitt B / Terms, section B](https://esco.ec.europa.eu/en/use-esco/download/privacy-statement) · [Beschluss / Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj) · [API](https://esco.ec.europa.eu/en/use-esco/use-esco-services-api)
 
-Die Daten in daten/esco.json stehen unter den ESCO-Wiederverwendungsbedingungen. Die MIT-Lizenz von WorkMCP bezieht sich auf das Werkzeug. Übernommene ESCO-Inhalte in Dokumenten benötigen einen Quellenhinweis und gegebenenfalls einen Vermerk zur Bearbeitung. Die Quellenangabe bedeutet keine Prüfung oder Billigung durch die Europäische Kommission. Bezeichnungen und Übersetzungen vor der Nutzung kontrollieren.
+Für die Daten in [daten/esco.json](daten/esco.json) gelten die ESCO-Bedingungen. WorkMCP diente zum Abruf der Daten. Seine MIT-Lizenz bezieht sich auf das Werkzeug. Je nach Verwendung den oben genannten Dienst- oder Publikationshinweis beibehalten und Bearbeitungen kennzeichnen. Die Quellenangabe bedeutet keine Prüfung oder Empfehlung durch die Europäische Kommission. Bezeichnungen und Übersetzungen vor der Nutzung kontrollieren.
 
-Data in daten/esco.json are subject to the ESCO reuse terms. WorkMCP's MIT licence covers the tool. Acknowledge ESCO in documents using its content and indicate adaptations where applicable. No review or endorsement by the European Commission is implied. Check labels and translations before use.
+The ESCO terms apply to [daten/esco.json](daten/esco.json). WorkMCP retrieved the data. Its MIT licence covers the tool. Keep the applicable service or publication credit above and identify adaptations. No review or endorsement by the European Commission is implied. Check labels and translations before use.
 
 Weitere Informationen / Further information · [Allgemeiner EU-Rechtehinweis](https://commission.europa.eu/legal-notice_en) · [CC BY 4.0, soweit der allgemeine Hinweis gilt](https://creativecommons.org/licenses/by/4.0/). Die besonderen Bedingungen für ESCO stehen oben. The specific ESCO terms are linked above.
 
 ## MIT
 
-Die Git-Blob-IDs der geprüften Dateien und die vollständigen Lizenztexte stehen auch in [daten/mit.json](daten/mit.json). Full licence texts are also accessible offline under “Quellen & Lizenzen”.
+Dieses private Projekt nutzt Beiträge aus fünf Projekten und das Werkzeug WorkMCP unter der [MIT-Lizenz](https://opensource.org/license/mit). In Kopien und wesentlichen Teilen die Copyright- und Erlaubnisvermerke beibehalten. Die vollständigen Lizenztexte einschließlich Haftungsausschluss stehen auch in [daten/mit.json](daten/mit.json) und in der Offline-Datei unter „Quellen & Lizenzen“.
+
+This private project uses contributions from five projects and the WorkMCP tool under the MIT licence. Retain the copyright and permission notices in copies or substantial portions. Full texts including disclaimers are also accessible offline under “Sources & licences”.
 
 ### [akleemans/zeugnisanalyse](https://github.com/akleemans/zeugnisanalyse/tree/44cd533d00bb50e48626606e369a29c7781d833f)
 

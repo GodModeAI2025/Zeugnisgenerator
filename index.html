@@ -4,11 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="x-dns-prefetch-control" content="off" />
+    <meta
+      name="description"
+      content="Arbeitszeugnisse auf Deutsch und Englisch im Browser entwerfen. Privates, nicht kommerzielles Projekt mit Offline-Datei, Word- und PDF-Ausgabe."
+    />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'sha256-NRgjbeZSKAs6lI40BWM2Yl9zN7NHurVSfn25hWz6KJU=' 'sha256-hxy/dBvdZtgnBu7k85fdtGIqwdMxBW3TuEHUH357vhQ=' 'sha256-YOfT3DUfny6uvpLCPXX8fo62XEZdWAj5c3u1Vx7GDiI=' 'sha256-KSNdLNN6F/SqWFLUH35YAyXEqA2wwnKln3NmZ/WDAfw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <title>Zeugnisgenerator · Entwurf</title>
+    <title>Zeugnisgenerator · Arbeitszeugnisse auf Deutsch und Englisch</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23613bd6'/%3E%3Cpath d='M9 10h14L9 22h14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
@@ -1297,13 +1302,180 @@ summary {
     max-height: 25svh;
   }
 }
+
+/* Project information and public entry point */
+a {
+  color: var(--deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+a:focus-visible {
+  outline: 3px solid #bdb1f2;
+  outline-offset: 3px;
+}
+.identity small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.web-intro,
+.offline,
+.notice-head,
+.notice-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.web-intro {
+  margin-top: 20px;
+  background: #f0edfc;
+  color: #393059;
+  border-radius: 14px;
+  padding: 14px 20px;
+}
+.web-intro + .workspace {
+  padding-top: 20px;
+}
+.web-intro[hidden] + .workspace {
+  padding-top: 30px;
+}
+.web-intro p,
+.offline,
+.notice-foot,
+.foot-actions a {
+  font-size: 13px;
+}
+.web-intro .link {
+  display: inline;
+  min-height: auto;
+  padding: 0;
+  margin-left: 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.offline {
+  flex-shrink: 0;
+  gap: 7px;
+  font-weight: 650;
+  text-decoration: none;
+  padding: 10px 15px;
+  border: 1px solid #dad0fb;
+  border-radius: 10px;
+  background: white;
+}
+.offline:hover {
+  border-color: var(--brand);
+}
+.foot-actions a {
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 620;
+}
+.foot-actions a:hover,
+button.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notice-head,
+.notice-foot {
+  color: var(--deep);
+  font-size: 14px;
+  gap: 8px;
+}
+.notice-head {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 10px;
+}
+.notice-head strong {
+  font-weight: 600;
+}
+.notice-foot {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+}
+.notices .notice-quote {
+  border-left: 3px solid var(--brand);
+  padding: 4px 12px;
+  color: #423574;
+}
+.notices p,
+.notices ul {
+  line-height: 1.6;
+}
+.notices pre {
+  padding-top: 5px;
+}
+dialog.large:has(.notices) .modalhead {
+  position: sticky;
+  top: -1px;
+  padding: 14px 0;
+  margin: -14px 0 0;
+  background: var(--bg);
+  z-index: 1;
+}
+@media (max-width: 860px) {
+  .web-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+  .web-intro p {
+    margin-top: 5px;
+  }
+  .web-intro + .workspace,
+  .web-intro[hidden] + .workspace {
+    padding-top: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .web-intro {
+    margin-top: 14px;
+  }
+  .web-intro .link {
+    margin-left: 0;
+  }
+  .offline {
+    width: 100%;
+    justify-content: center;
+  }
+  .identity {
+    min-width: 0;
+    flex: 1;
+  }
+  .brandmark {
+    flex-shrink: 0;
+  }
+  .identity small {
+    font-size: 11px;
+  }
+  .foot-actions {
+    gap: 3px 14px;
+    justify-content: flex-start;
+  }
+  .foot-actions a {
+    padding: 6px 0;
+  }
+}
+@media (max-width: 375px) {
+  .local {
+    display: none;
+  }
+}
 </style>
   </head>
-  <body>
+  <body spellcheck="false" translate="no">
     <header class="topbar">
       <div class="wrap top">
-        <div class="identity"><span class="brandmark" data-icon="brand"></span>Zeugnisgenerator</div>
-        <span class="local"><i data-icon="lock"></i>Nur lokal</span>
+        <div class="identity">
+          <span class="brandmark" data-icon="brand"></span>
+          <div>Zeugnisgenerator<small id="purpose">Privates, nicht kommerzielles Projekt</small></div>
+        </div>
+        <span class="local"><i data-icon="lock"></i><span id="mode">Im Browser</span></span>
         <div class="actions">
           <button data-do="new" title="Leeren Entwurf beginnen"><i data-icon="plus"></i>Neu</button>
           <button data-do="files"><i data-icon="folder"></i>Datei</button>
@@ -1312,6 +1484,22 @@ summary {
       </div>
     </header>
     <main class="wrap">
+      <aside class="web-intro" hidden>
+        <div>
+          <strong id="introTitle">Arbeitszeugnisse auf Deutsch und Englisch</strong>
+          <p id="introCopy">Hier mit fiktiven Daten testen. Für echte Angaben die Offline-Datei verwenden.</p>
+          <p>
+            <span id="hostingNote"
+              >GitHub Pages protokolliert beim Aufruf die IP-Adresse. Die Eingaben verarbeitet dein
+              Browser.</span
+            >
+            <button class="link" data-do="privacy" id="introInfo">Datenschutz</button>
+          </p>
+        </div>
+        <a class="offline" href="./index.html" download="Zeugnisgenerator.html" referrerpolicy="no-referrer">
+          <i data-icon="download"></i><span id="offlineLabel">Offline-Datei herunterladen</span>
+        </a>
+      </aside>
       <section class="workspace" aria-label="Zeugnis bearbeiten">
         <div class="editor">
           <nav id="steps" aria-label="Zeugnisabschnitte"></nav>
@@ -1338,21 +1526,55 @@ summary {
         </section>
       </section>
       <footer class="foot">
-        <span>Entwurf · Texte fachlich prüfen</span>
+        <span id="reviewNote">Entwurf · Texte fachlich prüfen</span>
         <div class="foot-actions">
           <button class="link" data-do="about">Datenschutz</button>
           <button class="link" data-do="credits">Quellen &amp; Lizenzen</button>
+          <a
+            id="imprint"
+            href="https://godmodeai2025.github.io/MarkZimmermann/"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            >Impressum</a
+          >
+          <a
+            id="repository"
+            href="https://github.com/GodModeAI2025/Zeugnisgenerator"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            >GitHub</a
+          >
         </div>
       </footer>
     </main>
     <dialog id="modal" aria-labelledby="modalHeading"><div id="dialogbody"></div></dialog>
     <div id="toast" role="status" hidden></div>
-    <noscript>Bitte aktiviere JavaScript in deinem Browser. Das Werkzeug arbeitet lokal.</noscript>
+    <noscript>
+      Für den Generator bitte JavaScript aktivieren. GitHub Pages protokolliert beim Seitenaufruf die
+      IP-Adresse.
+      <a
+        href="https://github.com/GodModeAI2025/Zeugnisgenerator/blob/main/docs/DATENSCHUTZ.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+        >Datenschutz</a
+      >
+      ·
+      <a
+        href="https://github.com/GodModeAI2025/Zeugnisgenerator/blob/main/THIRD_PARTY_NOTICES.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+        >Quellen und Lizenzen</a
+      >
+    </noscript>
     <script type="application/json" id="catalog">
 {
   "version": 2,
   "status": "Entwurf ohne fachliche und rechtliche Freigabe",
-  "origin": "Eigene DE/EN-Sätze und Tätigkeiten. Kategorien mit MIT-Quellen abgeglichen. Quelle und Rechte der separaten ESCO-Auswahl siehe esco.json, mit.json und THIRD_PARTY_NOTICES.md.",
+  "origin": "Für dieses Projekt mit KI-Unterstützung formulierte DE/EN-Entwürfe einschließlich gebräuchlicher Zeugnisformeln. Kategorien mit MIT-Quellen abgeglichen. Rechte, Überschneidungen und separate ESCO-Auswahl siehe docs/NUTZUNG.md, mit.json, esco.json und THIRD_PARTY_NOTICES.md.",
   "grades": [
     {
       "grade": 1,
@@ -22691,7 +22913,7 @@ summary {
 </script>
     <script id="model">
 "use strict";
-// Die deutschen und englischen Texte sind eigene, ungeprüfte Formulierungsvorschläge.
+// Projektentwürfe mit KI-Unterstützung und gebräuchlichen Zeugnisformeln. Herkunft siehe docs/NUTZUNG.md.
 const TYPES = {
   end: ["Arbeitszeugnis", "Employment reference"],
   interim: ["Zwischenzeugnis", "Interim reference"],
@@ -23532,9 +23754,18 @@ async function getKey(password, salt) {
     ["encrypt", "decrypt"],
   );
 }
+// A draft may retain adapted ESCO text in a saved profile or a hidden training field.
+function draftPayload(d) {
+  const payload = { draft: validateDraft(d), content: documents(d) };
+  if (usesEsco(d) || d.trainingSources.length || d.library.some((p) => p.esco.length)) {
+    const { publication, version, rights, terms, source, de, en } = esco.meta;
+    payload.escoNotice = { publication, version, rights, terms, source, de, en };
+  }
+  return payload;
+}
 async function seal(d, password) {
   if (password.trim().length < 12) throw Error("Mindestens zwölf Zeichen für das Passwort verwenden.");
-  const data = utf(JSON.stringify({ draft: validateDraft(d), content: documents(d) }));
+  const data = utf(JSON.stringify(draftPayload(d)));
   if (data.length > 3000000) throw Error("Entwurf zu groß. Bitte Logo oder Texte verkleinern.");
   const salt = crypto.getRandomValues(new Uint8Array(16)),
     iv = crypto.getRandomValues(new Uint8Array(12));
@@ -23781,6 +24012,194 @@ function word(d, logoSize) {
   return zip(entries);
 }
 </script>
+    <script id="hinweise">
+"use strict";
+
+// Only fixed links and pinned catalogue metadata belong here. Never use draft data in URLs.
+function projectInfo() {
+  const local = location.protocol === "file:";
+  $(".web-intro").hidden = local;
+  $("#purpose").textContent = tr("Privates, nicht kommerzielles Projekt", "Private, non-commercial project");
+  $("#mode").textContent = local ? "Offline" : tr("Eingaben lokal", "Local editing");
+  $("#introTitle").textContent = tr(
+    "Arbeitszeugnisse auf Deutsch und Englisch",
+    "Employment references in German and English",
+  );
+  $("#introCopy").textContent = tr(
+    "Online bitte mit fiktiven Daten testen. Für echte Angaben die Offline-Datei verwenden.",
+    "Use fictional data online. For personal information, use the offline file.",
+  );
+  $("#introInfo").textContent = tr("Datenschutz", "Privacy");
+  $("#hostingNote").textContent = tr(
+    "GitHub Pages protokolliert beim Aufruf die IP-Adresse. Die Eingaben verarbeitet dein Browser.",
+    "GitHub Pages logs your IP address when you visit. Your browser processes your entries.",
+  );
+  $("#offlineLabel").textContent = tr("Offline-Datei herunterladen", "Download offline file");
+  $("#reviewNote").textContent = tr("Entwurf · Texte fachlich prüfen", "Draft · Review before use");
+  $('.foot [data-do="about"]').textContent = tr("Datenschutz", "Privacy");
+  $('.foot [data-do="credits"]').textContent = tr("Quellen & Lizenzen", "Sources & licences");
+  $("#imprint").textContent = tr("Impressum", "Legal notice");
+}
+
+function outside(url, label) {
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(label)}</a>`;
+}
+
+function openNotice(key, english = draft.lang === "en") {
+  const t = (de, en) => (english ? en : de);
+  const title =
+    key === "privacy" ? t("Datenschutz", "Privacy") : t("Quellen und Lizenzen", "Sources and licences");
+  const language = english ? "en" : "de";
+  const switcher = `<button class="link" data-do="noticeLanguage" data-k="${key}" data-lang="${english ? "de" : "en"}" lang="${english ? "de" : "en"}">${t("English", "Deutsch")}</button>`;
+  const intro = `<div class="notice-head">
+    <strong>${t("Privates, nicht kommerzielles Projekt", "Private, non-commercial project")}</strong>${switcher}
+  </div>`;
+  const links = `<p class="small">${t("Externe Links öffnen eine andere Seite in einem neuen Tab.", "External links open another site in a new tab.")}</p>`;
+  const footer = `<div class="notice-foot"><button class="link" data-do="close">${t("Schließen", "Close")}</button>
+    ${outside($("#imprint").href, t("Impressum und Kontakt", "Legal notice and contact"))}</div>`;
+  show(
+    title,
+    `<div class="notices" lang="${language}">${intro}${key === "privacy" ? privacyText(t) : licenceText(t)}${links}${footer}</div>`,
+    true,
+  );
+  $("#modalHeading").lang = language;
+  // Set text directly so the HTML parser cannot normalise original CRLF line endings.
+  if (key === "licences") {
+    modal.querySelectorAll(".notices pre").forEach((pre, i) => {
+      pre.textContent = mit.projects[i].licenseText;
+    });
+  }
+  $(".modalhead button").setAttribute("aria-label", t("Schließen", "Close"));
+  $(".modalhead button").focus({ preventScroll: true });
+}
+
+function privacyText(t) {
+  const hosting = outside(
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection",
+    "GitHub Pages",
+  );
+  const privacy = outside(
+    "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    t("Datenschutz bei GitHub", "GitHub Privacy Statement"),
+  );
+  const contact = outside(
+    $("#imprint").href,
+    t("Impressum mit Kontaktdaten", "Legal notice and contact details"),
+  );
+  const gdpr = outside(
+    "https://eur-lex.europa.eu/eli/reg/2016/679/oj/" + t("deu", "eng"),
+    t("DSGVO", "GDPR"),
+  );
+  return `<p>${t(
+    "Der Generator verarbeitet deine Eingaben im aktuellen Tab. Er sendet weder Zeugnisdaten noch Dateien oder Passwörter an den Anbieter, GitHub, WorkMCP oder einen KI-Dienst.",
+    "The generator processes entries in the current tab. It sends no reference data, files or passwords to the operator, GitHub, WorkMCP or an AI service.",
+  )}</p>
+  <h3>${t("Online aufrufen oder offline öffnen", "Opening the website or the offline file")}</h3>
+  <p>${t(
+    "Die Projektseite und der Download kommen von GitHub Pages. Beim Abruf erhält GitHub technische Angaben wie IP-Adresse, Zeitpunkt, angeforderte Adresse und Browserinformationen. GitHub protokolliert die IP-Adresse zur Sicherheit auch ohne Anmeldung.",
+    "GitHub Pages serves the project site and download. Requests disclose technical information such as IP address, time, requested URL and browser information to GitHub. GitHub logs the IP address for security even when you are signed out.",
+  )} ${hosting} · ${privacy}</p>
+  <p>${t(
+    "Die heruntergeladene HTML-Datei lässt sich ohne Netz öffnen. Der Generator setzt keine Cookies, bindet keine externen Schriften ein und nutzt keine Webanalyse. Externe Links führen zu den jeweiligen Anbietern.",
+    "The downloaded HTML file opens without a network connection. The generator sets no cookies and loads no external fonts or analytics. Following external links connects you to the linked providers.",
+  )}</p>
+  <h3>${t("Was im Tab und in Dateien steckt", "What the tab and files contain")}</h3>
+  <ul>
+    <li>${t("Name, Unternehmen, Zeiten, Tätigkeiten, Bewertungen und Briefdaten ergeben den Entwurf. Die App liest eine gewählte CSV-Datei zur Auswahl vollständig im Tab. Nur die unterstützten Felder der gewählten Zeile gelangen in den Entwurf.", "Name, company, dates, duties, assessments and letter details form the draft. The app reads the entire selected CSV in this tab for selection. Only supported fields from the chosen row enter the draft.")}</li>
+    <li>${t("Eine mit Passwort verschlüsselte .zgn-Datei enthält auch ausgeblendete Felder, Sprachfassungen, eigene Profile, Quellenkennungen, ein gewähltes Logo und den erzeugten Wortlaut. Das Passwort ist nicht wiederherstellbar.", "A password-encrypted .zgn file also holds hidden fields, language versions, saved profiles, source IDs, any logo and the generated wording. A lost password cannot be recovered.")}</li>
+    <li>${t("Word, Druck und PDF sind unverschlüsselt. Word und Entwurf enthalten das gewählte Logo im Original, möglicherweise mit Bildmetadaten. Bildmetadaten vor der Verwendung entfernen.", "Word, print and PDF output are unencrypted. Word and the draft contain the original logo file, possibly with image metadata. Remove metadata first or use a clean image.")}</li>
+    <li>${t("Die App speichert Entwürfe nicht automatisch. „Datei → Arbeitsdaten leeren“ verwirft die aktuelle Bearbeitung. Downloads, Druckaufträge, Browserwiederherstellung, Erweiterungen und Sicherungen separat prüfen.", "The app does not autosave drafts. “Datei → Arbeitsdaten leeren” clears the current work. Manage downloads, print jobs, browser recovery, extensions and backups separately.")}</li>
+  </ul>
+  <h3>${t("Verantwortung und Kontakt", "Responsibility and contact")}</h3>
+  <p>${t("Für das veröffentlichte Projekt ist die im Impressum genannte Person verantwortlich.", "The person identified in the legal notice is responsible for this published project.")} ${contact}. ${t("Bitte sende keine Personaldaten oder Zeugnisse per E-Mail und veröffentliche sie auch nicht auf GitHub.", "Please do not send personnel data or references by email or post them on GitHub.")}</p>
+  <details><summary>${t("Hosting, Rechtsgrundlage und deine Rechte", "Hosting, legal basis and your rights")}</summary>
+    <p>${t(
+      "Die technisch erforderliche Auslieferung und Absicherung der Seite liegt im berechtigten Interesse des Anbieters (Art. 6 Abs. 1 Buchst. f DSGVO). Ohne Verbindungsdaten ist der Online-Abruf nicht möglich. Der Anbieter führt kein eigenes Zugriffsprotokoll. GitHub verarbeitet technische Daten nach seinen Hinweisen, auch in den USA. Die Dauer hängt von Zweck und gesetzlichen Pflichten ab. Einzelheiten zu Fristen, internationalen Übermittlungen, Garantien und Kontakt stehen bei GitHub.",
+      "Serving and securing the website is in the operator’s legitimate interest (Art. 6(1)(f) GDPR). Online access requires connection data. The operator keeps no separate access logs. GitHub handles technical data according to its statement, including in the US. Retention depends on purpose and legal obligations. GitHub explains retention, international transfers, safeguards and contact options.",
+    )} ${privacy}</p>
+    <p>${t(
+      "Je nach Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit sowie auf Beschwerde bei einer Aufsichtsbehörde. Bei berechtigten Interessen kannst du aus Gründen deiner besonderen Situation widersprechen. Wende dich an den jeweils Verantwortlichen.",
+      "Where applicable, you may request access, correction, erasure, restriction or portability and complain to a supervisory authority. You may object to processing based on legitimate interests on grounds relating to your particular situation. Contact the relevant controller.",
+    )} ${gdpr}</p>
+  </details>
+  <p>${t(
+    "Online bitte nur mit erfundenen Daten testen. Wer echte Daten verarbeitet, muss Berechtigung, Rechtsgrundlage, Informationspflichten, Zugriff und Löschfristen selbst klären. Die App trifft keine Personalentscheidungen und erteilt keine fachliche oder rechtliche Freigabe.",
+    "Please use fictional data online. Anyone handling real data must establish authorisation, a lawful basis, required notices, access controls and retention periods. This app makes no personnel decisions and provides no professional or legal approval.",
+  )}</p>`;
+}
+
+function licenceText(t) {
+  const m = esco.meta;
+  const terms = outside(m.terms, t("ESCO-Bedingungen, Abschnitt B", "ESCO terms, section B"));
+  const decision = outside(
+    "https://eur-lex.europa.eu/eli/dec/2011/833/oj",
+    t("Beschluss 2011/833/EU", "Decision 2011/833/EU"),
+  );
+  const overview = outside(
+    $("#repository").href + "/blob/main/docs/NUTZUNG.md",
+    t("Hinweise zum Projekt", "Project notes (German)"),
+  );
+  const notices = outside(
+    $("#repository").href + "/blob/main/THIRD_PARTY_NOTICES.md",
+    t("Alle Quellen auf GitHub", "All sources on GitHub"),
+  );
+  return `<p>${t(
+    "Der Zeugnisgenerator ist ein persönliches Projekt von GodModeAI2025. Du kannst ihn kostenlos ausprobieren und offline verwenden. Die folgenden Lizenzen gelten jeweils für die genannten Bestandteile. Sie erteilen keine pauschale Lizenz für das Gesamtprojekt.",
+    "GodModeAI2025 shares this personal project for you to try free of charge, online or offline. Each licence below covers the specific data or tool it identifies. These notices do not grant a licence for the project as a whole.",
+  )} ${overview}</p>
+  <h3>${t("Textbausteine und Zeugnisse", "Wording and references")}</h3>
+  <p>${t(
+    "Bewertungen und Musteraufgaben wurden für dieses Projekt mit KI-Unterstützung formuliert. Vier übliche deutsche Zufriedenheitsformeln stehen auch in der Prüfliste. Die Prüfung kontrolliert Eingaben nach festen Regeln. Menschen wählen Aufgaben und Noten und prüfen jedes Zeugnis.",
+    "Assessment wording and sample duties were drafted for this project with AI assistance. Four common German assessment phrases also occur in the checking list. The tool applies fixed checks. People choose duties and grades and must review each reference.",
+  )}</p>
+  <p>${t(
+    "Nur berechtigt verwendete Texte, Personendaten und Logos einfügen. Beim Kopieren aus anderen Quellen die jeweiligen Bedingungen gesondert prüfen. Die App ermittelt keine Rechte an eigenen Eingaben.",
+    "Use only authorised text, personal data and logos. Check the terms of any other sources you copy from. This tool cannot verify rights in user input.",
+  )}</p>
+  <h3>ESCO ${esc(m.version)} · ${esc(m.rights)}</h3>
+  <p lang="en">${esc(m.credit)}</p>
+  <p>${esc(t(m.de, m.en))} ${t("Datenstand", "Snapshot")} ${esc(m.retrieved)}.</p>
+  <p>${t(
+    "Die mit ESCO gekennzeichneten Berufsbilder wurden für dieses Projekt mit WorkMCP abgerufen. Quelle und Änderungen müssen erkennbar bleiben. Die Quellenangabe bedeutet keine Prüfung oder Empfehlung durch die Europäische Kommission.",
+    "WorkMCP retrieved the profiles marked ESCO for this project. Keep the source and changes clearly identified. No review or endorsement by the European Commission is implied.",
+  )}</p>
+  <p>${t(
+    "Bei Übernahme aus ESCO erscheint der folgende Hinweis mit Quelle, Version und Bearbeitung im Zeugnis. Für manuell eingefügte ESCO-Inhalte unter „Brief“ aktivieren. Auch beim Weiterbearbeiten beibehalten.",
+    "Selecting ESCO content adds the notice below with the source, version and adaptation to the reference. For manually inserted ESCO material enable the credit under “Brief”. Keep it when editing further.",
+  )}</p>
+  <p class="notice-quote" lang="en">${esc(m.publication)}</p>
+  <p>${terms} · ${decision} · ${outside("https://esco.ec.europa.eu/", "ESCO")}</p>
+  <p class="small">${t("Ergänzend, soweit anwendbar", "Additional terms where applicable")} · ${outside("https://commission.europa.eu/legal-notice_en", t("EU-Rechtehinweis", "EU legal notice"))} · ${outside("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}</p>
+  <h3>${t("MIT-Projekte und Lizenztexte", "MIT projects and licence terms")}</h3>
+  <p>${t(
+    "Fünf Projekte liefern Rubriken, Suchbegriffe und kurze Prüfhilfen. WorkMCP diente zum Aufbau des Katalogs. Die Einträge unten zeigen, was aus welchem Projekt stammt. Bei Kopien oder wesentlichen Teilen die jeweiligen Copyright- und Erlaubnisvermerke beibehalten. Für die ESCO-Daten gelten die oben verlinkten Bedingungen.",
+    "Five projects contributed categories, search terms and short wording checks. WorkMCP helped build the catalogue. Each entry below describes the contribution and includes its licence. Retain the copyright and permission notices in copies or substantial portions. The terms linked above apply to the ESCO data.",
+  )} ${notices}</p>
+  ${mit.projects
+    .map((p) => {
+      const base = "https://github.com/" + p.repo;
+      const files = Object.keys(p.files)
+        .map((path) => outside(base + "/blob/" + p.ref + "/" + path, path))
+        .join(" · ");
+      return `<details><summary>${esc(p.repo)} · MIT</summary>
+      <p>${esc(t(p.de, p.en))}</p>
+      <p class="small">${outside(base + "/tree/" + p.ref, "Commit " + p.ref.slice(0, 12))} · ${files}</p>
+      <pre lang="en"></pre></details>`;
+    })
+    .join("")}`;
+}
+
+function noticeFromLink() {
+  const routes = new Map([
+    ["#datenschutz", ["privacy", false]],
+    ["#privacy", ["privacy", true]],
+    ["#lizenzen", ["licences", false]],
+    ["#licences", ["licences", true]],
+  ]);
+  const target = routes.get(location.hash);
+  if (target && !$("#modal").open) openNotice(...target);
+}
+</script>
     <script id="app">
 "use strict";
 const $ = (s) => document.querySelector(s),
@@ -23831,7 +24250,7 @@ function getPath(key) {
 }
 function input(k, label, wide = false, type = "text", placeholder = "") {
   const val = esc(getPath(k)),
-    attrs = `data-field="${k}" placeholder="${esc(placeholder)}"`;
+    attrs = `autocomplete="off" data-field="${k}" placeholder="${esc(placeholder)}"`;
   const control =
     type === "area"
       ? `<textarea ${attrs} rows="3" maxlength="16000">${val}</textarea>`
@@ -24043,33 +24462,6 @@ function useExtras() {
   closeModal();
   return true;
 }
-function credits() {
-  const m = esco.meta;
-  show(
-    tr("Quellen und Lizenzen", "Sources and licences"),
-    `<div class="notices">
-    <h3>${tr("Eigene Texte", "Original wording")}</h3>
-    <p>${tr("Die Bewertungsformulierungen und die redaktionellen Musterprofile sind für diesen Generator geschrieben. Die Überschriften greifen auf die unten genannten Projekte zurück. Formeln dienen als Prüfhilfe. Eine fachliche oder rechtliche Freigabe steht aus.", "The assessment wording and curated job profiles were written for this tool. Categories draw on the projects below. Phrases help check free text. Professional and legal review is pending.")}</p>
-    <h3>ESCO ${esc(m.version)} · ${esc(m.rights)}</h3>
-    <p lang="en">${esc(m.credit)}</p><p>${esc(tr(m.de, m.en))} ${tr("Stand", "Snapshot")} ${esc(m.retrieved)}.</p>
-    <p>${tr("Wiederverwendung nach Beschluss 2011/833/EU und den ESCO-Bedingungen, Abschnitt B. Bei Übernahme wird der Quellenhinweis mit ins Zeugnis geschrieben. Keine Billigung durch die Kommission.", "Reuse under Decision 2011/833/EU and section B of the ESCO conditions. Using ESCO content adds the publication credit to the reference. No endorsement by the Commission.")}</p>
-    <p class="small">${esc(m.terms)}</p>
-    <p class="small">${tr("Ergänzend, soweit anwendbar", "Additional terms where applicable")} · https://commission.europa.eu/legal-notice_en · https://creativecommons.org/licenses/by/4.0/</p>
-    <h3>${tr("MIT-Projekte und Lizenztexte", "MIT projects and licence terms")}</h3>
-    <p>${tr("Die Hinweise gelten für die jeweiligen Bestandteile. Die ESCO-Daten haben eigene Bedingungen.", "Notices cover the respective components. Separate terms apply to ESCO data.")}</p>
-    ${mit.projects
-      .map(
-        (p) => `<details><summary>${esc(p.repo)} · MIT</summary>
-      <p>${esc(tr(p.de, p.en))}</p><p class="small">https://github.com/${esc(p.repo)}/tree/${esc(p.ref)}</p>
-      <pre lang="en">${esc(p.licenseText)}</pre></details>`,
-      )
-      .join("")}
-    <p class="small">${tr("Nur rechtmäßig nutzbare eigene Ergänzungen, Logos und CSV-Daten verwenden. Die App prüft deren Herkunft nicht.", "Use only text, logos and CSV data you are authorised to use. The app does not verify their origin.")}</p>
-    </div>`,
-    true,
-  );
-}
-
 function letter() {
   return (
     titlebar("Brief & Unterschrift") +
@@ -24081,15 +24473,17 @@ function letter() {
     ${
       usesEsco({ ...draft, manualCredit: false })
         ? `<span class="small wide">${tr("ESCO-Quelle wird bei den übernommenen Angaben automatisch genannt.", "An ESCO credit is included automatically for the selected content.")}</span>`
-        : tick(
-            "manualCredit",
-            tr(
-              "ESCO-Quelle bei manuell eingefügten ESCO-Texten nennen",
-              "Credit ESCO for manually pasted ESCO content",
-            ),
-          )
+        : ""
     }
+    ${tick(
+      "manualCredit",
+      tr(
+        "ESCO-Quelle bei manuell eingefügten ESCO-Texten nennen",
+        "Credit ESCO for manually pasted ESCO content",
+      ),
+    )}
     <div class="wide row"><label>Logo (optional, PNG oder JPEG)<input type="file" id="logo" accept="image/png,image/jpeg"></label>${draft.logo ? '<button class="link danger" data-do="removeLogo">Entfernen</button>' : ""}</div>
+    <p class="small wide">Nur freigegebene Logos ohne private Bildmetadaten verwenden. Word und Entwurf enthalten die Originaldatei.</p>
     ${tick("closing", "Dank und gute Wünsche hinzufügen")}
     ${tick("cover", "Anschreiben beilegen")}
     ${draft.cover ? input("recipient", "Postanschrift einschließlich Name", true, "area") : ""}
@@ -24146,6 +24540,7 @@ function preview() {
   $("#wordcount").textContent = wrap.innerText.trim().split(/\s+/).length + " Wörter";
 }
 function render() {
+  projectInfo();
   renderEditor();
   $("#lang").innerHTML = Object.entries({ de: "DE", en: "EN", both: "Beide" })
     .map(([k, v]) => `<button data-do="lang" data-k="${k}" aria-pressed="${draft.lang === k}">${v}</button>`)
@@ -24456,6 +24851,7 @@ function csvDialog() {
   show(
     "Person aus CSV übernehmen",
     `<p>Wähle eine lokale UTF-8-Datei mit Semikolon, Komma oder Tabulator. „Name“ oder „Vorname“ und „Nachname“ sind erforderlich.</p>
+    <p>Die gesamte Datei wird im Tab gelesen. Bitte nur berechtigte Daten verwenden. Gespeichert wird im Entwurf nur die Auswahl.</p>
     <p class="small">Optional sind Unternehmen, Beginn, Ende, Funktion, Aufgaben, Funktion_EN und Aufgaben_EN. Daten als TT.MM.JJJJ oder JJJJ-MM-TT angeben.</p>
     <button class="link" data-do="csvDemo">${icon("download")}Beispiel-CSV herunterladen</button>
     <label>CSV-Datei<input type="file" id="csvInput" accept=".csv,text/csv,.tsv"></label>
@@ -24482,7 +24878,7 @@ function passwordDialog(save) {
   show(
     save ? "Verschlüsselt sichern" : "Entwurf öffnen",
     (save
-      ? "<p>Eine lokale Datei enthält alle Entwurfsfelder, auch ausgeblendete Sprachfassungen und Bewertungen. Das Passwort kann nicht zurückgesetzt werden.</p>"
+      ? "<p>Die verschlüsselte Datei enthält alle Felder, auch ausgeblendete Sprachfassungen, Bewertungen, Profile, Logo und Wortlaut. Das Passwort kann nicht zurückgesetzt werden.</p>"
       : '<label>Verschlüsselte Datei<input type="file" id="encrypted" accept=".zgn"></label>') +
       `<label>Passwort${save ? " (mindestens 12 Zeichen)" : ""}<input id="pw" autocomplete="off" type="password"></label>` +
       (save ? '<label>Passwort wiederholen<input id="pw2" type="password" autocomplete="off"></label>' : "") +
@@ -24609,10 +25005,11 @@ async function action(btn) {
       window.print();
       return;
     case "about":
-      show(
-        "Datenschutz und Hinweise",
-        "<p>Diese Datei arbeitet ohne Backend, KI-Dienst oder automatische Speicherung. Änderungen gelten im aktuellen Tab. Eigene Berufsbilder gehören zum Entwurf.</p><p>Unter „Datei“ lässt sich der Entwurf verschlüsselt sichern oder der Tab leeren. Bereits gespeicherte Dateien, Druckaufträge und Browser-Sicherungen musst du separat verwalten.</p><p>Die Mustertexte sind eigene Entwürfe. Die Prüfung deckt ausgewählte Eingabefehler, Notenabstände und mögliche Unklarheiten ab. Sie bewertet keine Person und erteilt keine Freigabe.</p>",
-      );
+    case "privacy":
+      openNotice("privacy");
+      return;
+    case "noticeLanguage":
+      openNotice(k, btn.dataset.lang === "en");
       return;
     case "lang":
       draft.lang = k;
@@ -24656,7 +25053,7 @@ async function action(btn) {
       library(picker.i, true);
       return;
     case "credits":
-      credits();
+      openNotice("licences");
       return;
     case "replaceTasks":
     case "applyRole":
@@ -24783,6 +25180,8 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 render();
+noticeFromLink();
+window.addEventListener("hashchange", noticeFromLink);
 </script>
   </body>
 </html>

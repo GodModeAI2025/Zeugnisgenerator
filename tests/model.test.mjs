@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -26,7 +27,7 @@ test("Die HTML-Datei enthält exakt den extern gepflegten Musterkatalog", () => 
 const sources = ["model", "files"].map((k) => html.split('<script id="' + k + '">')[1].split("</script>")[0]);
 const api = runInNewContext(
   sources.join("\n") +
-    "\n;({blank,sample,documents,review,parseCSV,seal,unseal,word,fromRole,ROLES,LEVELS,CRITERIA,TYPES,GROUPS,validateDraft,upgradeLegacy,active,applyProfile,asProfile,findProfiles,criterionTerms,usesEsco,wording,esco,mit,catalogue,extraIds})",
+    "\n;({blank,sample,documents,review,parseCSV,seal,unseal,draftPayload,word,fromRole,ROLES,LEVELS,CRITERIA,TYPES,GROUPS,validateDraft,upgradeLegacy,active,applyProfile,asProfile,findProfiles,criterionTerms,usesEsco,wording,esco,mit,catalogue,extraIds})",
   { document, crypto, TextEncoder, TextDecoder, atob, btoa, Blob },
 );
 const { sample, documents, review, parseCSV } = api;
@@ -189,6 +190,24 @@ test("Keine aktiven Netzwerkressourcen und keine Browserdatenbank im Generator",
   );
   assert.match(html, /connect-src 'none'/);
 });
+test("Die HTML-Datei erlaubt nur die vier mitgelieferten Skripte und setzt keinen Referrer", () => {
+  const expected = [...html.matchAll(/<script id="([^"]+)">([\s\S]*?)<\/script>/g)];
+  assert.deepEqual(
+    expected.map(([, id]) => id),
+    ["model", "files", "hinweise", "app"],
+  );
+  const permitted = html.match(/script-src ([^;]+)/)[1].split(" ");
+  assert.deepEqual(
+    permitted,
+    expected.map(
+      ([, , src]) =>
+        "'sha256-" + createHash("sha256").update(src.replace(/\r\n?/g, "\n")).digest("base64") + "'",
+    ),
+  );
+  assert.match(html, /name="referrer" content="no-referrer"/);
+  assert.match(html, /<body spellcheck="false" translate="no">/);
+  assert.match(html, /Privates, nicht kommerzielles Projekt/);
+});
 
 test("Zusatzformeln werden je Fundstelle höchstens einmal berücksichtigt, auch bei Zeilenwechsel", () => {
   const d = sample();
@@ -283,6 +302,26 @@ test("Alle 300 Paare sind über Stufen, Varianten und Zeitformen tatsächlich er
           }
         }
   assert.equal(seen.size, 300);
+});
+test("Überschneidungen des Katalogs mit den kurzen Prüfformeln sind dokumentiert", () => {
+  const signals = new Set(api.mit.cues.phrases.map((p) => p.phrase));
+  const hits = [];
+  for (const criterion of api.catalogue.criteria) {
+    for (const v of criterion.variants) {
+      for (const [variant, pair] of [
+        ["A", v],
+        ["B", v.alternative],
+      ]) {
+        for (const lang of ["de", "en"]) {
+          if (signals.has(pair[lang])) hits.push([criterion.id, v.grade, variant, lang]);
+        }
+      }
+    }
+  }
+  assert.deepEqual(
+    hits,
+    [1, 2, 3, 4].map((n) => ["total", n, "A", "de"]),
+  );
 });
 test("Zusatzbewertungen bleiben optional, Führungsmerkmale an Führungsaufgaben gebunden", () => {
   const d = sample();
@@ -428,6 +467,46 @@ test("Wissen bleibt von Tätigkeiten getrennt und wird nur für Ausbildung angeb
   assert.ok(txt(d).includes(api.esco.meta.publication));
   d.kind = "interim";
   assert.doesNotMatch(txt(d), /ESCO/);
+});
+test("Quellennachweis bleibt bei verdeckten ESCO-Feldern innerhalb des verschlüsselten Entwurfs", async () => {
+  const d = sample();
+  assert.ok(!("escoNotice" in api.draftPayload(d)));
+  const p = api.asProfile(
+    api.esco.roles.find((x) => x.code === "2166.3.1"),
+    "esco",
+  );
+  const item = sample();
+  api.applyProfile(item, 0, p, [p.tasks.findIndex((t) => t.kind === "skill")], { title: true });
+  const { from, to, ...saved } = item.jobs[0];
+  d.library.push(saved);
+  const assertSource = () => {
+    const payload = api.draftPayload(d);
+    for (const key of ["publication", "version", "rights", "terms", "source", "de", "en"])
+      assert.equal(payload.escoNotice[key], api.esco.meta[key]);
+    assert.ok(!JSON.stringify(payload.content).includes(api.esco.meta.publication));
+  };
+  assertSource();
+  const secret = "Nur für den Testentwurf";
+  const sealed = await api.seal(d, secret);
+  assert.doesNotMatch(sealed, /ESCO|European Commission|Mira Bergmann/);
+  assert.equal((await api.unseal(sealed, secret)).library[0].role, saved.role);
+  d.library = [];
+  d.kind = "training";
+  api.applyProfile(d, 0, p, [p.tasks.findIndex((t) => t.kind === "knowledge")]);
+  d.kind = "end";
+  assertSource();
+});
+test("Manuelle ESCO-Angabe bleibt nach Entfernung der automatischen Quelle in beiden Sprachen erhalten", () => {
+  const d = sample();
+  d.lang = "both";
+  d.manualCredit = true;
+  const p = api.asProfile(api.esco.roles[0], "esco");
+  api.applyProfile(d, 0, p, [], { title: true });
+  assert.equal(txt(d).split(api.esco.meta.publication).length - 1, 2);
+  api.applyProfile(d, 0, api.asProfile(api.catalogue.roles[1], "curated"), [], { title: true });
+  assert.equal(d.jobs[0].esco.length, 0);
+  assert.equal(txt(d).split(api.esco.meta.publication).length - 1, 2);
+  assert.equal(api.draftPayload(d).escoNotice.terms, api.esco.meta.terms);
 });
 test("Alte Entwürfe behalten ihre Noten. Fremde Felder und manipulierte Kennungen werden abgelehnt", () => {
   const old = JSON.parse(JSON.stringify(sample()));

@@ -4,22 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
+    <meta name="x-dns-prefetch-control" content="off" />
+    <meta
+      name="description"
+      content="Arbeitszeugnisse auf Deutsch und Englisch im Browser entwerfen. Privates, nicht kommerzielles Projekt mit Offline-Datei, Word- und PDF-Ausgabe."
+    />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src __SCRIPT_HASHES__; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <title>Zeugnisgenerator · Entwurf</title>
+    <title>Zeugnisgenerator · Arbeitszeugnisse auf Deutsch und Englisch</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23613bd6'/%3E%3Cpath d='M9 10h14L9 22h14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
     />
     <!-- inline style -->
   </head>
-  <body>
+  <body spellcheck="false" translate="no">
     <header class="topbar">
       <div class="wrap top">
-        <div class="identity"><span class="brandmark" data-icon="brand"></span>Zeugnisgenerator</div>
-        <span class="local"><i data-icon="lock"></i>Nur lokal</span>
+        <div class="identity">
+          <span class="brandmark" data-icon="brand"></span>
+          <div>Zeugnisgenerator<small id="purpose">Privates, nicht kommerzielles Projekt</small></div>
+        </div>
+        <span class="local"><i data-icon="lock"></i><span id="mode">Im Browser</span></span>
         <div class="actions">
           <button data-do="new" title="Leeren Entwurf beginnen"><i data-icon="plus"></i>Neu</button>
           <button data-do="files"><i data-icon="folder"></i>Datei</button>
@@ -28,6 +36,22 @@
       </div>
     </header>
     <main class="wrap">
+      <aside class="web-intro" hidden>
+        <div>
+          <strong id="introTitle">Arbeitszeugnisse auf Deutsch und Englisch</strong>
+          <p id="introCopy">Hier mit fiktiven Daten testen. Für echte Angaben die Offline-Datei verwenden.</p>
+          <p>
+            <span id="hostingNote"
+              >GitHub Pages protokolliert beim Aufruf die IP-Adresse. Die Eingaben verarbeitet dein
+              Browser.</span
+            >
+            <button class="link" data-do="privacy" id="introInfo">Datenschutz</button>
+          </p>
+        </div>
+        <a class="offline" href="./index.html" download="Zeugnisgenerator.html" referrerpolicy="no-referrer">
+          <i data-icon="download"></i><span id="offlineLabel">Offline-Datei herunterladen</span>
+        </a>
+      </aside>
       <section class="workspace" aria-label="Zeugnis bearbeiten">
         <div class="editor">
           <nav id="steps" aria-label="Zeugnisabschnitte"></nav>
@@ -54,21 +78,56 @@
         </section>
       </section>
       <footer class="foot">
-        <span>Entwurf · Texte fachlich prüfen</span>
+        <span id="reviewNote">Entwurf · Texte fachlich prüfen</span>
         <div class="foot-actions">
           <button class="link" data-do="about">Datenschutz</button>
           <button class="link" data-do="credits">Quellen &amp; Lizenzen</button>
+          <a
+            id="imprint"
+            href="https://godmodeai2025.github.io/MarkZimmermann/"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            >Impressum</a
+          >
+          <a
+            id="repository"
+            href="https://github.com/GodModeAI2025/Zeugnisgenerator"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            >GitHub</a
+          >
         </div>
       </footer>
     </main>
     <dialog id="modal" aria-labelledby="modalHeading"><div id="dialogbody"></div></dialog>
     <div id="toast" role="status" hidden></div>
-    <noscript>Bitte aktiviere JavaScript in deinem Browser. Das Werkzeug arbeitet lokal.</noscript>
+    <noscript>
+      Für den Generator bitte JavaScript aktivieren. GitHub Pages protokolliert beim Seitenaufruf die
+      IP-Adresse.
+      <a
+        href="https://github.com/GodModeAI2025/Zeugnisgenerator/blob/main/docs/DATENSCHUTZ.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+        >Datenschutz</a
+      >
+      ·
+      <a
+        href="https://github.com/GodModeAI2025/Zeugnisgenerator/blob/main/THIRD_PARTY_NOTICES.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+        >Quellen und Lizenzen</a
+      >
+    </noscript>
     <!-- inline catalog -->
     <!-- inline mit -->
     <!-- inline esco -->
     <!-- inline model -->
     <!-- inline files -->
+    <!-- inline hinweise -->
     <!-- inline app -->
   </body>
 </html>

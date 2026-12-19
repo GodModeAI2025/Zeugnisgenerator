@@ -17,9 +17,18 @@ async function getKey(password, salt) {
     ["encrypt", "decrypt"],
   );
 }
+// A draft may retain adapted ESCO text in a saved profile or a hidden training field.
+function draftPayload(d) {
+  const payload = { draft: validateDraft(d), content: documents(d) };
+  if (usesEsco(d) || d.trainingSources.length || d.library.some((p) => p.esco.length)) {
+    const { publication, version, rights, terms, source, de, en } = esco.meta;
+    payload.escoNotice = { publication, version, rights, terms, source, de, en };
+  }
+  return payload;
+}
 async function seal(d, password) {
   if (password.trim().length < 12) throw Error("Mindestens zwölf Zeichen für das Passwort verwenden.");
-  const data = utf(JSON.stringify({ draft: validateDraft(d), content: documents(d) }));
+  const data = utf(JSON.stringify(draftPayload(d)));
   if (data.length > 3000000) throw Error("Entwurf zu groß. Bitte Logo oder Texte verkleinern.");
   const salt = crypto.getRandomValues(new Uint8Array(16)),
     iv = crypto.getRandomValues(new Uint8Array(12));

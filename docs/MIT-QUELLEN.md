@@ -49,7 +49,7 @@ Für eine breite deutsch-englische Tätigkeitsbibliothek mit klarer MIT-Freigabe
 - **[atra-consulting/echo](https://github.com/atra-consulting/echo)** ist ein fremder Zeugnisgenerator. Die [Lizenzklausel](https://github.com/atra-consulting/echo/blob/415c171a094bc6557cadd531e1d46a595ae3baa9/README.md) schließt die vier Bausteindateien, Marken und Grafiken ausdrücklich aus. [GodModeAI2025/Echo](https://github.com/GodModeAI2025/Echo) ist das separate Vorbild für die Bedienung im Browser.
 - **[Lintelly/lintelly-hr-deutschland](https://github.com/Lintelly/lintelly-hr-deutschland)** trennt den MIT-Code von den Inhalten unter [CC BY 4.0](https://github.com/Lintelly/lintelly-hr-deutschland/blob/559fd2ba656f35e4afbbd67a37907ec9a73e6f27/LICENSE-INHALTE.md).
 - **[BROCKHAUS-AG/Arbeitszeugnisgenerator](https://github.com/BROCKHAUS-AG/Arbeitszeugnisgenerator)** nennt in der [Projektbeschreibung](https://github.com/BROCKHAUS-AG/Arbeitszeugnisgenerator/blob/8b51202ac74a74eea568720e49d637d9a567a8c3/README.md) GPL 3.0. Der Katalog fällt aus der MIT-Auswahl.
-- Für kommerzielle Textsammlungen und vorhandene Kundenzeugnisse wird keine Übernahme aus der Aufgabenbeschreibung abgeleitet.
+- Fremde Vorlagensammlungen und reale Zeugnisse sind nicht Bestandteil des Generators.
 
 ## So lässt sich das Ergebnis nachprüfen
 

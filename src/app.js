@@ -47,7 +47,7 @@ function getPath(key) {
 }
 function input(k, label, wide = false, type = "text", placeholder = "") {
   const val = esc(getPath(k)),
-    attrs = `data-field="${k}" placeholder="${esc(placeholder)}"`;
+    attrs = `autocomplete="off" data-field="${k}" placeholder="${esc(placeholder)}"`;
   const control =
     type === "area"
       ? `<textarea ${attrs} rows="3" maxlength="16000">${val}</textarea>`
@@ -259,33 +259,6 @@ function useExtras() {
   closeModal();
   return true;
 }
-function credits() {
-  const m = esco.meta;
-  show(
-    tr("Quellen und Lizenzen", "Sources and licences"),
-    `<div class="notices">
-    <h3>${tr("Eigene Texte", "Original wording")}</h3>
-    <p>${tr("Die Bewertungsformulierungen und die redaktionellen Musterprofile sind für diesen Generator geschrieben. Die Überschriften greifen auf die unten genannten Projekte zurück. Formeln dienen als Prüfhilfe. Eine fachliche oder rechtliche Freigabe steht aus.", "The assessment wording and curated job profiles were written for this tool. Categories draw on the projects below. Phrases help check free text. Professional and legal review is pending.")}</p>
-    <h3>ESCO ${esc(m.version)} · ${esc(m.rights)}</h3>
-    <p lang="en">${esc(m.credit)}</p><p>${esc(tr(m.de, m.en))} ${tr("Stand", "Snapshot")} ${esc(m.retrieved)}.</p>
-    <p>${tr("Wiederverwendung nach Beschluss 2011/833/EU und den ESCO-Bedingungen, Abschnitt B. Bei Übernahme wird der Quellenhinweis mit ins Zeugnis geschrieben. Keine Billigung durch die Kommission.", "Reuse under Decision 2011/833/EU and section B of the ESCO conditions. Using ESCO content adds the publication credit to the reference. No endorsement by the Commission.")}</p>
-    <p class="small">${esc(m.terms)}</p>
-    <p class="small">${tr("Ergänzend, soweit anwendbar", "Additional terms where applicable")} · https://commission.europa.eu/legal-notice_en · https://creativecommons.org/licenses/by/4.0/</p>
-    <h3>${tr("MIT-Projekte und Lizenztexte", "MIT projects and licence terms")}</h3>
-    <p>${tr("Die Hinweise gelten für die jeweiligen Bestandteile. Die ESCO-Daten haben eigene Bedingungen.", "Notices cover the respective components. Separate terms apply to ESCO data.")}</p>
-    ${mit.projects
-      .map(
-        (p) => `<details><summary>${esc(p.repo)} · MIT</summary>
-      <p>${esc(tr(p.de, p.en))}</p><p class="small">https://github.com/${esc(p.repo)}/tree/${esc(p.ref)}</p>
-      <pre lang="en">${esc(p.licenseText)}</pre></details>`,
-      )
-      .join("")}
-    <p class="small">${tr("Nur rechtmäßig nutzbare eigene Ergänzungen, Logos und CSV-Daten verwenden. Die App prüft deren Herkunft nicht.", "Use only text, logos and CSV data you are authorised to use. The app does not verify their origin.")}</p>
-    </div>`,
-    true,
-  );
-}
-
 function letter() {
   return (
     titlebar("Brief & Unterschrift") +
@@ -297,15 +270,17 @@ function letter() {
     ${
       usesEsco({ ...draft, manualCredit: false })
         ? `<span class="small wide">${tr("ESCO-Quelle wird bei den übernommenen Angaben automatisch genannt.", "An ESCO credit is included automatically for the selected content.")}</span>`
-        : tick(
-            "manualCredit",
-            tr(
-              "ESCO-Quelle bei manuell eingefügten ESCO-Texten nennen",
-              "Credit ESCO for manually pasted ESCO content",
-            ),
-          )
+        : ""
     }
+    ${tick(
+      "manualCredit",
+      tr(
+        "ESCO-Quelle bei manuell eingefügten ESCO-Texten nennen",
+        "Credit ESCO for manually pasted ESCO content",
+      ),
+    )}
     <div class="wide row"><label>Logo (optional, PNG oder JPEG)<input type="file" id="logo" accept="image/png,image/jpeg"></label>${draft.logo ? '<button class="link danger" data-do="removeLogo">Entfernen</button>' : ""}</div>
+    <p class="small wide">Nur freigegebene Logos ohne private Bildmetadaten verwenden. Word und Entwurf enthalten die Originaldatei.</p>
     ${tick("closing", "Dank und gute Wünsche hinzufügen")}
     ${tick("cover", "Anschreiben beilegen")}
     ${draft.cover ? input("recipient", "Postanschrift einschließlich Name", true, "area") : ""}
@@ -362,6 +337,7 @@ function preview() {
   $("#wordcount").textContent = wrap.innerText.trim().split(/\s+/).length + " Wörter";
 }
 function render() {
+  projectInfo();
   renderEditor();
   $("#lang").innerHTML = Object.entries({ de: "DE", en: "EN", both: "Beide" })
     .map(([k, v]) => `<button data-do="lang" data-k="${k}" aria-pressed="${draft.lang === k}">${v}</button>`)
@@ -672,6 +648,7 @@ function csvDialog() {
   show(
     "Person aus CSV übernehmen",
     `<p>Wähle eine lokale UTF-8-Datei mit Semikolon, Komma oder Tabulator. „Name“ oder „Vorname“ und „Nachname“ sind erforderlich.</p>
+    <p>Die gesamte Datei wird im Tab gelesen. Bitte nur berechtigte Daten verwenden. Gespeichert wird im Entwurf nur die Auswahl.</p>
     <p class="small">Optional sind Unternehmen, Beginn, Ende, Funktion, Aufgaben, Funktion_EN und Aufgaben_EN. Daten als TT.MM.JJJJ oder JJJJ-MM-TT angeben.</p>
     <button class="link" data-do="csvDemo">${icon("download")}Beispiel-CSV herunterladen</button>
     <label>CSV-Datei<input type="file" id="csvInput" accept=".csv,text/csv,.tsv"></label>
@@ -698,7 +675,7 @@ function passwordDialog(save) {
   show(
     save ? "Verschlüsselt sichern" : "Entwurf öffnen",
     (save
-      ? "<p>Eine lokale Datei enthält alle Entwurfsfelder, auch ausgeblendete Sprachfassungen und Bewertungen. Das Passwort kann nicht zurückgesetzt werden.</p>"
+      ? "<p>Die verschlüsselte Datei enthält alle Felder, auch ausgeblendete Sprachfassungen, Bewertungen, Profile, Logo und Wortlaut. Das Passwort kann nicht zurückgesetzt werden.</p>"
       : '<label>Verschlüsselte Datei<input type="file" id="encrypted" accept=".zgn"></label>') +
       `<label>Passwort${save ? " (mindestens 12 Zeichen)" : ""}<input id="pw" autocomplete="off" type="password"></label>` +
       (save ? '<label>Passwort wiederholen<input id="pw2" type="password" autocomplete="off"></label>' : "") +
@@ -825,10 +802,11 @@ async function action(btn) {
       window.print();
       return;
     case "about":
-      show(
-        "Datenschutz und Hinweise",
-        "<p>Diese Datei arbeitet ohne Backend, KI-Dienst oder automatische Speicherung. Änderungen gelten im aktuellen Tab. Eigene Berufsbilder gehören zum Entwurf.</p><p>Unter „Datei“ lässt sich der Entwurf verschlüsselt sichern oder der Tab leeren. Bereits gespeicherte Dateien, Druckaufträge und Browser-Sicherungen musst du separat verwalten.</p><p>Die Mustertexte sind eigene Entwürfe. Die Prüfung deckt ausgewählte Eingabefehler, Notenabstände und mögliche Unklarheiten ab. Sie bewertet keine Person und erteilt keine Freigabe.</p>",
-      );
+    case "privacy":
+      openNotice("privacy");
+      return;
+    case "noticeLanguage":
+      openNotice(k, btn.dataset.lang === "en");
       return;
     case "lang":
       draft.lang = k;
@@ -872,7 +850,7 @@ async function action(btn) {
       library(picker.i, true);
       return;
     case "credits":
-      credits();
+      openNotice("licences");
       return;
     case "replaceTasks":
     case "applyRole":
@@ -999,3 +977,5 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 render();
+noticeFromLink();
+window.addEventListener("hashchange", noticeFromLink);

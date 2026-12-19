@@ -1,12 +1,12 @@
 # Datenbasis · Deutsch und Englisch
 
-Stand 18. Dezember 2026 · [Lizenztexte und Quellen](../THIRD_PARTY_NOTICES.md) · [Prüfergebnisse](TESTS.md) · [Benutzung](../README.md)
+Datenstand 18. Dezember 2026 · [Hinweise zum Projekt](NUTZUNG.md) · [Lizenztexte und Quellen](../THIRD_PARTY_NOTICES.md) · [Prüfergebnisse](TESTS.md) · [Benutzung](../README.md)
 
 ## Herkunft je Bestandteil
 
 | Bestandteil | Herkunft und Verarbeitung | Grenze |
 | --- | --- | --- |
-| [Bewertungen und Musterprofile](../daten/katalog.json) | Für dieses Projekt verfasste deutsche und englische Entwürfe. Zahl, Reihenfolge und Abstufung liegen im eigenen Modell. | Kein Bezug zu einer bestimmten Person. Keine arbeitsrechtliche oder sprachliche Abnahme. |
+| [Bewertungen und Musterprofile](../daten/katalog.json) | Für dieses Projekt mit KI-Unterstützung verfasste deutsche und englische Entwürfe, darunter gebräuchliche Zeugnisformeln. Zahl, Reihenfolge und Abstufung liegen im eigenen Modell. | Kein Bezug zu einer bestimmten Person. Keine arbeitsrechtliche oder sprachliche Abnahme. |
 | [Rubriken und Prüfmerkmale](../daten/mit.json) | Extraktion ausgewählter Strukturangaben und kurzer Prüfsignale aus fünf MIT-Projekten. Der sechste Eintrag dokumentiert WorkMCP. | Keine fremden Zeugnisvorlagen, Interpretationstabellen, automatischen Noten oder Kündigungsgründe. |
 | [Berufsklassifikation](../daten/esco.json) | Bearbeiteter Auszug aus ESCO v1.2.1 der Europäischen Kommission. Gemeinsame Konzeptkennungen verbinden Deutsch und Englisch. | Die ESCO-Wiederverwendungsbedingungen gelten separat. Die Angaben sind Vorschläge zur Auswahl und belegen keine Tätigkeit. |
 | [WorkMCP](https://github.com/GodModeAI2025/WorkMCP/tree/84f463dbf72d61da1e6f80b5194d84e32f8e2a35) | Der festgelegte MIT-Stand stellt HTTP-Client, Versionierung, Such- und Berufsnormalisierung für den Neuaufbau bereit. | Keine personenbezogenen Anfragen, kein MCP-Server und keine Laufzeitverbindung aus der HTML-Datei. |
@@ -24,7 +24,7 @@ Stand 18. Dezember 2026 · [Lizenztexte und Quellen](../THIRD_PARTY_NOTICES.md) 
 
 Die 59 Zuordnungen in `mit.json → topics` verbinden die Quellrubriken mit Kriterien oder Dokumentabschnitten. Mehrere Rubriken können auf dasselbe Kriterium zeigen. Bei optionalen Kriterien dienen die Begriffe als zusätzliche Suchwörter. `cues` enthält die kurzen deutschen Prüfsignale. Der englische Abgleich verwendet eigene Bewertungsformulierungen im Kontext der übertragenen Aufgaben. Ein Treffer ändert keine Note.
 
-Die [ursprüngliche Recherche](MIT-QUELLEN.md) umfasst weitere Projekte. Klotzkette wurde nur für einen getrennten [Praxistest](PRAXISTEST.md) mit fiktiven Fällen betrachtet. Die Testakten sind kein Bestandteil der App. Ausgeschlossen sind unter anderem kommerzielle Bausteinkataloge, Inhalte mit abweichenden Nutzungsbeschränkungen, fremde Markenbilder, reale Zeugnisse, Stellenanzeigen, BERUFENET-Texte und O*NET-Inhalte. Die Publikation eines Projekts auf GitHub genügt als Rechtebeleg für fremde Daten nicht.
+Die [ursprüngliche Recherche](MIT-QUELLEN.md) umfasst weitere Projekte. Klotzkette wurde nur für einen getrennten [Praxistest](PRAXISTEST.md) mit fiktiven Fällen betrachtet. Die Testakten sind kein Bestandteil der App. Ausgeschlossen sind unter anderem fremde Vorlagensammlungen, Inhalte mit abweichenden Nutzungsbeschränkungen, fremde Markenbilder, reale Zeugnisse, Stellenanzeigen, BERUFENET-Texte und O*NET-Inhalte. Die Publikation eines Projekts auf GitHub genügt als Rechtebeleg für fremde Daten nicht.
 
 ## ESCO v1.2.1
 
@@ -51,13 +51,13 @@ Die Aufbereitung umfasst mechanische Prüfungen und redaktionelle Stichproben. S
 - `essential` und `optional` enthalten numerische Indizes in `skills` derselben Datei. Die Indizes können sich bei einem Neuaufbau ändern. Als dauerhafte Referenz dient `skills[].id` mit `meta.prefix + "skill/"`. Die Anwendung speichert im Entwurf die Kennungen und die bearbeiteten Texte.
 - `skills[].de` und `skills[].en` sind die normalisierten ESCO-Bezeichnungen. Nur praktische Fähigkeiten erhalten zusätzlich `duty.de` und `duty.en`. Wissensgebiete werden bei einer Ausbildung getrennt in die erworbenen Kenntnisse eingefügt.
 - `katalog.json` enthält eigene Sprachpaare mit `[Gegenwart/Vergangenheit]` und `~` für den gewählten Personenbezug. `alternative` ist eine zweite Formulierung zur gleichen Note. Der aktive Personenbezug wird unabhängig von der Schreibweise für Personengruppen gesetzt.
-- [tools/datenstand.json](../tools/datenstand.json) enthält SHA-256-Prüfsummen für die zwei extern abgeleiteten Dateien. [daten/mit.json](../daten/mit.json) dokumentiert außerdem Commits, Git-Blob-IDs, Verwendungszweck und Lizenztexte. Die in der App sichtbaren MIT-Texte enthalten die vollständigen Hinweise der geprüften Versionen.
+- [tools/datenstand.json](../tools/datenstand.json) enthält SHA-256-Prüfsummen für die zwei extern abgeleiteten Dateien. [daten/mit.json](../daten/mit.json) dokumentiert außerdem Commits, Git-Blob-IDs, Verwendungszweck und Lizenztexte. Die in der App sichtbaren MIT-Texte enthalten die vollständigen Hinweise der geprüften Versionen. Vier kurze, gebräuchliche deutsche Beurteilungsformeln im Katalog sind auch in den Prüfsignalen enthalten. [Abgleich der Formulierungen](TESTS.md#herkunft-und-wiederholbarkeit)
 
 ### Quellen im fertigen Dokument
 
 Automatisch übernommenes ESCO-Material erzeugt in jeder betroffenen Zeugnisfassung einen Publikationsvermerk mit Version, Herkunft und Bearbeitung. Er steht nach der Unterschrift. Das Anschreiben hat keinen Vermerk. Manuelle Änderungen können weiterhin Bearbeitungen sein, deshalb bleiben die Herkunftskennungen erhalten. Beim Ersetzen einer Funktion oder einer vollständigen Aufgabenliste über den Katalog werden deren Kennungen entsprechend ersetzt. Bei selbst gemerkten Profilen wird der Herkunftsvermerk vorsorglich für das ganze Profil übernommen.
 
-Frei eingegebene Texte, manuell eingefügte ESCO-Auszüge und CSV-Inhalte kann die Anwendung nicht verlässlich einer Quelle zuordnen. In diesem Fall gibt es unter **Brief** einen manuellen ESCO-Vermerk. Rechte an eigenen Ergänzungen sowie Anforderungen an das konkrete Zeugnis gesondert beurteilen. Für ausschließlich eigene Formulierungen und redaktionelle Musterprofile erscheint standardmäßig kein ESCO-Vermerk.
+Frei eingegebene Texte, manuell eingefügte ESCO-Auszüge und CSV-Inhalte kann die Anwendung nicht verlässlich einer Quelle zuordnen. In diesem Fall gibt es unter **Brief** einen manuellen ESCO-Vermerk. Er bleibt unabhängig von der automatischen Zuordnung aktiv. Beim verschlüsselten Sichern werden Quellenangaben auch für ausgeblendete Ausbildungsdaten und gemerkte Profile mit ESCO-Herkunft im verschlüsselten Teil bewahrt. Rechte an eigenen Ergänzungen sowie Anforderungen an das konkrete Zeugnis gesondert beurteilen. Für ausschließlich eigene Formulierungen und redaktionelle Musterprofile erscheint standardmäßig kein ESCO-Vermerk.
 
 ## Neuaufbau
 

@@ -1,5 +1,5 @@
 "use strict";
-// Die deutschen und englischen Texte sind eigene, ungeprüfte Formulierungsvorschläge.
+// Projektentwürfe mit KI-Unterstützung und gebräuchlichen Zeugnisformeln. Herkunft siehe docs/NUTZUNG.md.
 const TYPES = {
   end: ["Arbeitszeugnis", "Employment reference"],
   interim: ["Zwischenzeugnis", "Interim reference"],

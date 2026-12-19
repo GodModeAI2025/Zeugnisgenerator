@@ -27,6 +27,8 @@ def check(folder, stem, page_count, credits):
     pages = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], encoding="utf-8").split("\f")
     pages = [normal(p) for p in pages if normal(p)]
     require(len(pages) == page_count, stem + " page count")
+    for marker in ["GitHub Pages", "Privates, nicht kommerzielles Projekt", "Offline-Datei", "MIT License", "Impressum"]:
+        require(all(marker not in page for page in pages), stem + " website notice in PDF")
     require(sum(p.count(CREDIT) for p in pages) == credits, stem + " PDF notices")
     if credits:
         for index, expected in enumerate(("Bearbeiteter Auszug", "Adapted selection")):
@@ -40,6 +42,9 @@ def check(folder, stem, page_count, credits):
                 require(not any(el.get("TargetMode") == "External" for el in root.iter()), path)
         document = ET.fromstring(z.read("word/document.xml"))
         footer = ET.fromstring(z.read("word/footer1.xml"))
+        require(not any(marker in "".join(document.itertext()) for marker in
+                        ["GitHub Pages", "Privates, nicht kommerzielles Projekt", "Offline-Datei", "MIT License", "Impressum"]),
+                stem + " website notice in DOCX")
         require(CREDIT not in "".join(footer.itertext()), "Credit on unrelated pages")
         require(len(list(document.iter(W + "pageBreakBefore"))) == page_count - 1, stem + " Word sections")
         require(len(list(document.iter(W + "drawing"))) == (4 if stem == "Beide" else 0), stem + " logos")
