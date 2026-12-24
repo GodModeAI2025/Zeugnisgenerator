@@ -6,7 +6,7 @@
 
 **Online mit fiktiven Daten testen.** Die Startseite öffnet direkt den Generator. GitHub Pages [protokolliert beim Abruf die IP-Adresse](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Deine Eingaben, Dateien und Passwörter verarbeitet das Werkzeug im Browser. Es übermittelt sie weder an GitHub noch an einen KI-Dienst. Für die berechtigte Arbeit mit echten Angaben die unveränderte HTML-Datei herunterladen und lokal öffnen. Sie enthält die Anwendung, die Kataloge und alle Lizenztexte. Eine Installation ist nicht erforderlich.
 
-**English.** A private, non-commercial project by GodModeAI2025 for drafting German and English employment references. You can try it free of charge without signing in. Use fictional data online. GitHub Pages logs IP addresses. Download and open the HTML file locally to work offline. The generator processes entries in the browser. Review all wording before use. [Privacy](https://godmodeai2025.github.io/Zeugnisgenerator/#privacy) · [Sources and licences](https://godmodeai2025.github.io/Zeugnisgenerator/#licences) · [Legal notice](https://godmodeai2025.github.io/MarkZimmermann/)
+**English.** A private, non-commercial project by GodModeAI2025 for drafting German and English employment references. You can try it free of charge without signing in. Use fictional data online. GitHub Pages logs IP addresses. Download and open the HTML file locally to work offline. The generator processes entries in the browser. Drafts can optionally be signed and encrypted for specific people. Review all wording before use. [Privacy](https://godmodeai2025.github.io/Zeugnisgenerator/#privacy) · [Sources and licences](https://godmodeai2025.github.io/Zeugnisgenerator/#licences) · [Legal notice](https://godmodeai2025.github.io/MarkZimmermann/)
 
 **Erprobungsstand.** Die Texte sind Vorschläge ohne arbeitsrechtliche Freigabe. Zunächst mit fiktiven Angaben arbeiten. Vor der Weitergabe Tätigkeiten, Aussage der Bewertung, Übersetzungen, Berechtigung und Seitenumbrüche prüfen.
 
@@ -34,7 +34,7 @@ Ein Paar umfasst jeweils Deutsch und Englisch. Die eigenen Profile können diese
 
 ![Zweisprachige Profilsuche mit ESCO-Kennungen](docs/Berufssuche.png)
 
-**Exportieren** erzeugt ein bearbeitbares Word-Dokument oder öffnet den Druckdialog. Für ein PDF dort „Als PDF speichern“ wählen. Vor dem Speichern die Seitenumbrüche kontrollieren und bei Bedarf die zusätzlichen Kopf- und Fußzeilen des Browsers ausschalten. Der Druck stellt die Fußzeile am Ende des jeweiligen Dokuments dar. Word verwendet eine Seitenfußzeile. Das Werkzeug signiert oder versendet nichts.
+**Exportieren** erzeugt ein bearbeitbares Word-Dokument oder öffnet den Druckdialog. Für ein PDF dort „Als PDF speichern“ wählen. Vor dem Speichern die Seitenumbrüche kontrollieren und bei Bedarf die zusätzlichen Kopf- und Fußzeilen des Browsers ausschalten. Der Druck stellt die Fußzeile am Ende des jeweiligen Dokuments dar. Word verwendet eine Seitenfußzeile. Das Werkzeug unterschreibt diese Ausgaben nicht und versendet nichts.
 
 ## Woher kommen die Vorschläge?
 
@@ -52,6 +52,7 @@ Die [vollständigen Lizenzhinweise](THIRD_PARTY_NOTICES.md) sind auch in der Off
 
 - Die Anwendung speichert im Browser keine Entwürfe. **Datei → Entwurf verschlüsselt sichern** erstellt eine passwortgeschützte `.zgn`-Datei mit den Eingaben einschließlich ausgeblendeter Felder, eigener Berufsbilder, ESCO-Kennungen der Auswahl und des erzeugten Wortlauts. Ein starkes, eigenständiges Passwort verwenden. Es gibt keine Wiederherstellung.
 - Zum Öffnen die Datei unter **Datei → Entwurf öffnen** wählen. Falls eine neue Version andere Formulierungen erzeugt, fragt die Anwendung vor der Übernahme. Zum Wiederherstellen des alten Wortlauts die ursprüngliche HTML-Version behalten.
+- Unter **Datei → Mit bestimmten Personen austauschen** lässt sich ein Entwurf post-quantensicher für ausgewählte Personen verschlüsseln und unterschreiben. Das ist freiwillig. Dafür braucht jede Person eine eigene Schlüsseldatei mit Passwort. Fingerabdruck und öffentliche Datei lassen sich daraus jederzeit erneut abrufen. Schlüssel weg heißt Entwurf weg. Die Unterschrift ist keine qualifizierte elektronische Signatur. [So läuft der Austausch](docs/NUTZUNG.md#mit-bestimmten-personen-austauschen)
 - **Arbeitsdaten leeren** entfernt die aktuelle Bearbeitung aus dem Tab. Heruntergeladene Entwürfe, CSV-Dateien, unverschlüsselte Word- und PDF-Exporte und Sicherungen bleiben erhalten. Aufbewahrung und Löschung dieser Dateien liegen außerhalb der App.
 - Kläre vor der Arbeit mit persönlichen Daten, welche Angaben du verwenden darfst, wer Zugriff auf deine Dateien hat und wann du sie löschst. Die App verwaltet keine Zugriffsrechte oder Löschfristen.
 
@@ -59,7 +60,7 @@ Die [vollständigen Lizenzhinweise](THIRD_PARTY_NOTICES.md) sind auch in der Off
 
 Der Import liest UTF-8 mit Semikolon, Komma oder Tabulator. Unter **CSV importieren** gibt es eine fiktive Beispieldatei. Pflichtspalte ist `Name`, alternativ `Vorname` und `Nachname`. Weitere Felder sind `Unternehmen`, `Beginn`, `Ende`, `Funktion`, `Aufgaben`, `Funktion_EN` und `Aufgaben_EN`. Datumsformate sind `TT.MM.JJJJ` und `JJJJ-MM-TT`. Eine Auswahl beginnt ohne Bewertungen der vorherigen Person. Der Browser liest zur Auswahl die ganze CSV-Datei. Deshalb nur tatsächlich benötigte Zeilen und Spalten bereitstellen.
 
-Quellen in [src](src) und [daten](daten) bearbeiten. Die fertige HTML-Datei und die Hinweisseite werden daraus erzeugt. Ein lokaler Build benötigt keine Netzwerkverbindung.
+Quellen in [src](src) und [daten](daten) bearbeiten. Ausgenommen ist der fertige Verschlüsselungsbaustein `src/schutz.js`, dessen Prüfsumme der Build kontrolliert. Die fertige HTML-Datei und die Hinweisseite werden daraus erzeugt. Ein lokaler Build benötigt keine Netzwerkverbindung.
 
 ```sh
 node tools/katalog.mjs --write

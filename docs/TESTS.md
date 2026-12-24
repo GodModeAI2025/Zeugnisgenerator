@@ -1,6 +1,6 @@
 # Prüfungen des Zeugnisgenerators
 
-**Privates, nicht kommerzielles Projekt** · Stand 19. Dezember 2026 · Nur erfundene Personendaten. [Datenbasis](DATENBASIS.md) · [Lizenztexte](../THIRD_PARTY_NOTICES.md) · [Untersuchung fremder Prüfer](PRAXISTEST.md)
+**Privates, nicht kommerzielles Projekt** · Stand 23. Dezember 2026 · Nur erfundene Personendaten. [Datenbasis](DATENBASIS.md) · [Lizenztexte](../THIRD_PARTY_NOTICES.md) · [Untersuchung fremder Prüfer](PRAXISTEST.md)
 
 ## Katalog, Modell und Import
 
@@ -19,7 +19,7 @@ python3 -B tests/test_esco.py
 | Bewertung | Der Grundtest deckt vier Zeugnisarten, fünf Gruppenschreibweisen, drei Personenbezüge und fünf Stufen ab. Geprüft sind auch einfache Zeugnisse, deaktivierte Führung, optionale Kriterien, widersprüchliche Freitexte, fehlende Übersetzungen und die Trennung von Tätigkeiten und Beurteilung. |
 | ESCO | Für alle 3.039 Profile wurde je ein DE/EN-Paar samt Herkunftskennung in eine Station übernommen. Alle 123.644 Verknüpfungen verweisen auf vorhandene Einträge. Keine ungenutzten Konzepte im Auszug. Alle 10.181 Tätigkeiten haben einen deutschen und englischen Ausgabetext. |
 | Import | Alle **7 Python-Tests** bestanden. Geprüft sind abweichende Sortierung, fehlende Berufe, unterschiedliche Verknüpfungen, widersprüchliche Texte, unzulässige Kennungen, Ausschluss von Eigenschaften und unerwartete Seitenzahlen. |
-| Alte Dateien | Ein mit dem vorherigen Stand `27bde61` verschlüsselter zweisprachiger Beispielentwurf mit gemerktem Profil ließ sich mit unverändertem Wortlaut öffnen. Bei geänderten Katalogtexten fordert die App eine Bestätigung. |
+| Alte Dateien | Ein mit dem vorherigen Stand `27bde61` verschlüsselter zweisprachiger Beispielentwurf mit gemerktem Profil ließ sich mit unverändertem Wortlaut öffnen. Bei geänderten Katalogtexten fordert die App eine Bestätigung. Am 22. Dezember 2026 ließen sich zwei `.zgn`-Dateien aus dem Stand `01e84ed`, der Fassung ohne Austausch mit Personen, unverändert öffnen. |
 
 ### Herkunft und Wiederholbarkeit
 
@@ -31,11 +31,12 @@ Aufrufe und Bedingungen für eine erneute Quellenprüfung stehen in [Datenbasis]
 
 ## Browser und Dokumente
 
-Für den Browserlauf wurden Playwright 1.63.0 und Chromium mit abgeschaltetem Netzwerk verwendet. Bei abweichendem Chromium-Pfad lässt sich `CHROMIUM_PATH` setzen. Der Pfad zu den erzeugten Dateien wird als erste Zeile ausgegeben. Die ergänzende Exportprüfung benötigt `pdftotext` aus Poppler.
+Für den letzten Browserlauf wurden Playwright 1.66.1 und Chromium 160 mit abgeschaltetem Netzwerk verwendet. Bei abweichendem Chromium-Pfad lässt sich `CHROMIUM_PATH` setzen. Der Pfad zu den erzeugten Dateien wird als erste Zeile ausgegeben. Die ergänzende Exportprüfung benötigt `pdftotext` aus Poppler.
 
 ```sh
 node tests/site.cjs
 node tests/browser.cjs
+node tests/empfaenger.cjs
 python3 -B tests/exports.py /Pfad/zum/ausgegebenen/Testordner
 ```
 
@@ -54,8 +55,34 @@ python3 -B tests/exports.py /Pfad/zum/ausgegebenen/Testordner
 
 Die Exportprüfung liest alle XML- und Beziehungsdateien der Word-Pakete, prüft ZIP-Integrität, externe Beziehungen, Logoanzahl und Seitenwechsel. Sie sucht jeden normalisierten Haupttextabsatz auf der zugehörigen PDF-Seite. Die ESCO-Vermerke enthalten Versionsangabe, Quelle und Bearbeitungshinweis. Die macOS-Funktion `textutil` konnte die drei Word-Dateien als Text lesen.
 
+## Austausch mit bestimmten Personen
+
+[tests/empfaenger.cjs](../tests/empfaenger.cjs) spielt den Weg mit zwei Browserprofilen und einer fremden dritten Schlüsseldatei durch. Eine Person arbeitet auf Deutsch, die andere auf Englisch. Jeder Lauf prüft die Seite über `file://` und über `http://127.0.0.1`. `BROWSER` wählt `chromium`, `webkit` oder `firefox`, `BROWSER_PATH` einen abweichenden Programmpfad. Am 23. Dezember 2026 bestanden Chromium 160, WebKit 27.2 und Firefox 162.0.
+
+| Prüfung | Beobachtung |
+| --- | --- |
+| Vollständiger Weg | Schlüsseldateien anlegen, Entwurf verschlüsseln und unterschreiben, öffnen, Absender vergleichen, ändern und unterschrieben zurückschicken. Der übernommene Wortlaut entspricht dem gesendeten. Der Fingerabdruck beim Empfänger ist derselbe wie beim Anlegen des Schlüssels. |
+| Erneuter Abruf | Die geheime Schlüsseldatei liefert mit ihrem Passwort denselben Fingerabdruck und bytegleich dieselbe öffentliche Datei wie beim Anlegen, auf Deutsch und Englisch. Ohne Datei oder mit falschem Passwort erscheint eine Meldung. Eine abgebrochene Dateiauswahl lässt Datei und Passwort stehen. Während der Rechnung ist nur „Schließen“ bedienbar. Danach hält der Dialog keinen geheimen Teil. |
+| Öffentliche Dateien | Leerzeichen, Tabulatoren und Windows-Zeilenenden hinter den Schlüsselzeilen stören nicht, weder beim Empfänger noch beim erwarteten Absender. Der Fingerabdruck bleibt gleich. Halbe, beschädigte und verwechselte Dateien werden abgewiesen. |
+| Veränderte Dateien | Inhalt, Unterschrift, Schlüssel und Verwendungszweck einzeln verändert, Unterschrift entfernt, Inhalt ganz ohne Unterschrift, an eine dritte Person weitergereicht, mit geliehenem öffentlichem Teil, unzulässige Felder, unlesbarer und fehlender Zeitpunkt, Logo mit 16.000 x 16.000 Pixeln. Alle zwölf wurden abgewiesen, der geöffnete Entwurf blieb gleich. Beim geliehenen öffentlichen Teil sagt die App, dass Absender und Unterschrift nicht zusammenpassen. |
+| Fremde und irreführende Inhalte | Eine mit fremdem Schlüssel neu unterschriebene Fassung führt nach dem Laden der erwarteten öffentlichen Datei zur Warnung ohne Übernahme, auch bei einem nachträglich eingefügten Knopf. Name und Unternehmen, die eine Prüfmeldung nachahmen, stehen hinter dem Ergebnis der App in einem eigenen Rahmen mit Beschriftung. Dasselbe gilt für Dateinamen in der Empfängerliste und in Fehlermeldungen und nach der Übernahme für gemerkte Berufsbilder aus dem fremden Entwurf. Lange Texte brechen im Rahmen um, auch bei 320 Pixeln. Eine Antwort auf einen anderen Vorgang wird benannt. Fehlt der Bezug, weil der Entwurf zwischendurch als `.zgn` gesichert war, behauptet die App nichts. Ein abweichender Wortlaut steht im Ergebnis neben dem Warnsymbol und wird erst nach einer Rückfrage übernommen. |
+| Störfälle | Falsches Passwort, fremde Schlüsseldatei, beschädigte Dateien, vertauschte Dateiarten, fehlende Bestätigung. Nichts ändert sich, kein Download. Dieselbe Antwort zweimal gelesen ergibt denselben Stand. |
+| Sperre während der Rechnung | Vom Klick auf „Verschlüsseln und unterschreiben“ bis zum Download ist nur „Schließen“ bedienbar. Ein echter Mausklick auf „Entfernen“, sofort und nach 200 Millisekunden, änderte die Empfänger nicht. Die Datei war für die angezeigten Personen verschlüsselt. |
+| Doppeltipp | Haken, „Entfernen“ und „Entwurf übernehmen“ reagieren erst 500 Millisekunden, nachdem sie erschienen sind. Der Test klickt jeden neuen Haken und Knopf dieser Art sofort an und misst die Wartezeit. Nach „Entfernen“ bleibt die nachrückende Person in der Liste. „Entwurf übernehmen“ wartet selbst noch einmal 500 Millisekunden. Ein zweiter Klick nach 400 Millisekunden landete im gesperrten Dialog und nicht auf der Seite dahinter. |
+| Fokus | Während der Rechnung steht der Fokus auf dem Dialog, nach einer Meldung wieder auf dem gedrückten Knopf. |
+| Abgebrochene Dateiauswahl | Der Dialog bleibt mit allen Eingaben, Haken und geladenen Dateien offen, geprüft an allen Dateifeldern des Austauschs und unter „Entwurf öffnen“. In Chrome brach der Browser die Auswahl selbst ab. In WebKit und Firefox löste der Test nur das passende Ereignis aus. |
+| Abbrechen | Escape während der Passwortrechnung, auch zweimal gedrückt, Escape nach „Entwurf übernehmen“ und der Schließen-Knopf beenden den Vorgang ohne Download, Übernahme oder späte Meldung. Danach enthält der Dialog weder Passwort noch gewählte Dateien. |
+| Browserspeicher | localStorage, sessionStorage, IndexedDB, Cache Storage und Cookies bleiben leer. „Neu“ und „Arbeitsdaten leeren“ entfernen auch die Prüfsumme des übernommenen Entwurfs aus dem Tab. |
+| Sprache und Breite | Alle Dialoge und Fehlermeldungen des Austauschs auf Deutsch und Englisch, bei 320 Pixeln ohne Überlauf. Ohne Web Crypto erscheint eine verständliche Meldung, auch für den Satz, den der Baustein dafür selbst mitbringt. |
+
+Zu Abruf, Rahmen, abgebrochener Dateiauswahl, Wartezeit, Fokus und der Meldung ohne Web Crypto gibt es Gegenproben in Google Chrome 159 oder Chromium 160. In Kopien, in denen eine einzelne Korrektur oder Absicherung fehlt, schlägt der Test an der zugehörigen Stelle fehl. Für spätere Stellen desselben Fehlers ließ die Kopie die früheren Prüfungen aus. Die Leerzeichen am Zeilenende scheitern nur mit der Vorversion von `src/schutz.js`, denn dort steckte der Fehler.
+
+Die Kryptografie stammt aus [src/schutz.js](../src/schutz.js) und wurde nicht unabhängig geprüft. Firefox schreibt bei einer beschädigten Datei eine eigene Zeile in die Entwicklerkonsole. Sie enthält keine Inhalte.
+
 ## Grenzen
 
 Die Prüfungen umfassen keine visuelle Abnahme in Microsoft Word, keine realen Mobilgeräte, keine vollständige Browsermatrix, keine unabhängige Sicherheitsprüfung und keine arbeitsrechtliche Freigabe. Der maschinelle Abgleich bestätigt Struktur und Abdeckung. Er beurteilt weder die Leistung einer Person noch jede fachsprachliche Übersetzung. Lange Eingaben können zusätzliche Seiten erzeugen.
 
 Die verschlüsselte Datei verwendet die Web Crypto API mit [PBKDF2](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey) und SHA-256, 600.000 Iterationen und einem zufälligen Salt von 16 Byte. Pro Speichervorgang kommen ein eigener [AES-GCM-Initialisierungsvektor](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams) von 12 Byte und ein 256-Bit-Schlüssel zum Einsatz. Die Verschlüsselung betrifft die gespeicherte Entwurfsdatei. Beim Bearbeiten und in den endgültigen Exporten liegen Inhalte im Klartext vor.
+
+Der Austausch mit bestimmten Personen nutzt das offene Format [age](https://age-encryption.org/v1). Für die Empfänger verbindet es ML-KEM-768 mit X25519. Unterschrieben wird mit ML-DSA-65 und Ed25519, beide müssen stimmen. Die geheime Schlüsseldatei selbst schützt nur ihr Passwort, das age mit scrypt verarbeitet. Während dieser Rechnung reagiert der Tab kurz nicht.

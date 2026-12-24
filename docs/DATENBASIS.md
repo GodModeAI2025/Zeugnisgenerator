@@ -11,6 +11,8 @@
 | [Berufsklassifikation](../daten/esco.json) | Bearbeiteter Auszug aus ESCO v1.2.1 der Europäischen Kommission. Gemeinsame Konzeptkennungen verbinden Deutsch und Englisch. | Die ESCO-Wiederverwendungsbedingungen gelten separat. Die Angaben sind Vorschläge zur Auswahl und belegen keine Tätigkeit. |
 | [WorkMCP](https://github.com/GodModeAI2025/WorkMCP/tree/84f463dbf72d61da1e6f80b5194d84e32f8e2a35) | Der festgelegte MIT-Stand stellt HTTP-Client, Versionierung, Such- und Berufsnormalisierung für den Neuaufbau bereit. | Keine personenbezogenen Anfragen, kein MCP-Server und keine Laufzeitverbindung aus der HTML-Datei. |
 
+Die Verschlüsselung für den Austausch mit bestimmten Personen steckt in [src/schutz.js](../src/schutz.js). Das ist ein fertig gebündelter Baustein aus fünf Paketen von Paul Miller (noble und scure) und age-encryption von Filippo Valsorda. Der Build prüft seine SHA-256-Summe gegen [tools/datenstand.json](../tools/datenstand.json). Versionen und Lizenztexte stehen im Kopf der Datei und in den [Lizenzhinweisen](../THIRD_PARTY_NOTICES.md).
+
 ### MIT-Beiträge
 
 | Projekt | Was in die Datenbasis einfließt |
@@ -51,7 +53,7 @@ Die Aufbereitung umfasst mechanische Prüfungen und redaktionelle Stichproben. S
 - `essential` und `optional` enthalten numerische Indizes in `skills` derselben Datei. Die Indizes können sich bei einem Neuaufbau ändern. Als dauerhafte Referenz dient `skills[].id` mit `meta.prefix + "skill/"`. Die Anwendung speichert im Entwurf die Kennungen und die bearbeiteten Texte.
 - `skills[].de` und `skills[].en` sind die normalisierten ESCO-Bezeichnungen. Nur praktische Fähigkeiten erhalten zusätzlich `duty.de` und `duty.en`. Wissensgebiete werden bei einer Ausbildung getrennt in die erworbenen Kenntnisse eingefügt.
 - `katalog.json` enthält eigene Sprachpaare mit `[Gegenwart/Vergangenheit]` und `~` für den gewählten Personenbezug. `alternative` ist eine zweite Formulierung zur gleichen Note. Der aktive Personenbezug wird unabhängig von der Schreibweise für Personengruppen gesetzt.
-- [tools/datenstand.json](../tools/datenstand.json) enthält SHA-256-Prüfsummen für die zwei extern abgeleiteten Dateien. [daten/mit.json](../daten/mit.json) dokumentiert außerdem Commits, Git-Blob-IDs, Verwendungszweck und Lizenztexte. Die in der App sichtbaren MIT-Texte enthalten die vollständigen Hinweise der geprüften Versionen. Vier kurze, gebräuchliche deutsche Beurteilungsformeln im Katalog sind auch in den Prüfsignalen enthalten. [Abgleich der Formulierungen](TESTS.md#herkunft-und-wiederholbarkeit)
+- [tools/datenstand.json](../tools/datenstand.json) enthält SHA-256-Prüfsummen für die zwei extern abgeleiteten Dateien und den Verschlüsselungsbaustein. [daten/mit.json](../daten/mit.json) dokumentiert außerdem Commits, Git-Blob-IDs, Verwendungszweck und Lizenztexte. Die in der App sichtbaren MIT-Texte enthalten die vollständigen Hinweise der geprüften Versionen. Vier kurze, gebräuchliche deutsche Beurteilungsformeln im Katalog sind auch in den Prüfsignalen enthalten. [Abgleich der Formulierungen](TESTS.md#herkunft-und-wiederholbarkeit)
 
 ### Quellen im fertigen Dokument
 

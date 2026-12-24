@@ -11,6 +11,7 @@ const { pathToFileURL } = require("node:url");
   const live = process.argv.includes("--live");
   const target = "https://godmodeai2025.github.io/Zeugnisgenerator/";
   const original = await fs.readFile(path.join(__dirname, "../index.html"));
+  const bundle = await fs.readFile(path.join(__dirname, "../src/schutz.js"), "utf8");
   const projects = JSON.parse(await fs.readFile(path.join(__dirname, "../daten/mit.json"), "utf8")).projects;
   const output = await fs.mkdtemp(path.join(process.env.TEST_OUTPUT || os.tmpdir(), "site-"));
   console.log("Testausgaben", output);
@@ -127,7 +128,11 @@ const { pathToFileURL } = require("node:url");
       await fit(width, true);
       await checkNotice("en");
       assert.match(await modalText(), /copyright and permission notices/);
-      assert.equal(await page.locator(".notices pre").count(), projects.length);
+      assert.equal(await page.locator(".notices pre").count(), projects.length + 1);
+      assert.equal(
+        await page.locator(".notices pre").last().textContent(),
+        bundle.match(/\/\*!([\s\S]*?)\*\//)[1].trim(),
+      );
       for (const [i, p] of projects.entries()) {
         const entry = page.locator(".notices details").nth(i);
         assert.equal(await entry.locator("pre").textContent(), p.licenseText);
@@ -220,7 +225,7 @@ const { pathToFileURL } = require("node:url");
     console.log(
       "OK ·",
       live ? "GitHub Pages" : "Loopback",
-      "· Start und Download bytegleich · 6 Breiten · 4 Direktlinks · DE/EN · 6 MIT-Texte · nur Aufruf und gewählter Download.",
+      "· Start und Download bytegleich · 6 Breiten · 4 Direktlinks · DE/EN · 6 MIT-Texte und Lizenzen der Verschlüsselung · nur Aufruf und gewählter Download.",
     );
   } finally {
     await browser.close();

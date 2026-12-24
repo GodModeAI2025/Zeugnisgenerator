@@ -629,6 +629,38 @@ dialog label {
 dialog .pages {
   container-type: inline-size;
 }
+.partner {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  margin: 10px 0;
+  padding: 12px 15px 4px;
+  font-size: 14px;
+}
+.exchange {
+  overflow-wrap: anywhere;
+}
+/* Fremder Text. Auch ein nachgeahmter Prüfvermerk bleibt im Rahmen. */
+dialog bdi {
+  display: inline-block;
+  max-width: 100%;
+  contain: paint;
+  overflow-wrap: anywhere;
+  padding: 0 6px;
+  border: 1px solid var(--sub);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.exchange .choice input {
+  flex-shrink: 0;
+}
+.fingerprint {
+  display: block;
+  margin: 4px 0;
+  font:
+    600 15px ui-monospace,
+    monospace;
+}
 #toast {
   position: fixed;
   bottom: 22px;

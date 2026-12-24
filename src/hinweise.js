@@ -55,8 +55,15 @@ function openNotice(key, english = draft.lang === "en") {
   $("#modalHeading").lang = language;
   // Set text directly so the HTML parser cannot normalise original CRLF line endings.
   if (key === "licences") {
+    // Der Baustein trägt die Lizenztexte seiner Pakete im ersten Kommentar.
+    const texts = [
+      ...mit.projects.map((p) => p.licenseText),
+      $("#schutz")
+        .textContent.match(/\/\*!([\s\S]*?)\*\//)[1]
+        .trim(),
+    ];
     modal.querySelectorAll(".notices pre").forEach((pre, i) => {
-      pre.textContent = mit.projects[i].licenseText;
+      pre.textContent = texts[i];
     });
   }
   $(".modalhead button").setAttribute("aria-label", t("Schließen", "Close"));
@@ -94,6 +101,7 @@ function privacyText(t) {
   <ul>
     <li>${t("Name, Unternehmen, Zeiten, Tätigkeiten, Bewertungen und Briefdaten ergeben den Entwurf. Die App liest eine gewählte CSV-Datei zur Auswahl vollständig im Tab. Nur die unterstützten Felder der gewählten Zeile gelangen in den Entwurf.", "Name, company, dates, duties, assessments and letter details form the draft. The app reads the entire selected CSV in this tab for selection. Only supported fields from the chosen row enter the draft.")}</li>
     <li>${t("Eine mit Passwort verschlüsselte .zgn-Datei enthält auch ausgeblendete Felder, Sprachfassungen, eigene Profile, Quellenkennungen, ein gewähltes Logo und den erzeugten Wortlaut. Das Passwort ist nicht wiederherstellbar.", "A password-encrypted .zgn file also holds hidden fields, language versions, saved profiles, source IDs, any logo and the generated wording. A lost password cannot be recovered.")}</li>
+    <li>${t("Ein für bestimmte Personen verschlüsselter Entwurf (.age) enthält dieselben Angaben, dazu deinen öffentlichen Schlüssel und den Zeitpunkt der Unterschrift. Alle Empfänger sehen darin auch die öffentlichen Schlüssel der übrigen Empfänger. Hast du vorher einen unterschriebenen Entwurf übernommen, steht auch dessen Prüfsumme (SHA-256) in der Datei, selbst wenn du seitdem alle Angaben ersetzt hast. Wer den früheren Entwurf kennt oder errät, erkennt ihn daran als Vorlage. „Neu“ oder „Datei → Arbeitsdaten leeren“ entfernt die Prüfsumme. Schlüsseldateien und Kontakte speichert die App nicht im Browser.", "A draft encrypted for specific people (.age) holds the same data plus your public key and the time of signing. All recipients can also see the public keys of the other recipients in it. If you loaded a signed draft before, the file also contains its checksum (SHA-256), even after you replace every entry. Anyone who knows or guesses the earlier draft can tell that yours is based on it. “Neu” or “Datei → Arbeitsdaten leeren” removes the checksum. The app stores no key files or contacts in the browser.")}</li>
     <li>${t("Word, Druck und PDF sind unverschlüsselt. Word und Entwurf enthalten das gewählte Logo im Original, möglicherweise mit Bildmetadaten. Bildmetadaten vor der Verwendung entfernen.", "Word, print and PDF output are unencrypted. Word and the draft contain the original logo file, possibly with image metadata. Remove metadata first or use a clean image.")}</li>
     <li>${t("Die App speichert Entwürfe nicht automatisch. „Datei → Arbeitsdaten leeren“ verwirft die aktuelle Bearbeitung. Downloads, Druckaufträge, Browserwiederherstellung, Erweiterungen und Sicherungen separat prüfen.", "The app does not autosave drafts. “Datei → Arbeitsdaten leeren” clears the current work. Manage downloads, print jobs, browser recovery, extensions and backups separately.")}</li>
   </ul>
@@ -173,7 +181,24 @@ function licenceText(t) {
       <p class="small">${outside(base + "/tree/" + p.ref, "Commit " + p.ref.slice(0, 12))} · ${files}</p>
       <pre lang="en"></pre></details>`;
     })
-    .join("")}`;
+    .join("")}
+  <h3>${t("Verschlüsselung für Empfänger", "Encryption for recipients")}</h3>
+  <p>${t(
+    "Für den freiwilligen Austausch mit bestimmten Personen sind sechs Pakete eingebettet. Fünf stehen unter der MIT-Lizenz, age-encryption unter einer BSD-Lizenz mit drei Klauseln.",
+    "Six packages are embedded for the optional exchange with specific people. Five use the MIT licence, age-encryption uses the three-clause BSD licence.",
+  )}</p>
+  <details><summary>noble, scure, age-encryption · MIT, BSD-3-Clause</summary>
+    <p class="small">${[
+      ["paulmillr/noble-ciphers", "@noble/ciphers"],
+      ["paulmillr/noble-curves", "@noble/curves"],
+      ["paulmillr/noble-hashes", "@noble/hashes"],
+      ["paulmillr/noble-post-quantum", "@noble/post-quantum"],
+      ["paulmillr/scure-base", "@scure/base"],
+      ["FiloSottile/typage", "age-encryption"],
+    ]
+      .map(([repo, name]) => outside("https://github.com/" + repo, name))
+      .join(" · ")}</p>
+    <pre lang="en"></pre></details>`;
 }
 
 function noticeFromLink() {

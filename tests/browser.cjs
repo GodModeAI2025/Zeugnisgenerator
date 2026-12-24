@@ -145,7 +145,7 @@ const { pathToFileURL } = require("node:url");
       assert.ok(r <= 1, label + " overflow " + r);
     };
     await click("credits");
-    assert.equal(await page.locator(".notices details").count(), 6);
+    assert.equal(await page.locator(".notices details").count(), 7);
     assert.match(await modalText(), /This service uses the ESCO classification/);
     await page.locator(".notices summary").first().click();
     assert.match(await modalText(), /Permission is hereby granted/);

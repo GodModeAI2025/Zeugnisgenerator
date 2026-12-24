@@ -190,11 +190,11 @@ test("Keine aktiven Netzwerkressourcen und keine Browserdatenbank im Generator",
   );
   assert.match(html, /connect-src 'none'/);
 });
-test("Die HTML-Datei erlaubt nur die vier mitgelieferten Skripte und setzt keinen Referrer", () => {
+test("Die HTML-Datei erlaubt nur die sechs mitgelieferten Skripte und setzt keinen Referrer", () => {
   const expected = [...html.matchAll(/<script id="([^"]+)">([\s\S]*?)<\/script>/g)];
   assert.deepEqual(
     expected.map(([, id]) => id),
-    ["model", "files", "hinweise", "app"],
+    ["schutz", "model", "files", "hinweise", "empfaenger", "app"],
   );
   const permitted = html.match(/script-src ([^;]+)/)[1].split(" ");
   assert.deepEqual(
@@ -272,6 +272,13 @@ test("Daten und Lizenztexte sind auch ohne Netz vollständig vorhanden", () => {
     const normalize = (s) => s.replace(/\s+/g, " ").trim();
     assert.ok(normalize(md).includes(normalize(p.licenseText)), p.repo);
   }
+  // Der Baustein ist unverändert eingebettet und bringt die Lizenztexte seiner sechs Pakete mit.
+  const bundle = readFileSync(new URL("../src/schutz.js", import.meta.url), "utf8"),
+    licences = bundle.match(/\/\*!([\s\S]*?)\*\//)[1].trim(),
+    flat = (s) => s.replace(/\s+/g, " ").trim();
+  assert.ok(html.includes('<script id="schutz">\n' + bundle + "</script>"));
+  assert.equal(licences.match(/^(?:@noble\/|@scure\/|age-encryption)\S* \d+\.\d+\.\d+$/gm).length, 6);
+  assert.ok(flat(md).includes(flat(licences)));
   assert.ok(md.includes(api.esco.meta.credit) && md.includes(api.esco.meta.publication));
   assert.equal(Object.values(api.mit.topics).flat().length, 59);
   assert.match(api.criterionTerms("resilience"), /belastbarkeit/);
