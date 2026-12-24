@@ -20,6 +20,7 @@ Dieses Dokument beschreibt den **Sollumfang**. Die Umsetzung und die Grenzen der
 | Sprache | Eigener Katalog mit verknüpften Sätzen auf Deutsch, Englisch oder in beiden Fassungen. Die ausgewählte Person wird unabhängig von der Schreibweise für Personengruppen angesprochen. Für Gruppen sind ohne Genderung, einfache Paarform, Stern, neutrale Form und Doppelpunkt vorgesehen. |
 | Prüfung | Der Generator markiert zum Beispiel widersprüchliche Daten, offene Platzhalter, auffällige Formulierungen und Abweichungen zwischen Einzel- und Gesamturteil. Hinweise sind nachvollziehbar und enthalten keine Unterstellungen. |
 | Brief und Ausgabe | Briefkopf, Logo, Fußzeile, optionales Anschreiben und Unterschrift werden in Vorschau und Export berücksichtigt. Word bleibt bearbeitbar. PDF lässt sich lokal erstellen. |
+| Austausch | Freiwillig lässt sich ein Entwurf für ausgewählte Personen verschlüsseln und unterschreiben. Die Antwort geht auf demselben Weg zurück. Vor der Verwendung einer öffentlichen Datei steht der Vergleich des Fingerabdrucks. Schlüssel und Kontakte bleiben außerhalb des Browsers. |
 | Datenlebenszyklus | Kein notwendiger Dienst im Netz. Lokale Entwürfe nur verschlüsselt dauerhaft ablegen. Bearbeitungsdaten gezielt entfernen. Aufbewahrungsfristen und die Löschung externer Dateien sind organisatorisch zu regeln. |
 
 ## Fachliche Abgrenzung
@@ -31,4 +32,4 @@ Dieses Dokument beschreibt den **Sollumfang**. Die Umsetzung und die Grenzen der
 
 ## Grenzen des privaten Projekts
 
-Der Entwurf bleibt in deinem Browser. Das Werkzeug ist an kein Personalsystem angeschlossen und bietet keine gemeinsame Bearbeitung, automatische Freigabe, elektronische Unterschrift oder Übermittlung an einen KI-Dienst.
+Der Entwurf bleibt in deinem Browser. Das Werkzeug ist an kein Personalsystem angeschlossen und bietet keine gleichzeitige Bearbeitung, automatische Freigabe oder Übermittlung an einen KI-Dienst. Die Unterschrift beim [Austausch mit bestimmten Personen](NUTZUNG.md#mit-bestimmten-personen-austauschen) sichert nur die Entwurfsdatei. Sie ist keine qualifizierte elektronische Signatur und ersetzt keine Unterschrift unter dem Zeugnis.

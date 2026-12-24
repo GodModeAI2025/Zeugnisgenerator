@@ -8,6 +8,8 @@ node_modules/
 *.xlsx
 *.zeugnis
 *.zgn
+*.age
+Schluessel-oeffentlich-*.txt
 *.log
 private/
 exports/

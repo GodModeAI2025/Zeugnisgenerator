@@ -26,10 +26,14 @@ function draftPayload(d) {
   }
   return payload;
 }
+function draftBytes(payload) {
+  const data = utf(JSON.stringify(payload));
+  if (data.length > 3000000) throw Error("Entwurf zu groß. Bitte Logo oder Texte verkleinern.");
+  return data;
+}
 async function seal(d, password) {
   if (password.trim().length < 12) throw Error("Mindestens zwölf Zeichen für das Passwort verwenden.");
-  const data = utf(JSON.stringify(draftPayload(d)));
-  if (data.length > 3000000) throw Error("Entwurf zu groß. Bitte Logo oder Texte verkleinern.");
+  const data = draftBytes(draftPayload(d));
   const salt = crypto.getRandomValues(new Uint8Array(16)),
     iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await getKey(password, salt);
@@ -55,7 +59,9 @@ async function unseal(text, password, allowChanges = () => false) {
   } catch {
     throw Error(invalid);
   }
-  const box = JSON.parse(new TextDecoder().decode(data));
+  return restoreDraft(JSON.parse(new TextDecoder().decode(data)), allowChanges);
+}
+function restoreDraft(box, allowChanges) {
   const result = validateDraft(upgradeLegacy(box.draft));
   if (JSON.stringify(box.content) !== JSON.stringify(documents(result)) && !allowChanges())
     throw Error(

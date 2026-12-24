@@ -352,12 +352,14 @@ function show(title, html, large = false) {
   modal.scrollTop = 0;
 }
 function closeModal() {
-  picker = null;
+  picker = held = null;
   modal.close();
   records = [];
   $("#dialogbody").replaceChildren();
 }
 modal.addEventListener("cancel", (e) => {
+  // Auch eine abgebrochene Dateiauswahl schickt cancel. Es steigt vom Dateifeld bis hierher auf.
+  if (e.target !== modal) return;
   e.preventDefault();
   closeModal();
 });
@@ -405,7 +407,7 @@ function download(blob, name) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 20000);
 }
-function replace(d, changed = false) {
+function replace(d, changed = false, received = "") {
   if (
     dirty &&
     !confirm(
@@ -414,6 +416,7 @@ function replace(d, changed = false) {
   )
     return;
   draft = d;
+  basis = received;
   clearTimeout(toastId);
   $("#toast").hidden = true;
   dirty = changed;
@@ -438,9 +441,12 @@ function sourceName(item) {
   return item.source === "esco"
     ? "ESCO · " + item.row.code
     : item.source === "saved"
-      ? tr("Eigener Entwurf", "Saved in draft")
+      ? tr(basis ? "Im Entwurf gemerkt" : "Eigener Entwurf", "Saved in draft")
       : tr(catalogue.sectors[item.row.sector].de, catalogue.sectors[item.row.sector].en);
 }
+// Nach der Übernahme eines unterschriebenen Entwurfs sind gemerkte Berufsbilder fremder Text.
+const profileLabel = (source, row) =>
+  source === "saved" && basis ? `<bdi>${bilingualLabel(row, true)}</bdi>` : bilingualLabel(row, true);
 function library(i, back = false) {
   if (!back) picker = { i, query: "", scope: "all", includeTasks: false, limit: 30 };
   const scopes = [
@@ -484,7 +490,7 @@ function showMatches(reset = false) {
       .map((item, n) => {
         const row = item.source === "saved" ? { de: item.row.role, en: item.row.roleEn } : item.row;
         return `<button class="match" data-do="profile" data-n="${n}" data-source="${item.source}">
-      <span class="match-name">${bilingualLabel(row, true)}</span>
+      <span class="match-name">${profileLabel(item.source, row)}</span>
       <span class="byline">${esc(sourceName(item))}</span>${icon("next")}</button>`;
       })
       .join("") +
@@ -514,7 +520,7 @@ function profileDetail(index) {
         .map(
           ({ t, i }) => `<label class="pick-row">
       <input type="checkbox" data-task="${i}" data-kind="${t.kind || "skill"}">
-      <span>${bilingualLabel(t, true)}${!t.de || !t.en ? `<span class="missing">${tr("Übersetzung fehlt", "Translation missing")}</span>` : ""}</span></label>`,
+      <span>${profileLabel(source, t)}${!t.de || !t.en ? `<span class="missing">${tr("Übersetzung fehlt", "Translation missing")}</span>` : ""}</span></label>`,
         )
         .join("")}</section>`;
   };
@@ -525,7 +531,7 @@ function profileDetail(index) {
     `<div class="catalogue"><div class="profile-top">
       <button class="link" data-do="returnLibrary">${icon("back")}${tr("Zur Suche", "Back to search")}</button>
       <span class="byline">${esc(sourceName(picker.matches[index]))}</span></div>
-    <h3 class="profile-name">${bilingualLabel(p, true)}</h3>
+    <h3 class="profile-name">${profileLabel(source, p)}</h3>
     <label class="choice"><input type="checkbox" id="takeTitle" ${rolesMissing ? "checked" : ""}>${rolesMissing ? tr("Bezeichnung übernehmen", "Use job title") : tr("Bisherige Funktion in beiden Sprachen ersetzen", "Replace the current job title in both languages")}</label>
     ${
       source === "esco"
@@ -662,6 +668,12 @@ function fileDialog() {
     "Entwurf & Daten",
     option("save", "lock", "Entwurf verschlüsselt sichern", "Enthält alle Eingaben und eigene Berufsbilder") +
       option("open", "folder", "Entwurf öffnen", "Lokale Datei mit der Endung .zgn") +
+      option(
+        "people",
+        "user",
+        tr("Mit bestimmten Personen austauschen", "Exchange with specific people"),
+        tr("Freiwillig, mit Schlüsseldatei und Unterschrift", "Optional, with key file and signature"),
+      ) +
       option("csv", "csv", "Person aus CSV übernehmen", "Neue Akte ohne Bewertungen beginnen") +
       option("sample", "user", "Beispiel laden", "Fiktive Angaben zum Ausprobieren") +
       option(
@@ -686,7 +698,12 @@ function passwordDialog(save) {
 }
 async function loadImage(src) {
   const img = new Image();
-  img.src = src;
+  // Die Maße stehen schon vor dem Decodieren fest. Ein kleines PNG kann sonst Gigabytes belegen.
+  await new Promise((done) => {
+    img.onload = img.onerror = done;
+    img.src = src;
+  });
+  if (img.naturalWidth * img.naturalHeight > 16000000) throw Error("Bitte ein kleineres Logo wählen.");
   await img.decode();
   if (!img.naturalWidth || !img.naturalHeight) throw Error("Bild ist leer.");
   return img;
@@ -707,6 +724,7 @@ function goTo(i) {
 async function action(btn) {
   const { do: cmd, k } = btn.dataset,
     i = Number(btn.dataset.i);
+  if (Object.hasOwn(exchange, cmd)) return attempt(btn, () => exchange[cmd](btn));
   switch (cmd) {
     case "step":
       goTo(i);
@@ -897,14 +915,32 @@ async function action(btn) {
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-do]");
   if (!btn) return;
-  const wait = ["encrypt", "decrypt", "word"].includes(btn.dataset.do);
-  if (wait) btn.disabled = true;
+  const wait = [
+    "encrypt",
+    "decrypt",
+    "word",
+    "createKey",
+    "openKey",
+    "sendDraft",
+    "openSigned",
+    "accept",
+  ].includes(btn.dataset.do);
+  // Beim Austausch die ganze Eingabe sperren. Sonst gilt die Datei noch für Personen, die schon entfernt sind.
+  const lock = btn.closest("fieldset") || btn;
+  if (wait) {
+    lock.disabled = true;
+    // Ein gesperrtes Feld verliert den Fokus. Er stünde sonst auf der Seite hinter dem Dialog.
+    if (modal.open) modal.focus({ preventScroll: true });
+  }
   try {
     await action(btn);
   } catch (err) {
     showError(err);
   } finally {
-    if (wait) btn.disabled = false;
+    if (wait) {
+      lock.disabled = false;
+      if (document.activeElement === modal) btn.focus({ preventScroll: true });
+    }
   }
 });
 document.addEventListener("input", (e) => {
@@ -931,7 +967,9 @@ document.addEventListener("change", async (e) => {
   if (t.type !== "file") return;
   const f = t.files[0];
   try {
-    if (t.id === "csvInput") {
+    if (t.id === "partnerFiles") await attempt(t, () => addPartners(t));
+    else if (t.id === "expected") await attempt(t, () => setExpected(t));
+    else if (t.id === "csvInput") {
       records = [];
       $("#csvOptions").replaceChildren();
       $("#error").hidden = true;
@@ -949,9 +987,7 @@ document.addEventListener("change", async (e) => {
       const prefix = f.type === "image/png" ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255];
       if (!prefix.every((v, i) => bytes[i] === v)) throw Error("Unpassendes Logoformat.");
       const src = "data:" + f.type + ";base64," + to64(bytes);
-      const image = await loadImage(src);
-      if (image.naturalWidth * image.naturalHeight > 16000000)
-        throw Error("Bitte ein kleineres Logo wählen.");
+      await loadImage(src);
       if (t.isConnected && t.files[0] === f) {
         draft.logo = src;
         dirty = true;

@@ -219,6 +219,15 @@ function checkEsco() {
     aliasesEn: roles.reduce((n, r) => n + r.aliasesEn.length, 0),
   };
 }
+const crypt = await read("src/schutz.js");
+assert.equal(sha("sha256", crypt), pins.schutz, "src/schutz.js weicht vom geprüften Baustein ab.");
+const indented = (text) =>
+  text
+    .replace(/\r\n/g, "\n")
+    .trimEnd()
+    .split("\n")
+    .map((line) => (line ? "    " + line.trimEnd() : ""))
+    .join("\n");
 const own = checkCatalogue();
 checkMIT();
 const eu = checkEsco();
@@ -270,22 +279,37 @@ ${Object.keys(p.files)
   .map((path) => "[" + path + "](" + base + "/blob/" + p.ref + "/" + path + ")")
   .join(" · ")}
 
-` +
-        p.licenseText
-          .replace(/\r\n/g, "\n")
-          .trimEnd()
-          .split("\n")
-          .map((line) => (line ? "    " + line.trimEnd() : ""))
-          .join("\n")
+` + indented(p.licenseText)
       );
     })
     .join("\n\n") +
+  `
+
+## Verschlüsselung für Empfänger · Encryption for recipients
+
+[src/schutz.js](src/schutz.js) bündelt [@noble/ciphers](https://github.com/paulmillr/noble-ciphers), [@noble/curves](https://github.com/paulmillr/noble-curves), [@noble/hashes](https://github.com/paulmillr/noble-hashes), [@noble/post-quantum](https://github.com/paulmillr/noble-post-quantum) und [@scure/base](https://github.com/paulmillr/scure-base) unter der MIT-Lizenz sowie [age-encryption](https://github.com/FiloSottile/typage) unter einer BSD-Lizenz mit drei Klauseln. Sie dienen dem freiwilligen Austausch mit bestimmten Personen. Versionen und vollständige Lizenztexte stehen unten, im Kopf der Datei und in der Offline-Datei unter „Quellen & Lizenzen“.
+
+This file bundles five MIT-licensed packages and age-encryption under the three-clause BSD licence for the optional exchange with specific people. Versions and full licence texts follow and are also accessible offline under “Sources & licences”.
+
+` +
+  indented(crypt.match(/\/\*!([\s\S]*?)\*\//)[1].trim()) +
   "\n";
 const escapeJSON = (s) => s.replaceAll("<", "\\u003c");
 const data = { catalog: c, mit, esco };
 let html = await read("src/vorlage.html");
 const hashes = [];
-for (const key of ["style", "catalog", "mit", "esco", "model", "files", "hinweise", "app"]) {
+for (const key of [
+  "style",
+  "catalog",
+  "mit",
+  "esco",
+  "schutz",
+  "model",
+  "files",
+  "hinweise",
+  "empfaenger",
+  "app",
+]) {
   const token = "<!-- inline " + key + " -->";
   assert.equal(html.split(token).length, 2, "Marker fehlt oder mehrfach vorhanden: " + key);
   let replacement;
